@@ -438,5 +438,5 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 #sector-tooltip:not([hidden]){position:absolute;z-index:5;max-width:calc(100% - 8px);padding:7px 10px;border:1px solid #625477;border-radius:8px;background:#242332;color:var(--text);font-size:.82rem;line-height:1.3;white-space:nowrap;box-shadow:0 6px 18px #0006;pointer-events:none}
 
 .journey-panel>strong:first-child,.journey-chart-title{gap:7px}
-.journey-step{display:inline-grid;place-items:center;flex:0 0 1.35rem;height:1.35rem;border-radius:50%;background:#343746;color:#e3e5ee;font-size:.7rem;line-height:1}
+.journey-step{display:inline-grid;place-items:center;flex:0 0 1.35rem;height:1.35rem;border-radius:50%;background:#7dbba0;color:#322653;font-size:.7rem;line-height:1}
 .journey-summary-start,.journey-summary-end{font-size:clamp(.72rem,3vw,1rem)}
