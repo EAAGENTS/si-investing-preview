@@ -452,11 +452,6 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   background: var(--card);
 }
 
-.journey-panel .journey-chart-title {
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-}
-
 .journey-card-heading {
   position: static;
   margin: -12px -12px 18px;
