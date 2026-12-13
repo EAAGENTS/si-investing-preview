@@ -1,0 +1,340 @@
+const signals = [
+  { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'ASML', country: 'NL', name: 'ASML Holding', price: '€1,050.00', status: 'Active', date: '2026-12-11', time: '10:15' },
+  { topics: ['AI', 'Cloud'], sector: 'Technology', ticker: 'ORCL', country: 'US', name: 'Oracle', side: 'Sell', price: '$105.00', status: 'Active', date: '2026-12-11', time: '09:42' },
+  { sector: 'Technology', ticker: 'XLK', country: 'US', name: 'State Street® Technology Select Sector SPDR® ETF', price: '$100.00', status: 'Active', date: '2026-12-11', time: '09:15' },
+  { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'NVDA', country: 'US', name: 'NVIDIA', price: '$135.00', status: 'Expired', date: '2026-12-10', time: '09:05' },
+  { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'ASML', country: 'NL', name: 'ASML Holding', side: 'Sell', price: '€1,180.00', status: 'Expired', date: '2026-12-09', time: '15:20' },
+  { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'ASML', country: 'NL', name: 'ASML Holding', price: '€1,040.00', status: 'Expired', date: '2026-12-08', time: '11:10' },
+  { sector: 'Communication Services', ticker: 'XLC', country: 'US', name: 'Communication Services', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
+  { sector: 'Consumer Discretionary', ticker: 'XLY', country: 'US', name: 'Consumer Discretionary', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
+  { sector: 'Consumer Staples', ticker: 'XLP', country: 'US', name: 'Consumer Staples', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
+  { sector: 'Energy', ticker: 'XLE', country: 'US', name: 'Energy', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
+  { sector: 'Financials', ticker: 'XLF', country: 'US', name: 'Financials', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
+  { sector: 'Health Care', ticker: 'XLV', country: 'US', name: 'Health Care', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
+  { sector: 'Industrials', ticker: 'XLI', country: 'US', name: 'Industrials', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
+  { sector: 'Materials', ticker: 'XLB', country: 'US', name: 'Materials', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
+  { sector: 'Real Estate', ticker: 'XLRE', country: 'US', name: 'Real Estate', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
+  { sector: 'Utilities', ticker: 'XLU', country: 'US', name: 'Utilities', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
+
+  { topics: ['Space'], sector: 'Industrials', ticker: 'PL', country: 'US', name: 'Planet Labs', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
+  { topics: ['Drones'], sector: 'Industrials', ticker: 'KTOS', country: 'US', name: 'Kratos', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
+  { topics: ['Crypto'], sector: 'Financials', ticker: 'COIN', country: 'US', name: 'Coinbase', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
+  { topics: ['Nuclear'], sector: 'Utilities', ticker: 'CEG', country: 'US', name: 'Constellation Energy', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
+  { topics: ['Solar'], sector: 'Technology', ticker: 'FSLR', country: 'US', name: 'First Solar', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
+  { topics: ['Cybersecurity'], sector: 'Technology', ticker: 'CRWD', country: 'US', name: 'CrowdStrike', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
+  { topics: ['Defense'], sector: 'Industrials', ticker: 'LMT', country: 'US', name: 'Lockheed Martin', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
+
+];
+const signalTableDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' });
+const signalDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+const rows = document.querySelector('#rows');
+const search = document.querySelector('#signal-search');
+const sectorButtons = [...document.querySelectorAll('[data-sector]')];
+const topicButtons = [...document.querySelectorAll('[data-topic]')];
+const countryButtons = [...document.querySelectorAll('[data-country]')];
+const filterButtons = { sector: sectorButtons, topic: topicButtons, country: countryButtons };
+const empty = document.querySelector('#signal-empty');
+const dialog = document.querySelector('#details');
+const historyPanel = document.querySelector('#signal-chart-panel');
+const historyChart = document.querySelector('#signal-history-chart');
+let signalHistoryPoints = [];
+let selectedSignal = null;
+function show(title, content) {
+  document.querySelector('#dialog-title').textContent = title;
+  const paragraph = document.createElement('p');
+  paragraph.textContent = content;
+  document.querySelector('#dialog-body').replaceChildren(paragraph);
+  dialog.showModal();
+}
+function render() {
+  rows.replaceChildren();
+  const query = search.value.trim().toLowerCase();
+  const enabledSectors = new Set(sectorButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.sector));
+  const selectedTopics = topicButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.topic);
+  const enabledCountries = new Set(countryButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.country));
+  const matches = signals.filter(({ ticker, name, sector, country, topics = [] }) =>
+    enabledCountries.has(country) && (enabledSectors.has(sector) || selectedTopics.some(topic => topics.includes(topic))) && (ticker.toLowerCase().includes(query) || name.toLowerCase().includes(query))
+  ).slice(0, 3);
+  empty.hidden = matches.length > 0;
+  if (!matches.includes(selectedSignal)) selectedSignal = matches[0] || null;
+  historyPanel.hidden = !selectedSignal;
+  for (const signal of matches) {
+    const row = rows.insertRow();
+    const company = row.insertCell();
+    const detail = document.createElement('small');
+    detail.textContent = signal.name;
+    const select = document.createElement('button');
+    select.type = 'button';
+    select.className = 'signal-select';
+    select.textContent = signal.ticker;
+    select.setAttribute('aria-pressed', String(signal === selectedSignal));
+    select.setAttribute('aria-label', 'View chart for ' + signal.ticker + ', ' + (signal.side || 'Buy') + ' signal on ' + signal.date);
+    row.addEventListener('click', event => {
+      selectedSignal = signal;
+      render();
+      if (window.matchMedia('(max-width: 600px)').matches) {
+        historyPanel.focus({ preventScroll: true });
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        historyPanel.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
+      } else if (event.detail === 0) {
+        rows.querySelector('.signal-select[aria-pressed="true"]').focus({ preventScroll: true });
+      }
+    });
+    company.append(select, detail);
+    row.classList.toggle('selected-signal', signal === selectedSignal);
+    const side = signal.side || 'Buy';
+    for (const [label, tone] of [[side, side.toLowerCase()], [signal.status, signal.status === 'Active' ? 'active' : '']]) {
+      const badge = document.createElement('span');
+      badge.className = 'tag ' + tone;
+      badge.textContent = label;
+      row.insertCell().append(badge);
+      if (label === side) row.insertCell().textContent = signal.price;
+    }
+    const date = document.createElement('time');
+    date.dateTime = signal.date;
+    date.textContent = signalTableDate.format(new Date(signal.date));
+    row.insertCell().append(date);
+    row.insertCell().textContent = signal.time + ' CET';
+  }
+  if (selectedSignal) drawSignalHistory(selectedSignal);
+  updateFilterControls();
+}
+function updateFilterControls() {
+  for (const [kind, buttons] of Object.entries(filterButtons)) {
+    const allSelected = buttons.every(button => button.getAttribute('aria-pressed') === 'true');
+    document.querySelector('[data-all="' + kind + '"]').textContent = allSelected ? 'Clear all' : 'Select all';
+  }
+}
+document.querySelectorAll('[data-all]').forEach(control => control.addEventListener('click', () => {
+  const buttons = filterButtons[control.dataset.all];
+  const select = !buttons.every(button => button.getAttribute('aria-pressed') === 'true');
+  buttons.forEach(button => button.setAttribute('aria-pressed', String(select)));
+  render();
+}));
+function drawSignalHistory(signal) {
+  document.querySelector('#signal-chart-title').textContent = signal.ticker + ' · ' + signal.name;
+  const side = signal.side || 'Buy';
+  const priceLabel = document.querySelector('#signal-chart-price');
+  priceLabel.textContent = side + ' signal · ' + signal.price;
+  priceLabel.className = side === 'Sell' ? 'sell-key' : 'buy-key';
+  document.querySelector('#signal-chart-time').textContent = signalDate.format(new Date(signal.date)) + ' · ' + signal.time + ' CET';
+  historyChart.setAttribute('aria-label', 'Illustrative one-year weekly price line for ' + signal.ticker + ', ending at the selected ' + side.toLowerCase() + ' signal at ' + signal.price);
+  const width = historyChart.clientWidth;
+  const height = historyChart.clientHeight;
+  const scale = window.devicePixelRatio || 1;
+  historyChart.width = Math.round(width * scale);
+  historyChart.height = Math.round(height * scale);
+  const ctx = historyChart.getContext('2d');
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  const seed = [...signal.ticker].reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  const currency = signal.price[0];
+  const signalPrice = Number(signal.price.replace(/[^0-9.]/g, ''));
+  let random = seed;
+  let close = 1;
+  const path = Array.from({ length: 252 }, () => {
+    random = (Math.imul(random, 1664525) + 1013904223) >>> 0;
+    close *= 1 + .0007 + (random / 2 ** 32 - .5) * .045;
+    return close;
+  });
+  const values = path.map(value => value / path.at(-1) * signalPrice);
+  // Group the simulated sessions into weeks, ending on the signal weekday.
+  const weekday = new Date(signal.date).getUTCDay();
+  const lastWeekDays = weekday === 0 ? 5 : Math.min(weekday, 5);
+  const weeklyPrices = [];
+  for (let end = values.length; end > 0;) {
+    weeklyPrices.unshift(values[end - 1]);
+    end -= end === values.length ? lastWeekDays : 5;
+  }
+  const min = Math.min(...weeklyPrices);
+  const range = Math.max(...weeklyPrices) - min;
+  const right = width - 58;
+  const bottom = height - 23;
+  const xAt = i => 8 + i * (right - 8) / (weeklyPrices.length - 1);
+  const yAt = price => bottom - (price - min) / range * (bottom - 14);
+  ctx.strokeStyle = '#343746';
+  ctx.fillStyle = '#a9adc0';
+  ctx.lineWidth = 1;
+  ctx.font = '11px system-ui';
+  for (let i = 0; i <= 3; i++) {
+    const y = bottom - i * (bottom - 14) / 3;
+    ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(right, y); ctx.stroke();
+    ctx.fillText(currency + Math.round(min + range * i / 3).toLocaleString('en-US'), right + 12, y + 4);
+  }
+  const monthLabel = new Intl.DateTimeFormat('en', { month: 'short', year: '2-digit', timeZone: 'UTC' });
+  for (const fraction of [0, .5, 1]) {
+    const date = new Date(Date.parse(signal.date) - Math.round(365 * (1 - fraction)) * 86400000);
+    ctx.textAlign = fraction === 0 ? 'left' : fraction === 1 ? 'right' : 'center';
+    ctx.fillText(monthLabel.format(date), 8 + (right - 8) * fraction, height - 5);
+  }
+  ctx.strokeStyle = '#e3e5ee';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(xAt(0), yAt(weeklyPrices[0]));
+  for (let i = 1; i < weeklyPrices.length; i++) {
+    ctx.lineTo(xAt(i), yAt(weeklyPrices[i]));
+  }
+  ctx.stroke();
+  const x = xAt(weeklyPrices.length - 1);
+  const y = yAt(signalPrice);
+  const connector = document.querySelector('#signal-connector');
+  const panelRect = historyPanel.getBoundingClientRect();
+  const plotRect = historyChart.getBoundingClientRect();
+  const label = document.querySelector('.chart-signal-meta');
+  label.style.transform = '';
+  const labelRect = label.getBoundingClientRect();
+  const signalX = plotRect.left + x;
+  label.style.transform = `translateX(${plotRect.right - labelRect.right}px)`;
+  const line = connector.querySelector('line');
+  line.setAttribute('x1', signalX - panelRect.left);
+  line.setAttribute('y1', labelRect.bottom - panelRect.top);
+  line.setAttribute('x2', signalX - panelRect.left);
+  line.setAttribute('y2', plotRect.top + y - panelRect.top);
+  connector.style.color = side === 'Sell' ? '#ffabb5' : '#94e1ba';
+  const pulse = document.querySelector('#signal-pulse');
+  pulse.style.color = side === 'Sell' ? '#ffabb5' : '#94e1ba';
+  pulse.hidden = false;
+  pulse.style.left = x + 'px';
+  pulse.style.top = y + 'px';
+  ctx.fillStyle = side === 'Sell' ? '#ffabb5' : '#94e1ba';
+  ctx.beginPath();
+  ctx.arc(x, y, 5, 0, Math.PI * 2);
+  ctx.fill();
+  signalHistoryPoints = weeklyPrices.map((price, index) => ({
+    x: xAt(index), y: yAt(price), price,
+    date: new Date(Date.parse(signal.date) - (weeklyPrices.length - 1 - index) * 7 * 86400000),
+    currency
+  }));
+  document.querySelector('#signal-tooltip').hidden = true;
+}
+const signalTooltip = document.querySelector('#signal-tooltip');
+function showSignalTooltip(event) {
+  if (!signalHistoryPoints.length) return;
+  const rect = historyChart.getBoundingClientRect();
+  const pointerX = event.clientX - rect.left;
+  const point = signalHistoryPoints.reduce((closest, candidate) =>
+    Math.abs(candidate.x - pointerX) < Math.abs(closest.x - pointerX) ? candidate : closest
+  );
+  signalTooltip.textContent = `${signalDate.format(point.date)} · ${point.currency}${point.price.toFixed(2)}`;
+  signalTooltip.hidden = false;
+  signalTooltip.style.left = `${Math.max(4, Math.min(point.x, rect.width - signalTooltip.offsetWidth - 4))}px`;
+  signalTooltip.style.top = `${Math.max(0, point.y - signalTooltip.offsetHeight - 8)}px`;
+}
+historyChart.addEventListener('pointermove', showSignalTooltip);
+historyChart.addEventListener('pointerdown', showSignalTooltip);
+historyChart.addEventListener('pointerleave', () => { signalTooltip.hidden = true; });
+window.addEventListener('resize', () => { if (selectedSignal) drawSignalHistory(selectedSignal); });
+search.addEventListener('input', render);
+Object.values(filterButtons).flat().forEach(button => button.addEventListener('click', () => {
+  button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+  render();
+}));
+for (const button of document.querySelectorAll('[data-account]')) {
+  button.onclick = () => show('Account access', 'A future version will support sign-in with Google or an email link. This local preview does not collect data.');
+}
+for (const button of document.querySelectorAll('[data-signup]')) {
+  button.onclick = () => show('Create a free account', 'Account creation is not available in this preview yet.');
+}
+document.querySelector('#alert-example').onclick = () => show('WhatsApp alerts', 'Sign-up is not available in this preview yet. A typical alert would say: ASML · Buy signal · 10:15 CET.');
+render();
+
+const backtestPerformance = {
+  mag7: [
+    ['2026 YTD', 28.13366132, 9.79777348],
+    ['2025', 54.47409465, 25.8114338],
+  ],
+  sectors: [
+    ['2026 YTD', 15.59867945, 6.25015446],
+    ['2025', 25.98588899, 11.36308215],
+  ],
+};
+const universe = document.querySelector('#universe');
+const performanceBody = document.querySelector('#performance-rows');
+function renderPerformance() {
+  performanceBody.replaceChildren();
+  for (const [period, strategy, dca] of backtestPerformance[universe.value]) {
+    const row = performanceBody.insertRow();
+    const label = document.createElement('th');
+    label.scope = 'row';
+    label.textContent = period;
+    row.append(label);
+    row.insertCell().textContent = strategy.toFixed(1) + '%';
+    row.insertCell().textContent = dca.toFixed(1) + '%';
+    const uplift = (strategy - dca) / dca * 100;
+    const cell = row.insertCell();
+    cell.className = uplift < 0 ? 'negative' : 'positive';
+    cell.textContent = (uplift > 0 ? '+' : '') + uplift.toFixed(0) + '%';
+  }
+}
+universe.addEventListener('change', renderPerformance);
+const [, sectorSignalReturn, sectorHoldReturn] = backtestPerformance.sectors[0];
+document.querySelector('.comparison-bar.baseline').style.width = (sectorHoldReturn / sectorSignalReturn * 100) + '%';
+const sectorMultiple = (sectorSignalReturn / sectorHoldReturn).toFixed(1) + '×';
+for (const [method, value] of [['hold', sectorHoldReturn], ['signal', sectorSignalReturn]]) {
+  document.querySelectorAll('[data-sector-return="' + method + '"]').forEach(label => {
+    label.textContent = value.toFixed(Number(label.dataset.decimals ?? 1)) + '%';
+  });
+}
+document.querySelectorAll('[data-sector-multiple]').forEach(label => {
+  label.textContent = sectorMultiple;
+});
+document.querySelectorAll('a[href="#sector-backtest"]').forEach(link => {
+  link.addEventListener('click', () => {
+    universe.value = 'sectors';
+    renderPerformance();
+    document.querySelector('#sector-backtest').open = true;
+  });
+});
+renderPerformance();
+
+function drawJourneyChart(canvas) {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  const values = [42, 48, 44, 37, 31, 39, 45, 54, 50, 42, 36, 44, 53, 63, 58, 65, 72];
+  const point = i => [12 + i * (width - 24) / (values.length - 1), height - 24 - (values[i] - 25) / 55 * (height - 36)];
+  ctx.strokeStyle = '#343746';
+  for (let i = 1; i < 4; i++) {
+    ctx.beginPath(); ctx.moveTo(0, i * height / 4); ctx.lineTo(width, i * height / 4); ctx.stroke();
+  }
+  ctx.beginPath();
+  values.forEach((value, i) => {
+    const [x, y] = point(i);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = '#bfaaff'; ctx.lineWidth = 2; ctx.stroke();
+  const monthly = canvas.dataset.chart === 'monthly';
+  const marks = monthly ? [1, 4, 7, 10, 13, 16] : [4, 7, 10, 16];
+  marks.forEach((index, i) => {
+    const [x, y] = point(index);
+    ctx.fillStyle = monthly || i % 2 === 0 ? '#94e1ba' : '#ffabb5';
+    ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.fillStyle = '#a9adc0';
+  ctx.font = '9px system-ui';
+  ctx.textAlign = 'center';
+  [1, 4, 7, 10, 13, 16].forEach((index, i) => {
+    ctx.fillText(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'][i], point(index)[0], height - 5);
+  });
+}
+const journeyCharts = document.querySelectorAll('.journey-chart');
+function drawJourneyCharts() { journeyCharts.forEach(drawJourneyChart); }
+drawJourneyCharts();
+window.addEventListener('resize', drawJourneyCharts);
+
+
+document.addEventListener('click', event => {
+  for (const menu of document.querySelectorAll('.filter-menu[open]')) {
+    if (!menu.contains(event.target)) menu.open = false;
+  }
+});
+document.querySelector('.filter-menus').addEventListener('keydown', event => {
+  const menu = event.target.closest('.filter-menu[open]');
+  if (event.key !== 'Escape' || !menu) return;
+  event.preventDefault();
+  menu.open = false;
+  menu.querySelector('summary').focus();
+});
