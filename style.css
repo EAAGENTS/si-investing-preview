@@ -327,3 +327,5 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   .intro-benefits li{gap:5px}
   .intro-copy > .primary{grid-area:auto;margin-top:14px;padding:9px 10px;font-size:.8rem;gap:8px}
 }
+
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
