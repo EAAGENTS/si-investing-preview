@@ -318,7 +318,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   .intro{grid-template-columns:minmax(0,1fr) clamp(96px,29vw,120px);grid-template-areas:none;gap:10px;align-items:center}
   .intro-copy{display:block;min-width:0}
   .intro h1{margin:0 0 10px;font-size:clamp(1.05rem,4.7vw,1.45rem);line-height:1.08}
-  .phone-visual{grid-area:auto;width:100%;margin:0;transform:none}
+  .phone-visual{grid-area:auto;width:100%;margin:0;transform:rotate(3deg)}
   .phone-screen{height:clamp(190px,57vw,225px)}
   .intro-result{grid-area:auto;margin:0}
   .intro-result-value{font-size:clamp(.78rem,3.2vw,1.05rem);white-space:normal}
