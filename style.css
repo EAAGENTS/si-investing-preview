@@ -428,3 +428,9 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .journey-summary strong{display:block;width:max-content;margin:0 auto;font-size:1rem}
 .journey-summary-start,.journey-summary-end{position:absolute;bottom:0;color:var(--text);font-size:.78rem;font-weight:700;white-space:nowrap}
 .journey-summary-start{left:5%}.journey-summary-end{right:5%}
+
+.journey-summary-start,.journey-summary-end{font-size:clamp(.9rem,3.8vw,1.08rem);transform:translateX(-50%)}
+.journey-summary-start{left:25%}.journey-summary-end{left:75%;right:auto}
+.wheel-sector{font-family:inherit;cursor:pointer}
+.wheel-sector:focus-visible{outline:2px solid var(--green);outline-offset:2px;z-index:2}
+.journey-example .sector-detail{min-height:2.5em;margin:0;color:var(--muted);font-size:.72rem;line-height:1.25}

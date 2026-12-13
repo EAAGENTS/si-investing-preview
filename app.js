@@ -329,6 +329,13 @@ function drawJourneyChart(canvas) {
     ctx.fillText(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'][i], point(index)[0], height - 5);
   });
 }
+const sectorDetail = document.querySelector('#sector-detail');
+for (const sector of document.querySelectorAll('.wheel-sector')) {
+  const showSector = () => { sectorDetail.textContent = sector.dataset.sector; };
+  sector.addEventListener('mouseenter', showSector);
+  sector.addEventListener('focus', showSector);
+  sector.addEventListener('click', showSector);
+}
 const journeyCharts = document.querySelectorAll('.journey-chart');
 function drawJourneyCharts() { journeyCharts.forEach(drawJourneyChart); }
 drawJourneyCharts();
