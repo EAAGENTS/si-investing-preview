@@ -401,3 +401,15 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .journey-summary{height:60px;align-items:flex-start}
 .journey-summary strong{margin-top:0}
 .journey-summary svg{top:12px;width:90%;height:45px}
+
+.journey-panel{text-align:center}
+.journey-panel:first-child{background:#242133;border-color:#554969}
+.journey-panel:last-child{background:#292438;border-color:#9c8454}
+.journey-method{color:var(--text);font-weight:600}
+.journey-universe{width:min(100%,290px)}
+.sector-wheel{container-type:size}
+.wheel-sector,.wheel-sector[title="Communication Services"],.wheel-sector[title="Consumer Discretionary"]{width:20%;height:11%;min-height:0;padding:1px;font-size:clamp(.42rem,3cqw,.6rem);overflow-wrap:anywhere}
+.wheel-sector small{font-size:.9em!important}
+.wheel-budget{width:20%;font-size:clamp(.55rem,3.8cqw,.7rem)}
+@media(max-width:600px){.journey-universe{width:min(100%,290px)}.wheel-sector,.wheel-sector[title="Communication Services"],.wheel-sector[title="Consumer Discretionary"]{font-size:clamp(.42rem,3cqw,.6rem)}}
+.wheel-sector[title="Communication Services"],.wheel-sector[title="Consumer Discretionary"]{font-size:clamp(.35rem,2.35cqw,.45rem);overflow-wrap:normal}
