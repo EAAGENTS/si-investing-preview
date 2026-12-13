@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SI Investing — Signals</title>
-<link rel="stylesheet" href="style.css?v=formula-rotation-wheel-1">
-<script src="app.js?v=formula-rotation-wheel-1" defer></script>
+<link rel="stylesheet" href="style.css?v=formula-rotation-universe-1">
+<script src="app.js?v=formula-rotation-universe-1" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -203,7 +203,11 @@
     <div class="rotation-explainer">
       <h3>Move between sectors</h3>
       <p>When a sell signal frees up money, a later buy signal can put it to work in another S&amp;P 500 sector.</p>
-      <div class="rotation-wheel" role="img" aria-label="Example of sector rotation: money from selling technology returns to the shared investment budget, then can be used to buy energy. Other sectors connect to the same budget.">
+      <div class="rotation-comparison" role="img" aria-label="Two approaches to the S&amp;P 500: hold the whole index, or rotate a shared budget between its sectors. This example sells technology and later buys energy.">
+        <div class="rotation-whole"><strong>S&amp;P 500</strong><span>Buy &amp; hold</span></div>
+        <span class="rotation-comparison-arrow" aria-hidden="true">→</span>
+        <div class="rotation-universe"><span class="rotation-universe-title">S&amp;P 500 sectors</span>
+      <div class="rotation-wheel" aria-hidden="true">
         <svg viewBox="0 0 320 230" aria-hidden="true">
           <defs><marker id="rotation-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
           <g class="rotation-spokes"><path d="M160 115L160 28M160 115L269 68M160 115L269 165M160 115L160 203M160 115L51 165M160 115L51 68"/></g>
@@ -217,6 +221,8 @@
         <span class="rotation-sector sector-lower-left">Industrials</span>
         <span class="rotation-sector sector-upper-left">Utilities</span>
         <span class="rotation-hub">Investment<br>budget</span>
+      </div>
+        </div>
       </div>
       <p>In the sector backtest, eligible spare cash was invested in SPY between sector trades.</p>
     </div>
