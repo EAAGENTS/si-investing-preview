@@ -448,10 +448,6 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .journey-panel .journey-description{margin:4px 0 0;color:var(--muted);font-size:.76rem;line-height:1.4}
 .journey-panel .journey-legend{justify-content:center;margin-top:8px}
 
-.journey-example .example-heading {
-  justify-content: flex-end;
-}
-
 .journey-example .journey-summary strong {
   background: var(--card);
 }
@@ -462,7 +458,8 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 }
 
 .journey-card-heading {
-  margin: -12px -12px 10px;
+  position: static;
+  margin: -12px -12px 18px;
   padding: 10px 8px;
   border-radius: 9px 9px 0 0;
   background: #292c35;
@@ -497,6 +494,13 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   display: block;
   margin-top: 4px;
   color: var(--text);
-  font-size: clamp(.88rem, 2.5vw, 1.08rem);
+  font-size: clamp(1rem, 3vw, 1.25rem);
   line-height: 1.25;
+}
+
+.journey-example .journey-figures-note {
+  max-width: none;
+  margin-top: 8px;
+  text-align: right;
+  font-size: .72rem;
 }
