@@ -478,7 +478,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 
 .journey-approach {
   color: var(--muted);
-  font-size: .72rem;
+  font-size: .86rem;
   font-weight: 600;
 }
 
