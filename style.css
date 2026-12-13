@@ -340,3 +340,11 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   .mobile-nav a{display:block;padding:9px 10px;border-radius:6px}
   .mobile-nav a:hover,.mobile-nav a:focus-visible{background:#302943}
 }
+
+.rotation-explainer{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.rotation-explainer h3{margin:0;font-size:1rem}
+.rotation-explainer p{font-size:.86rem}
+.rotation-flow{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0;flex-wrap:wrap;font-size:.8rem}
+.rotation-flow span:nth-child(odd){padding:8px 10px;border:1px solid #625477;border-radius:20px;background:#302943;color:var(--text);text-align:center}
+.rotation-flow span:nth-child(even){color:var(--green)}
+@media(max-width:600px){.rotation-flow{gap:4px;font-size:.7rem;flex-wrap:nowrap}.rotation-flow span:nth-child(odd){padding:7px 6px}}
