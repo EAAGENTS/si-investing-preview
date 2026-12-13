@@ -440,3 +440,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .journey-panel>strong:first-child,.journey-chart-title{gap:7px}
 .journey-step{display:inline-grid;place-items:center;flex:0 0 1.35rem;height:1.35rem;border-radius:50%;background:#7dbba0;color:#322653;font-size:.7rem;line-height:1}
 .journey-summary-start,.journey-summary-end{font-size:clamp(.72rem,3vw,1rem)}
+
+.benefit-info{position:relative;display:inline-flex;flex:none}
+.benefit-info-button{display:grid;place-items:center;width:17px;height:17px;padding:0;border:1px solid #9a8dbb;border-radius:50%;background:transparent;color:#d4c9f0;font:inherit;font-size:.68rem;line-height:1}
+.benefit-tooltip:not([hidden]){position:absolute;z-index:6;right:0;bottom:calc(100% + 8px);width:220px;max-width:70vw;padding:9px 11px;border:1px solid #625477;border-radius:8px;background:#242332;color:var(--text);font-size:.78rem;line-height:1.4;box-shadow:0 6px 18px #0006}

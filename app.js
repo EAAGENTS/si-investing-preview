@@ -231,6 +231,19 @@ Object.values(filterButtons).flat().forEach(button => button.addEventListener('c
 for (const button of document.querySelectorAll('[data-account]')) {
   button.onclick = () => show('Account access', 'A future version will support sign-in with Google or an email link. This local preview does not collect data.');
 }
+for (const info of document.querySelectorAll('.benefit-info')) {
+  const button = info.querySelector('.benefit-info-button');
+  const tooltip = info.querySelector('.benefit-tooltip');
+  const setOpen = open => {
+    tooltip.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  };
+  info.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') setOpen(true); });
+  info.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && document.activeElement !== button) setOpen(false); });
+  button.addEventListener('click', () => setOpen(tooltip.hidden));
+  button.addEventListener('blur', () => setOpen(false));
+  button.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
+}
 document.querySelectorAll('.mobile-nav a').forEach(link => {
   link.addEventListener('click', () => { document.querySelector('.mobile-nav').open = false; });
 });
