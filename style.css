@@ -297,3 +297,19 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 
 .signal-chart-heading > div:first-child{min-width:0;flex:1}
 .signal-chart-heading .chart-signal-meta{flex:0 0 auto;white-space:nowrap}
+
+@media(max-width:600px){
+  .intro{grid-template-columns:minmax(0,1fr) clamp(105px,32vw,135px);grid-template-areas:"headline phone" "result result" "goal goal" "benefits benefits" "action action";gap:8px 12px;align-items:center}
+  .intro-copy{display:contents}
+  .intro h1{grid-area:headline;margin:0;font-size:clamp(1.35rem,6.1vw,2rem);line-height:1.08}
+  .phone-visual{grid-area:phone;width:100%;margin:0;transform:none;justify-self:end}
+  .phone-screen{height:clamp(190px,57vw,225px)}
+  .phone-time{font-size:1.5rem;margin-top:18px}
+  .phone-alert{top:72px;left:6px;right:6px;padding:8px;font-size:.58rem}
+  .phone-alert div{font-size:.48rem}
+  .phone-action{font-size:.56rem;padding:5px}
+  .intro-result{grid-area:result;margin-top:8px}
+  .intro .intro-goal{grid-area:goal;margin:0}
+  .intro-benefits{grid-area:benefits;margin:8px 0 0}
+  .intro-copy > .primary{grid-area:action;justify-self:start;margin-top:12px}
+}
