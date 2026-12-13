@@ -329,13 +329,31 @@ function drawJourneyChart(canvas) {
     ctx.fillText(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'][i], point(index)[0], height - 5);
   });
 }
-const sectorDetail = document.querySelector('#sector-detail');
+const sectorTooltip = document.querySelector('#sector-tooltip');
+const sectorWheel = document.querySelector('.sector-wheel');
 for (const sector of document.querySelectorAll('.wheel-sector')) {
-  const showSector = () => { sectorDetail.textContent = sector.dataset.sector; };
+  sector.setAttribute('aria-describedby', 'sector-tooltip');
+  const showSector = () => {
+    sectorTooltip.textContent = sector.dataset.sector;
+    sectorTooltip.hidden = false;
+    const wheelRect = sectorWheel.getBoundingClientRect();
+    const sectorRect = sector.getBoundingClientRect();
+    const left = sectorRect.left - wheelRect.left + sectorRect.width / 2 - sectorTooltip.offsetWidth / 2;
+    sectorTooltip.style.left = `${Math.max(4, Math.min(left, wheelRect.width - sectorTooltip.offsetWidth - 4))}px`;
+    const above = sectorRect.top - wheelRect.top - sectorTooltip.offsetHeight - 7;
+    sectorTooltip.style.top = `${above >= 0 ? above : sectorRect.bottom - wheelRect.top + 7}px`;
+  };
   sector.addEventListener('mouseenter', showSector);
   sector.addEventListener('focus', showSector);
   sector.addEventListener('click', showSector);
+  sector.addEventListener('mouseleave', () => {
+    if (document.activeElement !== sector) sectorTooltip.hidden = true;
+  });
+  sector.addEventListener('blur', () => { sectorTooltip.hidden = true; });
 }
+document.addEventListener('pointerdown', event => {
+  if (!event.target.closest('.wheel-sector')) sectorTooltip.hidden = true;
+});
 const journeyCharts = document.querySelectorAll('.journey-chart');
 function drawJourneyCharts() { journeyCharts.forEach(drawJourneyChart); }
 drawJourneyCharts();

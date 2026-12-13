@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SI Investing — Signals</title>
-<link rel="stylesheet" href="style.css?v=formula-comparison-8">
-<script src="app.js?v=formula-comparison-8" defer></script>
+<link rel="stylesheet" href="style.css?v=formula-comparison-9">
+<script src="app.js?v=formula-comparison-9" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -198,7 +198,6 @@
         <div class="journey-panel">
           <strong>Invest in the S&amp;P 500</strong>
           <div class="journey-universe journey-whole" role="img" aria-label="S&amp;P 500 as one investment"><strong>S&amp;P 500</strong></div>
-          <div class="sector-detail" aria-hidden="true"></div>
           <span class="journey-chart-title">Monthly buy &amp; hold (DCA)</span>
           <canvas class="journey-chart" data-chart="monthly" role="img" aria-label="Illustrative price chart with monthly investment markers"></canvas>
         </div>
@@ -219,15 +218,14 @@
               <button type="button" class="wheel-sector " style="left:16.34%;top:34.63%" data-sector="Utilities" aria-label="Utilities">Utilities</button>
               <button type="button" class="wheel-sector " style="left:30.0%;top:18.87%" data-sector="Communication Services" aria-label="Communication Services">Comms</button>
               <span class="wheel-budget">Cash</span>
+              <span id="sector-tooltip" role="tooltip" hidden></span>
             </div>
           </div>
-          <p class="sector-detail" id="sector-detail" aria-live="polite">Hover or tap a sector for its full name</p>
           <span class="journey-chart-title">Buy &amp; sell with signals</span>
           <canvas class="journey-chart" data-chart="signals" role="img" aria-label="Illustrative price chart with buy and sell markers"></canvas>
         </div>
       </div>
       <div class="journey-legend"><span class="buy-key">● Buy</span><span class="sell-key">● Sell</span></div>
-      <p class="sector-key">Comms: Communication Services · Cons. disc.: Consumer Discretionary · Staples: Consumer Staples · Finance: Financials · Industry: Industrials</p>
       <p>When a sale frees up money, a later buy signal can put it to work in another sector. In the backtest, eligible spare cash was invested in SPY between sector trades.</p>
       <p>The charts illustrate the two approaches. The returns come from the 11 S&amp;P 500 sector ETF backtest for January–September 2026.</p>
     </div>
