@@ -449,11 +449,6 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .journey-panel .journey-description{flex:1;min-height:4.2em;margin:4px 0 0;color:var(--muted);font-size:.76rem;line-height:1.4}
 .journey-panel .journey-legend{justify-content:center;margin-top:8px}
 
-.journey-example {
-  background: #262136;
-  border-color: #514566;
-}
-
 .journey-example .example-heading h3 {
   margin: 0;
   color: var(--text);
@@ -461,6 +456,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   line-height: 1.25;
 }
 
-.journey-example .journey-summary strong {
-  background: #262136;
+.journey-panel .journey-chart-title {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
 }
