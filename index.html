@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SI Investing — Signals</title>
-<link rel="stylesheet" href="style.css?v=formula-step-badges-2">
+<link rel="stylesheet" href="style.css?v=formula-local-batch-1">
 <script src="app.js?v=preview-assets-1" defer></script>
 </head>
 <body>
@@ -186,16 +186,7 @@
   </section>
   <section id="formula" class="formula">
     <h2>The signal formula</h2>
-    <p>Our signals help you decide when to buy, when to sell and where to put your cash next.</p>
-    <p>Our formula looks at price moves, momentum and longer-term trends for chances to buy after a drop or sell after a rally. The exact rules are our secret sauce.</p>
-    <ul class="formula-principles">
-      <li><span aria-hidden="true">✓</span><div><strong>Minute-by-minute scanning</strong><p>We check new prices and flag opportunities when the rules match.</p></div></li>
-      <li><span aria-hidden="true">✓</span><div><strong>Rules, not emotions</strong><p>The formula follows its rules even when fear or excitement can cloud judgment.</p></div></li>
-      <li><span aria-hidden="true">✓</span><div><strong>Built for consistency</strong><p>We look for rules that hold up across different years, stocks and sectors.</p></div></li>
-      <li><span aria-hidden="true">✓</span><div><strong>Risk management</strong><p>We aim for higher returns while keeping risk in check. We never put all our money in one sector.</p></div></li>
-      <li><span aria-hidden="true">✓</span><div><strong>Monthly review</strong><p>We use a rolling window of price history and test possible improvements each month.</p></div></li>
-    </ul>
-    <p>Buying an S&amp;P 500 fund each month gives you broad exposure in one investment. It’s our benchmark. With the same monthly budget, our approach uses signals to decide when to put cash to work or move it between sectors.</p>
+    <p>Our goal is to outperform monthly dollar-cost averaging into an S&amp;P 500 index fund. With the same monthly budget, we use buy and sell signals to rotate between sectors as prices move.</p>
     <div class="formula-example journey-example">
       <div class="journey-summary" aria-label="Signal strategy return compared with monthly buy and hold">
         <strong><span data-sector-multiple>2.5×</span> return<a class="performance-note-link" href="#sector-backtest" aria-label="See the sector ETF backtest behind this comparison">*</a></strong>
@@ -207,10 +198,10 @@
         <div class="journey-panel">
           <div class="journey-card-heading"><span class="journey-approach">Benchmark</span><h3 class="journey-card-title">Dollar-cost averaging</h3><span class="journey-card-scope">S&amp;P 500 index fund</span></div>
           <strong><span class="journey-step" aria-hidden="true">1</span>Invest in the entire S&amp;P 500</strong>
-          <span class="journey-method">Market-cap weighted.<br>Rebalanced quarterly.</span>
+          <span class="journey-method">Companies weighted by market capitalization.<br>Rebalanced every 3 months.</span>
           <div class="journey-universe journey-whole" role="img" aria-label="S&amp;P 500 as one investment"><strong>S&amp;P 500</strong></div>
           <span class="journey-chart-title"><span class="journey-step" aria-hidden="true">2</span>Buy &amp; hold monthly</span>
-          <p class="journey-description">Buy a fixed amount each month and hold.</p>
+          <p class="journey-description">Set aside the same amount each month.<br>Buy on the first trading day and hold.</p>
           <canvas class="journey-chart" data-chart="monthly" role="img" aria-label="Illustrative price chart with monthly investment markers"></canvas>
           <div class="journey-legend"><span class="buy-key">● Buy</span></div>
         </div>
@@ -237,13 +228,22 @@
             </div>
           </div>
           <span class="journey-chart-title"><span class="journey-step" aria-hidden="true">2</span>Buy &amp; sell with signals</span>
-          <p class="journey-description">Look to buy after dips and sell after rallies.</p>
+          <p class="journey-description">Set aside the same amount each month.<br>Look to buy after dips and sell after rallies.</p>
           <canvas class="journey-chart" data-chart="signals" role="img" aria-label="Illustrative price chart with buy and sell markers"></canvas>
           <div class="journey-legend"><span class="buy-key">● Buy</span><span class="sell-key">● Sell</span></div>
         </div>
       </div>
       <p class="journey-figures-note"><a href="#sector-backtest">Illustrative figures</a></p>
     </div>
+    <p>Our formula takes a contrarian approach. It looks at recent price moves and longer-term trends to spot chances to buy after a dip or sell after a rally. The exact rules are our secret sauce.</p>
+    <ul class="formula-principles">
+      <li><span aria-hidden="true">✓</span><div><strong>Minute-by-minute scanning</strong><p>We check new prices and flag opportunities when the rules match.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>One formula, multiple indicators</strong><p>We combine several measures of how prices move to decide when to signal.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Rules, not emotions</strong><p>The formula follows its rules even when fear or excitement can cloud judgment.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Built for consistency</strong><p>We look for rules that hold up across different years, stocks and sectors.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Risk management</strong><p>We aim for higher returns while keeping risk in check. We never put all our money in one sector.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Monthly review</strong><p>We use a rolling window of price history and test possible improvements each month.</p></div></li>
+    </ul>
   </section>
   <section id="about" class="formula founder-story">
     <h2>Why I started SI Investing</h2>
