@@ -465,7 +465,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   margin: -12px -12px 10px;
   padding: 10px 8px;
   border-radius: 9px 9px 0 0;
-  background: #2a263a;
+  background: #292c35;
 }
 
 .journey-panel:last-child .journey-card-heading {
@@ -487,4 +487,15 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 
 .journey-panel:last-child .journey-approach {
   color: var(--green);
+}
+
+.journey-summary + .journey-panels {
+  margin-top: 20px;
+}
+
+.journey-card-scope {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .75rem;
 }
