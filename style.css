@@ -278,6 +278,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .faq-list p{padding:0 18px 16px;font-size:.9rem}
 
 .founder-signoff{display:flex;align-items:center;justify-content:flex-start;gap:20px;margin-top:22px}
+.founder-story .founder-signoff + p{margin-top:24px}
 .founder-signoff .founder-photo{margin:0;flex:none}
 .founder-story .founder-signoff .founder-signature{margin:0}
 .founder-story .founder-role{margin:2px 0 0;font-size:.88rem}
