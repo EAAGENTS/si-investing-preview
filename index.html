@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SI Investing — Signals</title>
-<link rel="stylesheet" href="style.css?v=formula-rotation-universe-1">
-<script src="app.js?v=formula-rotation-universe-1" defer></script>
+<link rel="stylesheet" href="style.css?v=formula-comparison-1">
+<script src="app.js?v=formula-comparison-1" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -188,25 +188,23 @@
     <blockquote class="formula-quote">“greedy only when others are fearful.” <a href="https://www.berkshirehathaway.com/letters/1986.html">Warren Buffett · 1986</a></blockquote>
     <div class="formula-example journey-example">
       <div class="example-heading"><strong>Two ways to invest</strong><span>Illustration</span></div>
-      <p>From regular investing to acting on signals.</p>
       <div class="journey-panels">
-        <div class="journey-panel"><strong>Monthly buy &amp; hold</strong><canvas class="journey-chart" data-chart="monthly" role="img" aria-label="Illustrative price chart with monthly investment markers"></canvas><small><span data-sector-return="hold">6.3%</span> return</small></div>
+        <div class="journey-panel">
+          <strong>Monthly buy &amp; hold</strong>
+          <span class="journey-method">Invest in the S&amp;P 500</span>
+          <div class="journey-universe journey-whole" role="img" aria-label="S&amp;P 500 as one investment"><strong>S&amp;P 500</strong></div>
+          <canvas class="journey-chart" data-chart="monthly" role="img" aria-label="Illustrative price chart with monthly investment markers"></canvas>
+          <small><span data-sector-return="hold">6.3%</span> return</small>
+        </div>
         <div class="journey-transition">
           <div class="journey-arrow" aria-hidden="true">→</div>
           <strong><span data-sector-multiple>2.5×</span><br>return<a class="performance-note-link" href="#sector-backtest" aria-label="See the sector ETF backtest behind this comparison">*</a></strong>
         </div>
-        <div class="journey-panel"><strong>Buy &amp; sell signals</strong><canvas class="journey-chart" data-chart="signals" role="img" aria-label="Illustrative price chart with buy and sell markers"></canvas><small><span data-sector-return="signal">15.6%</span> return</small></div>
-      </div>
-      <div class="journey-legend"><span class="buy-key">● Buy</span><span class="sell-key">● Sell</span></div>
-      <p>The charts illustrate the two approaches. The returns come from the 11 S&amp;P 500 sector ETF backtest for January–September 2026.</p>
-    </div>
-    <div class="rotation-explainer">
-      <h3>Move between sectors</h3>
-      <p>When a sell signal frees up money, a later buy signal can put it to work in another S&amp;P 500 sector.</p>
-      <div class="rotation-comparison" role="img" aria-label="Two approaches to the S&amp;P 500: hold the whole index, or rotate a shared budget between its sectors. This example sells technology and later buys energy.">
-        <div class="rotation-whole"><strong>S&amp;P 500</strong><span>Buy &amp; hold</span></div>
-        <span class="rotation-comparison-arrow" aria-hidden="true">→</span>
-        <div class="rotation-universe"><span class="rotation-universe-title">S&amp;P 500 sectors</span>
+        <div class="journey-panel">
+          <strong>Buy &amp; sell with signals</strong>
+          <span class="journey-method">Move between S&amp;P 500 sectors</span>
+          <div class="journey-universe journey-sectors" role="img" aria-label="Example sector rotation: a technology sale returns money to the shared budget, then a later signal buys energy.">
+            <span class="rotation-universe-title">S&amp;P 500 sectors</span>
       <div class="rotation-wheel" aria-hidden="true">
         <svg viewBox="0 0 320 230" aria-hidden="true">
           <defs><marker id="rotation-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
@@ -222,9 +220,14 @@
         <span class="rotation-sector sector-upper-left">Utilities</span>
         <span class="rotation-hub">Investment<br>budget</span>
       </div>
+          </div>
+          <canvas class="journey-chart" data-chart="signals" role="img" aria-label="Illustrative price chart with buy and sell markers"></canvas>
+          <small><span data-sector-return="signal">15.6%</span> return</small>
         </div>
       </div>
-      <p>In the sector backtest, eligible spare cash was invested in SPY between sector trades.</p>
+      <div class="journey-legend"><span class="buy-key">● Buy</span><span class="sell-key">● Sell</span></div>
+      <p>When a sale frees up money, a later buy signal can put it to work in another sector. In the backtest, eligible spare cash was invested in SPY between sector trades.</p>
+      <p>The charts illustrate the two approaches. The returns come from the 11 S&amp;P 500 sector ETF backtest for January–September 2026.</p>
     </div>
     <ul class="formula-principles">
       <li><span aria-hidden="true">✓</span><div><strong>Multiple indicators</strong><p>Price movement, momentum and the broader trend work together to find signals.</p></div></li>
