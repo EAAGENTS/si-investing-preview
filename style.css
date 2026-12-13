@@ -413,3 +413,8 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .wheel-budget{width:20%;font-size:clamp(.55rem,3.8cqw,.7rem)}
 @media(max-width:600px){.journey-universe{width:min(100%,290px)}.wheel-sector,.wheel-sector[title="Communication Services"],.wheel-sector[title="Consumer Discretionary"]{font-size:clamp(.42rem,3cqw,.6rem)}}
 .wheel-sector[title="Communication Services"],.wheel-sector[title="Consumer Discretionary"]{font-size:clamp(.35rem,2.35cqw,.45rem);overflow-wrap:normal}
+
+.journey-panel:first-child{background:#1e202b;border-color:var(--line)}
+.journey-panel:last-child{background:#1e202b;border-color:var(--green)}
+.wheel-sector,.wheel-sector[title="Communication Services"],.wheel-sector[title="Consumer Discretionary"]{font-size:clamp(.53rem,3.55cqw,.64rem);overflow-wrap:normal}
+.sector-key{color:var(--muted);font-size:.72rem!important;line-height:1.45}
