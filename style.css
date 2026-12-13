@@ -394,3 +394,10 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 @media(max-width:600px){.journey-panels{grid-template-columns:1fr}.journey-universe{width:min(100%,270px)}.wheel-sector{font-size:.63rem}.wheel-budget{font-size:.68rem}.journey-summary svg{width:85%}}
 
 .journey-sectors{overflow:visible}
+
+.wheel-budget{width:23%;font-weight:600}
+.wheel-sector[title="Communication Services"],.wheel-sector[title="Consumer Discretionary"]{width:31%;font-size:clamp(.5rem,1.15vw,.6rem)}
+@media(max-width:600px){.wheel-sector[title="Communication Services"],.wheel-sector[title="Consumer Discretionary"]{font-size:.57rem}}
+.journey-summary{height:60px;align-items:flex-start}
+.journey-summary strong{margin-top:0}
+.journey-summary svg{top:12px;width:90%;height:45px}
