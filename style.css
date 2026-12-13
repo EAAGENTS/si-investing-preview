@@ -418,3 +418,6 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .journey-panel:last-child{background:#1e202b;border-color:var(--green)}
 .wheel-sector,.wheel-sector[title="Communication Services"],.wheel-sector[title="Consumer Discretionary"]{font-size:clamp(.53rem,3.55cqw,.64rem);overflow-wrap:normal}
 .sector-key{color:var(--muted);font-size:.72rem!important;line-height:1.45}
+
+.journey-chart-title{display:block;margin:14px 0 0;color:var(--text);font-size:.78rem;font-weight:650;line-height:1.3}
+.journey-panel>strong:first-child{min-height:2.6em;display:flex;align-items:center;justify-content:center;line-height:1.3}

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SI Investing — Signals</title>
-<link rel="stylesheet" href="style.css?v=formula-comparison-5">
-<script src="app.js?v=formula-comparison-5" defer></script>
+<link rel="stylesheet" href="style.css?v=formula-comparison-6">
+<script src="app.js?v=formula-comparison-6" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -194,15 +194,14 @@
       </div>
       <div class="journey-panels">
         <div class="journey-panel">
-          <strong>Monthly buy &amp; hold</strong>
-          <span class="journey-method">Invest in the S&amp;P 500</span>
+          <strong>Invest in the S&amp;P 500</strong>
           <div class="journey-universe journey-whole" role="img" aria-label="S&amp;P 500 as one investment"><strong>S&amp;P 500</strong></div>
+          <span class="journey-chart-title">Monthly buy &amp; hold (DCA)</span>
           <canvas class="journey-chart" data-chart="monthly" role="img" aria-label="Illustrative price chart with monthly investment markers"></canvas>
           <small><span data-sector-return="hold">6.3%</span> return</small>
         </div>
         <div class="journey-panel">
-          <strong>Buy &amp; sell with signals</strong>
-          <span class="journey-method">Move between S&amp;P 500 sectors</span>
+          <strong>Move between S&amp;P 500 sectors</strong>
           <div class="journey-universe journey-sectors" role="img" aria-label="Eleven S&amp;P 500 sectors: Technology, Health Care, Financials, Communication Services, Energy, Utilities, Materials, Industrials, Real Estate, Consumer Staples and Consumer Discretionary. An example technology sale returns money to the shared budget, then a later signal buys energy.">
             <div class="sector-wheel" aria-hidden="true">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none"><g><line x1="50" y1="50" x2="50.0" y2="13.0"/><line x1="50" y1="50" x2="70.0" y2="18.87"/><line x1="50" y1="50" x2="83.66" y2="34.63"/><line x1="50" y1="50" x2="86.62" y2="55.27"/><line x1="50" y1="50" x2="77.96" y2="74.23"/><line x1="50" y1="50" x2="60.42" y2="85.5"/><line x1="50" y1="50" x2="39.58" y2="85.5"/><line x1="50" y1="50" x2="22.04" y2="74.23"/><line x1="50" y1="50" x2="13.38" y2="55.27"/><line x1="50" y1="50" x2="16.34" y2="34.63"/><line x1="50" y1="50" x2="30.0" y2="18.87"/></g><defs><marker id="wheel-arrow-sell" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ffabb5" stroke="none"/></marker><marker id="wheel-arrow-buy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#94e1ba" stroke="none"/></marker></defs><path d="M50 20L50 37" stroke="#ffabb5" stroke-width="0.8" stroke-dasharray="none" marker-end="url(#wheel-arrow-sell)"/><path d="M61 52L77 54" stroke="#94e1ba" stroke-width="0.8" stroke-dasharray="none" marker-end="url(#wheel-arrow-buy)"/></svg>
@@ -220,6 +219,7 @@
               <span class="wheel-budget">Cash</span>
             </div>
           </div>
+          <span class="journey-chart-title">Buy &amp; sell with signals</span>
           <canvas class="journey-chart" data-chart="signals" role="img" aria-label="Illustrative price chart with buy and sell markers"></canvas>
           <small><span data-sector-return="signal">15.6%</span> return</small>
         </div>
