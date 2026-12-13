@@ -421,3 +421,10 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 
 .journey-chart-title{display:block;margin:14px 0 0;color:var(--text);font-size:.78rem;font-weight:650;line-height:1.3}
 .journey-panel>strong:first-child{min-height:2.6em;display:flex;align-items:center;justify-content:center;line-height:1.3}
+
+.journey-chart-title{font-size:.82rem;font-weight:700;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.journey-summary{height:104px;display:block;margin:10px 0 0}
+.journey-summary svg{top:26px;left:8%;width:84%;height:64px;stroke-linecap:round;stroke-linejoin:round}
+.journey-summary strong{display:block;width:max-content;margin:0 auto;font-size:1rem}
+.journey-summary-start,.journey-summary-end{position:absolute;bottom:0;color:var(--text);font-size:.78rem;font-weight:700;white-space:nowrap}
+.journey-summary-start{left:5%}.journey-summary-end{right:5%}

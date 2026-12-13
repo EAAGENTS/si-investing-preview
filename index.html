@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SI Investing — Signals</title>
-<link rel="stylesheet" href="style.css?v=formula-comparison-6">
-<script src="app.js?v=formula-comparison-6" defer></script>
+<link rel="stylesheet" href="style.css?v=formula-comparison-7">
+<script src="app.js?v=formula-comparison-7" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -189,8 +189,10 @@
     <div class="formula-example journey-example">
       <div class="example-heading"><strong>Two ways to invest</strong><span>Illustration</span></div>
       <div class="journey-summary" aria-label="Signal strategy return compared with monthly buy and hold">
-        <svg viewBox="0 0 300 38" aria-hidden="true"><path d="M12 30 Q150 -8 285 30 M278 18 L286 31 L272 28"/></svg>
         <strong><span data-sector-multiple>2.5×</span> return<a class="performance-note-link" href="#sector-backtest" aria-label="See the sector ETF backtest behind this comparison">*</a></strong>
+        <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="M24 52 C90 2 210 2 270 52"/><path d="M259 45 L270 52 L268 39"/></svg>
+        <span class="journey-summary-start"><span data-sector-return="hold">6.3%</span> return</span>
+        <span class="journey-summary-end"><span data-sector-return="signal">15.6%</span> return</span>
       </div>
       <div class="journey-panels">
         <div class="journey-panel">
@@ -198,7 +200,6 @@
           <div class="journey-universe journey-whole" role="img" aria-label="S&amp;P 500 as one investment"><strong>S&amp;P 500</strong></div>
           <span class="journey-chart-title">Monthly buy &amp; hold (DCA)</span>
           <canvas class="journey-chart" data-chart="monthly" role="img" aria-label="Illustrative price chart with monthly investment markers"></canvas>
-          <small><span data-sector-return="hold">6.3%</span> return</small>
         </div>
         <div class="journey-panel">
           <strong>Move between S&amp;P 500 sectors</strong>
@@ -221,7 +222,6 @@
           </div>
           <span class="journey-chart-title">Buy &amp; sell with signals</span>
           <canvas class="journey-chart" data-chart="signals" role="img" aria-label="Illustrative price chart with buy and sell markers"></canvas>
-          <small><span data-sector-return="signal">15.6%</span> return</small>
         </div>
       </div>
       <div class="journey-legend"><span class="buy-key">● Buy</span><span class="sell-key">● Sell</span></div>
