@@ -329,3 +329,14 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 }
 
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+
+.mobile-nav{display:none}
+@media(max-width:600px){
+  .mobile-nav{display:block;position:relative;margin-left:auto}
+  nav>.mobile-nav + button{margin-left:0}
+  .mobile-nav summary{list-style:none;cursor:pointer;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.85rem}
+  .mobile-nav summary::-webkit-details-marker{display:none}
+  .mobile-nav>div{position:absolute;right:0;top:calc(100% + 8px);min-width:160px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:0 12px 30px #0006}
+  .mobile-nav a{display:block;padding:9px 10px;border-radius:6px}
+  .mobile-nav a:hover,.mobile-nav a:focus-visible{background:#302943}
+}
