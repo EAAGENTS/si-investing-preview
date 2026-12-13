@@ -231,6 +231,12 @@ Object.values(filterButtons).flat().forEach(button => button.addEventListener('c
 for (const button of document.querySelectorAll('[data-account]')) {
   button.onclick = () => show('Account access', 'A future version will support sign-in with Google or an email link. This local preview does not collect data.');
 }
+document.querySelector('#intro-plans-link').addEventListener('click', event => {
+  event.preventDefault();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelector('#plans').scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' });
+  history.pushState(null, '', '#plans');
+});
 for (const button of document.querySelectorAll('[data-signup]')) {
   button.onclick = () => show('Create a free account', 'Account creation is not available in this preview yet.');
 }
