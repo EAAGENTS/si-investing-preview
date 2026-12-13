@@ -378,3 +378,19 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .journey-sectors .rotation-hub{font-size:clamp(.48rem,1.25vw,.66rem)}
 .journey-transition{align-content:center}
 @media(max-width:600px){.journey-panels{grid-template-columns:1fr}.journey-transition{grid-auto-flow:column;align-items:center;justify-content:center;gap:12px}.journey-arrow{transform:rotate(90deg)}.journey-sectors .rotation-sector{font-size:.63rem}.journey-sectors .rotation-hub{font-size:.62rem}}
+
+.journey-summary{position:relative;display:flex;justify-content:center;align-items:center;margin:8px 0 0;height:50px;color:var(--green)}
+.journey-summary svg{position:absolute;width:72%;height:100%;fill:none;stroke:var(--accent);stroke-width:2;pointer-events:none}
+.journey-summary strong{position:relative;padding:0 10px;background:var(--card);font-size:1rem}
+.journey-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.journey-universe{width:min(100%,270px)}
+.sector-wheel{position:relative;width:100%;height:100%;font-size:.65rem}
+.sector-wheel svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#766992;stroke-width:.45;stroke-dasharray:1.2 1.4}
+.wheel-sector,.wheel-budget{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translate(-50%,-50%);text-align:center;line-height:1.1}
+.wheel-sector{width:24%;min-height:11%;border:1px solid #625477;border-radius:12px;background:#302943;color:var(--text);font-size:clamp(.53rem,1.3vw,.66rem)}
+.wheel-sector small{font-size:.55rem!important;line-height:1!important;margin:0!important}
+.wheel-sector.sell{color:#ffabb5}.wheel-sector.buy{color:var(--green)}
+.wheel-budget{left:50%;top:50%;width:30%;aspect-ratio:1;border:1px solid #bba8f1;border-radius:50%;background:#494069;font-size:clamp(.57rem,1.3vw,.72rem);font-weight:700}
+@media(max-width:600px){.journey-panels{grid-template-columns:1fr}.journey-universe{width:min(100%,270px)}.wheel-sector{font-size:.63rem}.wheel-budget{font-size:.68rem}.journey-summary svg{width:85%}}
+
+.journey-sectors{overflow:visible}

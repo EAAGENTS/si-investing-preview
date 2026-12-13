@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SI Investing — Signals</title>
-<link rel="stylesheet" href="style.css?v=formula-comparison-1">
-<script src="app.js?v=formula-comparison-1" defer></script>
+<link rel="stylesheet" href="style.css?v=formula-comparison-2">
+<script src="app.js?v=formula-comparison-2" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -188,6 +188,10 @@
     <blockquote class="formula-quote">“greedy only when others are fearful.” <a href="https://www.berkshirehathaway.com/letters/1986.html">Warren Buffett · 1986</a></blockquote>
     <div class="formula-example journey-example">
       <div class="example-heading"><strong>Two ways to invest</strong><span>Illustration</span></div>
+      <div class="journey-summary" aria-label="Signal strategy return compared with monthly buy and hold">
+        <svg viewBox="0 0 300 38" aria-hidden="true"><path d="M8 32 Q150 -20 285 28 M275 19 L286 28 L272 31"/></svg>
+        <strong><span data-sector-multiple>2.5×</span> return<a class="performance-note-link" href="#sector-backtest" aria-label="See the sector ETF backtest behind this comparison">*</a></strong>
+      </div>
       <div class="journey-panels">
         <div class="journey-panel">
           <strong>Monthly buy &amp; hold</strong>
@@ -196,30 +200,25 @@
           <canvas class="journey-chart" data-chart="monthly" role="img" aria-label="Illustrative price chart with monthly investment markers"></canvas>
           <small><span data-sector-return="hold">6.3%</span> return</small>
         </div>
-        <div class="journey-transition">
-          <div class="journey-arrow" aria-hidden="true">→</div>
-          <strong><span data-sector-multiple>2.5×</span><br>return<a class="performance-note-link" href="#sector-backtest" aria-label="See the sector ETF backtest behind this comparison">*</a></strong>
-        </div>
         <div class="journey-panel">
           <strong>Buy &amp; sell with signals</strong>
           <span class="journey-method">Move between S&amp;P 500 sectors</span>
-          <div class="journey-universe journey-sectors" role="img" aria-label="Example sector rotation: a technology sale returns money to the shared budget, then a later signal buys energy.">
-            <span class="rotation-universe-title">S&amp;P 500 sectors</span>
-      <div class="rotation-wheel" aria-hidden="true">
-        <svg viewBox="0 0 320 230" aria-hidden="true">
-          <defs><marker id="rotation-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
-          <g class="rotation-spokes"><path d="M160 115L160 28M160 115L269 68M160 115L269 165M160 115L160 203M160 115L51 165M160 115L51 68"/></g>
-          <path class="rotation-sell-path" d="M160 51L160 78" marker-end="url(#rotation-arrow)"/>
-          <path class="rotation-buy-path" d="M190 127L234 151" marker-end="url(#rotation-arrow)"/>
-        </svg>
-        <span class="rotation-sector sector-top">Technology<small>Sell</small></span>
-        <span class="rotation-sector sector-upper-right">Health care</span>
-        <span class="rotation-sector sector-lower-right">Energy<small>Buy</small></span>
-        <span class="rotation-sector sector-bottom">Financials</span>
-        <span class="rotation-sector sector-lower-left">Industrials</span>
-        <span class="rotation-sector sector-upper-left">Utilities</span>
-        <span class="rotation-hub">Investment<br>budget</span>
-      </div>
+          <div class="journey-universe journey-sectors" role="img" aria-label="Eleven S&amp;P 500 sectors: Technology, Health Care, Financials, Communication Services, Energy, Utilities, Materials, Industrials, Real Estate, Consumer Staples and Consumer Discretionary. An example technology sale returns money to the shared budget, then a later signal buys energy.">
+            <div class="sector-wheel" aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none"><g><line x1="50" y1="50" x2="20" y2="18"/><line x1="50" y1="50" x2="50" y2="12"/><line x1="50" y1="50" x2="80" y2="18"/><line x1="50" y1="50" x2="12" y2="38"/><line x1="50" y1="50" x2="88" y2="38"/><line x1="50" y1="50" x2="12" y2="61"/><line x1="50" y1="50" x2="88" y2="61"/><line x1="50" y1="50" x2="16" y2="81"/><line x1="50" y1="50" x2="39" y2="88"/><line x1="50" y1="50" x2="62" y2="88"/><line x1="50" y1="50" x2="84" y2="81"/></g><defs><marker id="wheel-arrow-sell" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ffabb5" stroke="none"/></marker><marker id="wheel-arrow-buy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#94e1ba" stroke="none"/></marker></defs><path d="M25 23L38 38" stroke="#ffabb5" stroke-width="0.8" stroke-dasharray="none" marker-end="url(#wheel-arrow-sell)"/><path d="M65 45L76 41" stroke="#94e1ba" stroke-width="0.8" stroke-dasharray="none" marker-end="url(#wheel-arrow-buy)"/></svg>
+              <span class="wheel-sector sell" style="left:20%;top:18%" title="Technology">Tech<small>Sell</small></span>
+              <span class="wheel-sector " style="left:50%;top:12%" title="Health Care">Health</span>
+              <span class="wheel-sector " style="left:80%;top:18%" title="Financials">Financials</span>
+              <span class="wheel-sector " style="left:12%;top:38%" title="Communication Services">Comm.<br>services</span>
+              <span class="wheel-sector buy" style="left:88%;top:38%" title="Energy">Energy<small>Buy</small></span>
+              <span class="wheel-sector " style="left:12%;top:61%" title="Utilities">Utilities</span>
+              <span class="wheel-sector " style="left:88%;top:61%" title="Materials">Materials</span>
+              <span class="wheel-sector " style="left:16%;top:81%" title="Industrials">Industrials</span>
+              <span class="wheel-sector " style="left:39%;top:88%" title="Real Estate">Real estate</span>
+              <span class="wheel-sector " style="left:62%;top:88%" title="Consumer Staples">Consumer<br>staples</span>
+              <span class="wheel-sector " style="left:84%;top:81%" title="Consumer Discretionary">Consumer<br>disc.</span>
+              <span class="wheel-budget">Investment<br>budget</span>
+            </div>
           </div>
           <canvas class="journey-chart" data-chart="signals" role="img" aria-label="Illustrative price chart with buy and sell markers"></canvas>
           <small><span data-sector-return="signal">15.6%</span> return</small>
