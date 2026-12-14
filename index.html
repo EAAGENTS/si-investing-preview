@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SI Investing — Signals</title>
-<link rel="stylesheet" href="style.css?v=phone-text-1">
-<script src="app.js?v=signal-hover-1" defer></script>
+<link rel="stylesheet" href="style.css?v=phone-text-alignment-1">
+<script src="app.js?v=performance-multiple-1" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -158,7 +158,7 @@
     <p class="sample-note" id="sample-performance">Illustrative preview comparing our signal strategy with monthly buy and hold of an S&amp;P 500 index fund. Figures and methodology will be verified.</p>
     <div class="table-wrap">
       <table class="performance-table" aria-describedby="sample-performance">
-        <thead><tr><th scope="col">Period</th><th scope="col">Our approach</th><th scope="col">Benchmark*</th><th scope="col">Return Uplift*</th></tr></thead>
+        <thead><tr><th scope="col">Period</th><th scope="col">Our approach</th><th scope="col">Benchmark*</th><th scope="col">Return multiple*</th></tr></thead>
         <tbody id="performance-rows"></tbody>
       </table>
     </div>
@@ -193,7 +193,7 @@
       <p>Monthly buy &amp; hold means investing the same amount every month in the same stocks or ETFs and holding them. Both sides start with the same amount and get the same monthly deposits. This approach is also called dollar-cost averaging (DCA).</p>
       <p>Selected historical runs: Mag 7, experiment 0217 (strategy 1381, profit filter on), and S&amp;P 500 sector ETFs, experiment 0236 (strategy 1386, profit filter off). Both ran from January 3, 2023 to September 30, 2026. These variants were selected on the same historical data shown here.</p>
       <p>The sector ETF test uses one shared pool of money for all 11 funds. When a sell frees up cash, a later buy can use it in another sector. The strategy invests eligible spare cash in SPY between sector trades. To follow the signals manually, you would place the trades yourself.</p>
-      <p>Each row shows the return for that year or part of a year, with investments carried over from prior years. The figures account for when money was added. Return uplift compares the two returns. For example, 15% versus 10% is a 50% higher return.</p>
+      <p>Each row shows the return for that year or part of a year, with investments carried over from prior years. The figures account for when money was added. The return multiple divides the strategy return by the benchmark return. For example, 15% versus 10% is 1.5×.</p>
       <p>Both selected strategies trailed their monthly buy &amp; hold benchmarks in 2023 and 2024.</p>
     </details>
   </section>

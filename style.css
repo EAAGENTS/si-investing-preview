@@ -607,8 +607,8 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .performance-timeline svg { display: block; width: 100%; margin-top: 12px; overflow: visible; }
 .timeline-grid path { fill: none; stroke: #393d50; stroke-width: 1; }
 .timeline-benchmark, .timeline-strategy { fill: none; stroke-width: 2; stroke-linejoin: round; }
-.timeline-benchmark { stroke: #a9adc0; }.timeline-strategy { stroke: var(--green); }
-.timeline-benchmark-dot { fill: #a9adc0; }.timeline-strategy-dot { fill: var(--green); }
+.timeline-benchmark { stroke: #a9adc0; }.timeline-strategy { stroke: var(--accent); }
+.timeline-benchmark-dot { fill: #a9adc0; }.timeline-strategy-dot { fill: var(--accent); }
 .performance-timeline-legend { display: flex; justify-content: center; gap: 18px; font-size: .75rem; color: #a9adc0; }
 .performance-timeline-legend span:last-child { color: var(--green); }
 .performance-timeline p { font-size: .72rem; }
@@ -629,7 +629,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   color: #a9adc0;
 }
 .performance-timeline .performance-chart-labels > :last-child strong {
-  color: var(--green);
+  color: var(--accent);
 }
 .timeline-percent-axis {
   font-size: 11px;
@@ -679,7 +679,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 }
 .timeline-return-gap {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--green);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -697,7 +697,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 }
 
 .timeline-endpoint.timeline-benchmark-dot { stroke: #c9cddd; }
-.timeline-endpoint.timeline-strategy-dot { stroke: var(--green); }
+.timeline-endpoint.timeline-strategy-dot { stroke: var(--accent); }
 .signal-hover-readout {
   min-height: 1.15rem;
   margin-top: 8px;
@@ -733,7 +733,6 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 }
 
 .phone-alert {
-  rotate: -3deg;
   background: #292638;
   font-size: .73rem;
 }
@@ -752,4 +751,12 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   .phone-action {
     font-size: .59rem;
   }
+}
+#performance-rows tr { cursor: pointer; }
+#performance-rows tr:has(.performance-period[aria-pressed="true"]) { background: #3c3253; }
+.performance-period {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
 }

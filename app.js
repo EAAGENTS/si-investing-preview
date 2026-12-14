@@ -290,14 +290,20 @@ function renderPerformance() {
     const row = performanceBody.insertRow();
     const label = document.createElement('th');
     label.scope = 'row';
-    label.textContent = period;
+    const periodButton = document.createElement('button');
+    periodButton.type = 'button';
+    periodButton.className = 'performance-period';
+    periodButton.textContent = period;
+    periodButton.setAttribute('aria-pressed', String(period === '2026 YTD'));
+    label.append(periodButton);
+    row.addEventListener('click', () => selectPerformancePeriod(period, strategy, dca, periodButton));
     row.append(label);
     row.insertCell().textContent = strategy.toFixed(1) + '%';
     row.insertCell().textContent = dca.toFixed(1) + '%';
     const uplift = (strategy - dca) / dca * 100;
     const cell = row.insertCell();
     cell.className = uplift < 0 ? 'negative' : 'positive';
-    cell.textContent = (uplift > 0 ? '+' : '') + uplift.toFixed(0) + '%';
+    cell.textContent = (strategy / dca).toFixed(1) + '×';
   }
 }
 const [, sectorSignalReturn, sectorHoldReturn] = backtestPerformance.sectors[0];
@@ -436,37 +442,93 @@ const monthMarkers = ['benchmark', 'strategy'].map(series => {
 });
 
 
-for (let month = 0; month < benchmarkPoints.length; month++) {
-  const benchmark = benchmarkPoints.getItem(month);
-  const strategy = strategyPoints.getItem(month);
-  const monthName = monthNames.format(new Date(Date.UTC(2026, month, 1)));
-  const formatReturn = point => ((168.75 - point.y) / 8.91).toFixed(1) + '%';
-  const summary = monthName + ' · Benchmark ' + formatReturn(benchmark) +
-    ' · Our approach ' + formatReturn(strategy);
-  const target = document.createElementNS(timeline.namespaceURI, 'rect');
-  target.setAttribute('x', benchmark.x - 15);
-  target.setAttribute('y', '16.2');
-  target.setAttribute('width', '30');
-  target.setAttribute('height', '152.55');
-  target.setAttribute('tabindex', '0');
-  target.setAttribute('aria-label', summary);
-  target.setAttribute('class', 'performance-month-target');
-  const showMonth = () => {
-    timelineTooltip.textContent = summary;
-    timelineTooltip.hidden = false;
-    [benchmark, strategy].forEach((point, index) => {
-      monthMarkers[index].setAttribute('d', 'M' + point.x + ' ' + point.y + 'h0');
-      monthMarkers[index].setAttribute('visibility', 'visible');
-    });
-  };
-  const hideMonth = () => {
-    timelineTooltip.hidden = true;
-    monthMarkers.forEach(marker => marker.setAttribute('visibility', 'hidden'));
-  };
-  target.addEventListener('pointerenter', showMonth);
-  target.addEventListener('pointerleave', hideMonth);
-  target.addEventListener('click', showMonth);
-  target.addEventListener('focus', showMonth);
-  target.addEventListener('blur', hideMonth);
-  timeline.append(target);
+const timelineShapes = [benchmarkPoints, strategyPoints].map(points =>
+  Array.from(points, point => (168.75 - point.y) / (168.75 - points.getItem(points.length - 1).y))
+);
+
+function selectPerformancePeriod(period, strategyReturn, benchmarkReturn, button) {
+  performanceBody.querySelectorAll('.performance-period').forEach(control => {
+    control.setAttribute('aria-pressed', String(control === button));
+  });
+  const monthCount = period === '2026 YTD' ? 9 : 12;
+  const scale = period === '2026 YTD' ? 15 : 30;
+  const yAt = value => 168.75 - 133.65 * value / scale;
+  const returns = [benchmarkReturn, strategyReturn];
+  const series = timelineShapes.map((shape, index) =>
+    Array.from({ length: monthCount }, (_, month) => {
+      const value = shape[Math.round(month * (shape.length - 1) / (monthCount - 1))] * returns[index];
+      return { x: 30 + month * 355 / (monthCount - 1), y: yAt(value), value };
+    })
+  );
+  timeline.closest('.comparison-visual').querySelector('.example-heading span').textContent =
+    'Illustrative comparison · ' + period;
+  timeline.setAttribute('aria-label', period + ' illustrative monthly return paths');
+  timeline.querySelectorAll('.timeline-percent-axis text').forEach((label, index) => {
+    label.textContent = scale * (3 - index) / 3 + '%';
+  });
+  const months = timeline.querySelectorAll('.timeline-axis:not(.timeline-percent-axis) text');
+  months[1].textContent = monthCount === 9 ? 'May' : 'Jun';
+  months[2].textContent = monthCount === 9 ? 'Sep' : 'Dec';
+  ['benchmark', 'strategy'].forEach((name, index) => {
+    const points = series[index];
+    const end = points.at(-1);
+    timeline.querySelector('.timeline-' + name).setAttribute('points', points.map(p => p.x + ',' + p.y).join(' '));
+    timeline.querySelector('.timeline-endpoint.timeline-' + name + '-dot').setAttribute('d', 'M385 ' + end.y + 'h0');
+    const label = timeline.querySelector('.timeline-end.timeline-' + name + '-dot');
+    label.setAttribute('y', end.y);
+    label.textContent = end.value.toFixed(1) + '%';
+  });
+  const top = series[1].at(-1).y + 14;
+  const bottom = series[0].at(-1).y - 14;
+  const [shaft, head] = timeline.querySelectorAll('.timeline-return-gap path');
+  shaft.setAttribute('d', 'M398 ' + top + 'V' + bottom);
+  head.setAttribute('d', 'M394 ' + (top + 4) + 'L398 ' + top + 'L402 ' + (top + 4));
+  const multiple = (strategyReturn / benchmarkReturn).toFixed(1);
+  const multipleLabel = timeline.querySelector('.timeline-multiple');
+  multipleLabel.setAttribute('y', (top + bottom) / 2 - 3);
+  multipleLabel.setAttribute('aria-label', multiple + ' times return');
+  multipleLabel.querySelector('tspan').textContent = multiple + '×';
+  renderPerformanceMonths(series, Number(period.slice(0, 4)));
 }
+
+function renderPerformanceMonths(series, year) {
+  timeline.querySelectorAll('.performance-month-target').forEach(target => target.remove());
+  timelineTooltip.hidden = true;
+  monthMarkers.forEach(marker => marker.setAttribute('visibility', 'hidden'));
+  for (let month = 0; month < series[0].length; month++) {
+    const points = series.map(line => line[month]);
+    const [benchmark, strategy] = points;
+    const monthName = monthNames.format(new Date(Date.UTC(year, month, 1)));
+    const summary = monthName + ' · Benchmark ' + benchmark.value.toFixed(1) +
+      '% · Our approach ' + strategy.value.toFixed(1) + '%';
+    const target = document.createElementNS(timeline.namespaceURI, 'rect');
+    const width = 355 / (series[0].length - 1);
+    target.setAttribute('x', benchmark.x - width / 2);
+    target.setAttribute('y', '16.2');
+    target.setAttribute('width', width);
+    target.setAttribute('height', '152.55');
+    target.setAttribute('tabindex', '0');
+    target.setAttribute('aria-label', summary);
+    target.setAttribute('class', 'performance-month-target');
+    const showMonth = () => {
+      timelineTooltip.textContent = summary;
+      timelineTooltip.hidden = false;
+      points.forEach((point, index) => {
+        monthMarkers[index].setAttribute('d', 'M' + point.x + ' ' + point.y + 'h0');
+        monthMarkers[index].setAttribute('visibility', 'visible');
+      });
+    };
+    const hideMonth = () => {
+      timelineTooltip.hidden = true;
+      monthMarkers.forEach(marker => marker.setAttribute('visibility', 'hidden'));
+    };
+    target.addEventListener('pointerenter', showMonth);
+    target.addEventListener('pointerleave', hideMonth);
+    target.addEventListener('click', showMonth);
+    target.addEventListener('focus', showMonth);
+    target.addEventListener('blur', hideMonth);
+    timeline.append(target);
+  }
+}
+
+performanceBody.querySelector('.performance-period').click();
