@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SI Investing — Signals</title>
-<link rel="stylesheet" href="style.css?v=formula-local-batch-1">
-<script src="app.js?v=preview-assets-1" defer></script>
+<link rel="stylesheet" href="style.css?v=phone-text-1">
+<script src="app.js?v=signal-hover-1" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -106,19 +106,20 @@
             <tr><td>AAPL<small>Apple</small></td><td><span class="tag sell">Sell</span></td><td>$250.00</td><td><span class="tag">Expired</span></td><td>9 Dec 26</td><td>11:35 CET</td></tr>
           </tbody>
         </table>
-        <div class="locked-action"><button type="button" data-signup class="primary">Unlock all signals →</button></div>
+        <div class="locked-action"><a href="#plans" class="primary">Unlock all signals →</a></div>
       </div>
     </div>
     <div id="signal-chart-panel" class="signal-chart-panel" tabindex="-1" aria-labelledby="signal-chart-title" hidden>
       <svg id="signal-connector" aria-hidden="true"><line /></svg>
       <div class="signal-chart-heading"><div><strong id="signal-chart-title"></strong><p>Past 12 months</p></div><div class="chart-signal-meta"><strong id="signal-chart-price"></strong><p id="signal-chart-time"></p></div></div>
-      <div class="signal-chart-plot"><canvas id="signal-history-chart" class="signal-history-chart" role="img"></canvas><span id="signal-pulse" aria-hidden="true" hidden></span><span id="signal-tooltip" hidden></span></div>
+      <div class="signal-hover-readout"><span id="signal-tooltip" hidden></span></div>
+      <div class="signal-chart-plot"><canvas id="signal-history-chart" class="signal-history-chart" role="img"></canvas><span id="signal-pulse" aria-hidden="true" hidden></span><span id="signal-hover-marker" aria-hidden="true" hidden></span></div>
     </div>
   </section>
   <section id="how-it-works" class="formula how-it-works">
     <h2>How it works</h2>
     <ol class="formula-principles">
-      <li><span aria-hidden="true">1</span><div><strong>Get a signal via WhatsApp</strong><p>See the stock or ETF name, ticker, exchange, buy or sell, price, date and time.</p></div></li>
+      <li><span aria-hidden="true">1</span><div><strong>Get a signal via WhatsApp</strong><p>See the stock or ETF, buy or sell, price, date and time.</p></div></li>
       <li><span aria-hidden="true">2</span><div><strong>Choose whether to act</strong><p>It’s always up to you.</p></div></li>
       <li><span aria-hidden="true">3</span><div><strong>Place orders with your own broker</strong><p>You never have to transfer money to us to buy or sell.</p></div></li>
     </ol>
@@ -153,32 +154,44 @@
   <section id="performance" class="performance">
     <div class="section-head">
       <h2>Signal performance</h2>
-      <label class="sr" for="universe">Backtest universe</label>
-      <select id="universe"><option value="sectors" selected>11 S&amp;P 500 sector ETFs</option><option value="mag7">Mag 7</option></select>
     </div>
-    <p class="sample-note" id="sample-performance">See how the tested strategies performed in 2025 and 2026 against investing monthly and holding the same stocks or ETFs.</p>
+    <p class="sample-note" id="sample-performance">Illustrative preview comparing our signal strategy with monthly buy and hold of an S&amp;P 500 index fund. Figures and methodology will be verified.</p>
     <div class="table-wrap">
       <table class="performance-table" aria-describedby="sample-performance">
-        <thead><tr><th scope="col">Period</th><th scope="col">Signal Return</th><th scope="col">Buy &amp; Hold Return*</th><th scope="col">Return Uplift*</th></tr></thead>
+        <thead><tr><th scope="col">Period</th><th scope="col">Our approach</th><th scope="col">Benchmark*</th><th scope="col">Return Uplift*</th></tr></thead>
         <tbody id="performance-rows"></tbody>
       </table>
     </div>
     <div class="formula-example comparison-visual">
-      <div class="example-heading"><strong>Monthly investing vs. signals</strong><span>11 sector ETFs · Jan–Sep 2026</span></div>
+      <div class="example-heading"><strong>Signal performance vs. benchmark</strong><span>Illustrative comparison · 2026</span></div>
       <p class="comparison-subtitle">Same monthly deposits, two approaches.</p>
-      <div class="comparison-rows">
-        <div class="comparison-row"><div class="comparison-label"><strong>Monthly buy &amp; hold</strong><span data-sector-return="hold">6.3%</span></div><div class="comparison-track"><div class="comparison-bar baseline"></div></div><small>Invest regularly and hold</small></div>
-        <div class="comparison-row"><div class="comparison-label"><strong>Signal strategy</strong><span data-sector-return="signal">15.6%</span></div><div class="comparison-track"><div class="comparison-bar strategy"></div></div><small>Buy and sell using signals</small></div>
+      <div class="performance-timeline">
+        <svg viewBox="0 -12 465 216" role="group" aria-label="Illustrative monthly return paths ending at 6.3% for the benchmark and 15.6% for the signal strategy">
+          <g class="timeline-grid"><path d="M30 35.1H385 M30 79.65H385 M30 124.2H385 M30 168.75H385"/></g>
+          <g class="timeline-axis timeline-percent-axis" text-anchor="end" dominant-baseline="middle">
+            <text x="25" y="35.1">15%</text><text x="25" y="79.65">10%</text><text x="25" y="124.2">5%</text><text x="25" y="168.75">0%</text>
+          </g>
+          <polyline class="timeline-benchmark" points="30,166.05 62,156.6 94,162 127,143.1 159,148.5 191,133.65 224,141.75 256,126.9 288,122.85 320,112.05 353,118.8 385,112.59"/>
+          <polyline class="timeline-strategy" points="30,164.7 62,152.55 94,157.95 127,129.6 159,135 191,112.05 224,121.5 256,93.15 288,89.1 320,63.45 353,70.2 385,29.7"/>
+          <path class="timeline-endpoint timeline-benchmark-dot" d="M385 112.59h0"/><path class="timeline-endpoint timeline-strategy-dot" d="M385 29.7h0"/>
+          <text class="timeline-end timeline-benchmark-dot" x="395" y="112.59" dy=".35em" data-sector-return="hold">6.3%</text>
+          <text class="timeline-end timeline-strategy-dot" x="395" y="29.7" dy=".35em" data-sector-return="signal">15.6%</text>
+          <g class="timeline-axis"><text x="30" y="197.1">Jan</text><text x="191" y="197.1" text-anchor="middle">Jun</text><text x="385" y="197.1" text-anchor="end">Dec</text></g>
+          <g class="timeline-return-gap" aria-hidden="true">
+            <path d="M398 44V99" stroke-dasharray="3 4"/>
+            <path d="M394 48L398 44L402 48"/>
+          </g>
+          <text class="timeline-multiple" x="431" y="69" text-anchor="middle" aria-label="2.5 times return"><tspan data-sector-multiple>2.5×</tspan><tspan x="431" dy="16">return</tspan></text>
+        </svg>
+      <div class="performance-chart-labels"><div><strong>Benchmark</strong><span>Dollar-cost averaging</span><span>S&amp;P 500 index fund</span></div><div><strong>Our approach</strong><span>Buy &amp; sell with signals</span><span>Rotate S&amp;P 500 sectors</span></div></div>
       </div>
-      <div class="comparison-result"><span>From monthly buy &amp; hold</span><strong>→ <span data-sector-multiple>2.5×</span> return</strong></div>
-      <p>Historical backtest returns for the same eleven sector ETFs, with matching deposits. 2026 covers January through September. See the performance table for details.</p>
     </div>
     <details class="method" id="sector-backtest">
       <summary>* How we compare returns</summary>
       <p>The 2025 S&amp;P 500 ETF figure uses SPY in U.S. dollars, starting from zero and buying at the close of the first trading day of each month. It includes gross dividends and excludes brokerage fees and taxes. The sector rotation figure uses Modified Dietz, carries positions into 2025 and has no separate dividend reinvestment. These two figures use different methods.</p>
       <p>In the S&amp;P 500 sector ETF backtest from January through September 2026, the strategy returned <span data-sector-return="signal" data-decimals="2">15.60%</span> versus <span data-sector-return="hold" data-decimals="2">6.25%</span> for monthly buy &amp; hold in the same eleven sector ETFs. That’s about <span data-sector-multiple>2.5×</span> the return in that period.</p>
       <p>Monthly buy &amp; hold means investing the same amount every month in the same stocks or ETFs and holding them. Both sides start with the same amount and get the same monthly deposits. This approach is also called dollar-cost averaging (DCA).</p>
-      <p>Selected historical runs: Mag 7, experiment 0217 (strategy 1381, profit filter on), and 11 S&amp;P 500 sector ETFs, experiment 0236 (strategy 1386, profit filter off). Both ran from January 3, 2023 to September 30, 2026. These variants were selected on the same historical data shown here.</p>
+      <p>Selected historical runs: Mag 7, experiment 0217 (strategy 1381, profit filter on), and S&amp;P 500 sector ETFs, experiment 0236 (strategy 1386, profit filter off). Both ran from January 3, 2023 to September 30, 2026. These variants were selected on the same historical data shown here.</p>
       <p>The sector ETF test uses one shared pool of money for all 11 funds. When a sell frees up cash, a later buy can use it in another sector. The strategy invests eligible spare cash in SPY between sector trades. To follow the signals manually, you would place the trades yourself.</p>
       <p>Each row shows the return for that year or part of a year, with investments carried over from prior years. The figures account for when money was added. Return uplift compares the two returns. For example, 15% versus 10% is a 50% higher return.</p>
       <p>Both selected strategies trailed their monthly buy &amp; hold benchmarks in 2023 and 2024.</p>
@@ -206,7 +219,7 @@
           <div class="journey-legend"><span class="buy-key">● Buy</span></div>
         </div>
         <div class="journey-panel">
-          <div class="journey-card-heading"><span class="journey-approach">Our approach</span><h3 class="journey-card-title">Sector rotation with signals</h3><span class="journey-card-scope">11 S&amp;P 500 sector ETFs</span></div>
+          <div class="journey-card-heading"><span class="journey-approach">Our approach</span><h3 class="journey-card-title">Buy and sell with signals</h3><span class="journey-card-scope">Rotate S&amp;P 500 sectors</span></div>
           <strong><span class="journey-step" aria-hidden="true">1</span>Move between S&amp;P 500 sectors</strong>
           <span class="journey-method">Favor sectors with opportunities.<br>Signals checked every minute.</span>
           <div class="journey-universe journey-sectors" role="group" aria-label="Eleven S&amp;P 500 sectors: Technology, Health Care, Financials, Communication Services, Energy, Utilities, Materials, Industrials, Real Estate, Consumer Staples and Consumer Discretionary. An example technology sale returns money to the shared budget, then a later signal buys energy.">
@@ -235,6 +248,7 @@
       </div>
       <p class="journey-figures-note"><a href="#sector-backtest">Illustrative figures</a></p>
     </div>
+    <h3 class="formula-explainer-title">How are buy and sell signals determined?</h3>
     <p>Our formula takes a contrarian approach. It looks at recent price moves and longer-term trends to spot chances to buy after a dip or sell after a rally. The exact rules are our secret sauce.</p>
     <ul class="formula-principles">
       <li><span aria-hidden="true">✓</span><div><strong>Minute-by-minute scanning</strong><p>We check new prices and flag opportunities when the rules match.</p></div></li>

@@ -39,6 +39,9 @@ const historyPanel = document.querySelector('#signal-chart-panel');
 const historyChart = document.querySelector('#signal-history-chart');
 let signalHistoryPoints = [];
 let selectedSignal = null;
+let visibleSignals = [];
+let signalsVisible = false;
+let rotationPaused = false;
 function show(title, content) {
   document.querySelector('#dialog-title').textContent = title;
   const paragraph = document.createElement('p');
@@ -55,6 +58,7 @@ function render() {
   const matches = signals.filter(({ ticker, name, sector, country, topics = [] }) =>
     enabledCountries.has(country) && (enabledSectors.has(sector) || selectedTopics.some(topic => topics.includes(topic))) && (ticker.toLowerCase().includes(query) || name.toLowerCase().includes(query))
   ).slice(0, 3);
+  visibleSignals = matches;
   empty.hidden = matches.length > 0;
   if (!matches.includes(selectedSignal)) selectedSignal = matches[0] || null;
   historyPanel.hidden = !selectedSignal;
@@ -70,6 +74,7 @@ function render() {
     select.setAttribute('aria-pressed', String(signal === selectedSignal));
     select.setAttribute('aria-label', 'View chart for ' + signal.ticker + ', ' + (signal.side || 'Buy') + ' signal on ' + signal.date);
     row.addEventListener('click', event => {
+      rotationPaused = true;
       selectedSignal = signal;
       render();
       if (window.matchMedia('(max-width: 600px)').matches) {
@@ -204,9 +209,10 @@ function drawSignalHistory(signal) {
     date: new Date(Date.parse(signal.date) - (weeklyPrices.length - 1 - index) * 7 * 86400000),
     currency
   }));
-  document.querySelector('#signal-tooltip').hidden = true;
+  hideSignalHover();
 }
 const signalTooltip = document.querySelector('#signal-tooltip');
+const signalHoverMarker = document.querySelector('#signal-hover-marker');
 function showSignalTooltip(event) {
   if (!signalHistoryPoints.length) return;
   const rect = historyChart.getBoundingClientRect();
@@ -216,12 +222,19 @@ function showSignalTooltip(event) {
   );
   signalTooltip.textContent = `${signalDate.format(point.date)} · ${point.currency}${point.price.toFixed(2)}`;
   signalTooltip.hidden = false;
-  signalTooltip.style.left = `${Math.max(4, Math.min(point.x, rect.width - signalTooltip.offsetWidth - 4))}px`;
-  signalTooltip.style.top = `${Math.max(0, point.y - signalTooltip.offsetHeight - 8)}px`;
+  const spacing = signalHistoryPoints[1].x - signalHistoryPoints[0].x;
+  signalHoverMarker.style.left = point.x + 'px';
+  signalHoverMarker.style.width = spacing + 'px';
+  signalHoverMarker.style.setProperty('--hover-point-y', point.y + 'px');
+  signalHoverMarker.hidden = false;
+}
+function hideSignalHover() {
+  signalTooltip.hidden = true;
+  signalHoverMarker.hidden = true;
 }
 historyChart.addEventListener('pointermove', showSignalTooltip);
 historyChart.addEventListener('pointerdown', showSignalTooltip);
-historyChart.addEventListener('pointerleave', () => { signalTooltip.hidden = true; });
+historyChart.addEventListener('pointerleave', hideSignalHover);
 window.addEventListener('resize', () => { if (selectedSignal) drawSignalHistory(selectedSignal); });
 search.addEventListener('input', render);
 Object.values(filterButtons).flat().forEach(button => button.addEventListener('click', () => {
@@ -269,7 +282,7 @@ const backtestPerformance = {
     ['2025', 25.98588899, 11.36308215],
   ],
 };
-const universe = document.querySelector('#universe');
+const universe = { value: 'sectors' };
 const performanceBody = document.querySelector('#performance-rows');
 function renderPerformance() {
   performanceBody.replaceChildren();
@@ -287,9 +300,7 @@ function renderPerformance() {
     cell.textContent = (uplift > 0 ? '+' : '') + uplift.toFixed(0) + '%';
   }
 }
-universe.addEventListener('change', renderPerformance);
 const [, sectorSignalReturn, sectorHoldReturn] = backtestPerformance.sectors[0];
-document.querySelector('.comparison-bar.baseline').style.width = (sectorHoldReturn / sectorSignalReturn * 100) + '%';
 const sectorMultiple = (sectorSignalReturn / sectorHoldReturn).toFixed(1) + '×';
 for (const [method, value] of [['hold', sectorHoldReturn], ['signal', sectorSignalReturn]]) {
   document.querySelectorAll('[data-sector-return="' + method + '"]').forEach(label => {
@@ -385,3 +396,77 @@ document.querySelector('.filter-menus').addEventListener('keydown', event => {
   menu.open = false;
   menu.querySelector('summary').focus();
 });
+
+// Rotate only while the preview is visible and the visitor has not started exploring it.
+const signalSection = document.querySelector('#signalen');
+const reducedSignalMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+new IntersectionObserver(entries => {
+  signalsVisible = entries[0].isIntersecting;
+}, { threshold: 0.1 }).observe(signalSection);
+
+signalSection.addEventListener('pointerdown', () => { rotationPaused = true; });
+signalSection.addEventListener('focusin', () => { rotationPaused = true; });
+signalSection.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') rotationPaused = true;
+});
+
+setInterval(() => {
+  if (!signalsVisible || document.hidden || rotationPaused || reducedSignalMotion.matches || visibleSignals.length < 2) return;
+  const next = (visibleSignals.indexOf(selectedSignal) + 1) % visibleSignals.length;
+  selectedSignal = visibleSignals[next];
+  render();
+}, 5000);
+
+const timeline = document.querySelector('.performance-timeline svg');
+const monthNames = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' });
+const benchmarkPoints = timeline.querySelector('.timeline-benchmark').points;
+const strategyPoints = timeline.querySelector('.timeline-strategy').points;
+const timelineTooltip = document.createElement('div');
+timelineTooltip.className = 'performance-month-tooltip';
+timelineTooltip.hidden = true;
+timeline.after(timelineTooltip);
+const monthMarkers = ['benchmark', 'strategy'].map(series => {
+  const marker = document.createElementNS(timeline.namespaceURI, 'path');
+  marker.setAttribute('class', 'timeline-endpoint timeline-' + series + '-dot');
+  marker.setAttribute('visibility', 'hidden');
+  marker.setAttribute('pointer-events', 'none');
+  marker.setAttribute('aria-hidden', 'true');
+  timeline.append(marker);
+  return marker;
+});
+
+
+for (let month = 0; month < benchmarkPoints.length; month++) {
+  const benchmark = benchmarkPoints.getItem(month);
+  const strategy = strategyPoints.getItem(month);
+  const monthName = monthNames.format(new Date(Date.UTC(2026, month, 1)));
+  const formatReturn = point => ((168.75 - point.y) / 8.91).toFixed(1) + '%';
+  const summary = monthName + ' · Benchmark ' + formatReturn(benchmark) +
+    ' · Our approach ' + formatReturn(strategy);
+  const target = document.createElementNS(timeline.namespaceURI, 'rect');
+  target.setAttribute('x', benchmark.x - 15);
+  target.setAttribute('y', '16.2');
+  target.setAttribute('width', '30');
+  target.setAttribute('height', '152.55');
+  target.setAttribute('tabindex', '0');
+  target.setAttribute('aria-label', summary);
+  target.setAttribute('class', 'performance-month-target');
+  const showMonth = () => {
+    timelineTooltip.textContent = summary;
+    timelineTooltip.hidden = false;
+    [benchmark, strategy].forEach((point, index) => {
+      monthMarkers[index].setAttribute('d', 'M' + point.x + ' ' + point.y + 'h0');
+      monthMarkers[index].setAttribute('visibility', 'visible');
+    });
+  };
+  const hideMonth = () => {
+    timelineTooltip.hidden = true;
+    monthMarkers.forEach(marker => marker.setAttribute('visibility', 'hidden'));
+  };
+  target.addEventListener('pointerenter', showMonth);
+  target.addEventListener('pointerleave', hideMonth);
+  target.addEventListener('click', showMonth);
+  target.addEventListener('focus', showMonth);
+  target.addEventListener('blur', hideMonth);
+  timeline.append(target);
+}
