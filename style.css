@@ -1016,6 +1016,7 @@ footer.wrap {
   .journey-card-title { margin-top: 0; }
   .journey-panel .journey-method,
   .journey-panel .journey-description { font-size: clamp(.64rem, 2.8vw, .82rem); }
+  .journey-panel .journey-method { min-height: 6em; }
   .journey-panel .journey-description { min-height: 4.2em; }
 }
 
@@ -1026,4 +1027,11 @@ footer.wrap {
   .phone-alert { line-height: 1.35; }
   .phone-alert small + small { margin-top: 4px; }
   .phone-action { margin-top: 10px; padding-block: 6px; }
+}
+
+@media (min-width: 601px) {
+  .journey-panel > strong,
+  .journey-panel .journey-chart-title { font-size: 1.05rem; }
+  .journey-panel .journey-method,
+  .journey-panel .journey-description { font-size: .98rem; }
 }
