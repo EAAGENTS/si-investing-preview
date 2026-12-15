@@ -996,7 +996,7 @@ footer.wrap {
 }
 
 @media (max-width: 600px) {
-  .phone-visual { transform: translateX(-8px) rotate(3deg); }
+  .phone-visual { transform: translateX(-12px) rotate(3deg); }
   .signal-table thead {
     position: static;
     display: block;
@@ -1020,10 +1020,10 @@ footer.wrap {
 }
 
 .phone-alert { line-height: 1.4; }
-.phone-alert small + small { margin-top: 3px; }
-.phone-action { margin-top: 10px; padding-block: 8px; }
+.phone-alert small + small { margin-top: 4px; }
+.phone-action { margin-top: 12px; padding-block: 8px; }
 @media (max-width: 600px) {
   .phone-alert { line-height: 1.35; }
-  .phone-alert small + small { margin-top: 2px; }
-  .phone-action { margin-top: 8px; padding-block: 6px; }
+  .phone-alert small + small { margin-top: 4px; }
+  .phone-action { margin-top: 10px; padding-block: 6px; }
 }
