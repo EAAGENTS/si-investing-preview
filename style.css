@@ -776,6 +776,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   }
 }
 
+
 .performance-table-wrap {
   position: relative;
 }
@@ -1034,4 +1035,29 @@ footer.wrap {
   .journey-panel .journey-chart-title { font-size: 1.05rem; }
   .journey-panel .journey-method,
   .journey-panel .journey-description { font-size: .98rem; }
+}
+
+@media (max-width: 600px) {
+  .signal-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .signal-table tbody tr { grid-template-columns: minmax(0, 1fr) 4.3rem 5.2rem; }
+  .signal-table tbody td:nth-child(1) { grid-area: 1 / 1; }
+  .signal-table tbody td:nth-child(2) { grid-area: 1 / 2; }
+  .signal-table tbody td:nth-child(3) { grid-area: 2 / 2; justify-self: start; }
+  .signal-table tbody td:nth-child(4) { grid-area: 2 / 1; }
+  .signal-table tbody td:nth-child(5) { grid-area: 1 / 3; justify-self: end; }
+  .signal-table tbody td:nth-child(6) { grid-area: 2 / 3; justify-self: end; }
+  .performance-table { table-layout: fixed; }
+  .performance-table tr > :nth-child(1) { width: 17%; }
+  .performance-table tr > :nth-child(2) { width: 33%; }
+  .performance-table tr > :nth-child(3) { width: 28%; }
+  .performance-table tr > :nth-child(4) { width: 22%; padding-right: 10px; }
+  .performance-table tbody th[scope="row"] { font-size: clamp(.72rem, 3.2vw, .88rem); }
+  .journey-panel .journey-method { min-height: 5.6em; display: flex; flex-direction: column; justify-content: flex-end; }
+  .journey-panel .journey-universe { margin-top: 10px; }
 }
