@@ -994,3 +994,36 @@ footer.wrap {
   .phone-alert strong { margin-top: 5px; }
   .phone-action { margin-top: 5px; padding: 4px; }
 }
+
+@media (max-width: 600px) {
+  .phone-visual { transform: translateX(-8px) rotate(3deg); }
+  .signal-table thead {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+  .signal-table tr { grid-template-columns: minmax(0, 1fr) 4.3rem 5.2rem; gap: 7px 4px; }
+  .signal-table thead tr { padding-block: 8px; }
+  .signal-table th { padding: 0; border: 0; font-size: .64rem; line-height: 1.2; }
+  .signal-table :is(th, td):nth-child(3),
+  .signal-table :is(th, td):nth-child(6) { justify-self: end; text-align: right; }
+  .performance-table :is(th, td) { padding-inline: 3px; }
+  .performance-table tbody :is(th, td) { font-size: clamp(.72rem, 3.2vw, .88rem); }
+  .journey-card-heading { grid-template-rows: auto auto auto; row-gap: 3px; min-height: 120px; }
+  .journey-card-title { margin-top: 0; }
+  .journey-panel .journey-method,
+  .journey-panel .journey-description { font-size: clamp(.64rem, 2.8vw, .82rem); }
+  .journey-panel .journey-description { min-height: 4.2em; }
+}
+
+.phone-alert { line-height: 1.4; }
+.phone-alert small + small { margin-top: 3px; }
+.phone-action { margin-top: 10px; padding-block: 8px; }
+@media (max-width: 600px) {
+  .phone-alert { line-height: 1.35; }
+  .phone-alert small + small { margin-top: 2px; }
+  .phone-action { margin-top: 8px; padding-block: 6px; }
+}
