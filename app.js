@@ -282,6 +282,8 @@ for (const button of document.querySelectorAll('[data-signup]')) {
   button.onclick = () => show('Create a free account', 'Account creation is not available in this preview yet.');
 }
 document.querySelector('#alert-example').onclick = () => show('WhatsApp alerts', 'Sign-up is not available in this preview yet. A typical alert would say: ASML · Buy signal · 10:15 CET.');
+document.querySelector('#founder-whatsapp').onclick = () => show('WhatsApp community', 'The community invitation link will be available soon.');
+document.querySelector('#faq-community').onclick = () => show('WhatsApp community', 'The community invitation link will be available soon.');
 render();
 
 const backtestPerformance = {
