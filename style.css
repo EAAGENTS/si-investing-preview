@@ -1061,3 +1061,33 @@ footer.wrap {
   .journey-panel .journey-method { min-height: 5.6em; display: flex; flex-direction: column; justify-content: flex-end; }
   .journey-panel .journey-universe { margin-top: 10px; }
 }
+
+.desktop-faq { display: none; }
+@media (min-width: 720px) {
+  .desktop-faq { display: inline; }
+  .navlinks { gap: 15px; }
+  nav { gap: 18px; }
+}
+@media (max-width: 600px) {
+  .mobile-nav summary, .nav-start {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 600px) {
+  .journey-panel > strong,
+  .journey-panel .journey-chart-title {
+    font-size: .82rem;
+    min-height: 4.8em;
+    justify-content: flex-end;
+  }
+  .journey-panel .journey-method {
+    min-height: 0;
+    justify-content: flex-start;
+  }
+  .journey-panel .journey-universe { margin-bottom: auto; }
+}
