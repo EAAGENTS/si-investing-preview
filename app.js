@@ -81,8 +81,20 @@ function render() {
         historyPanel.focus({ preventScroll: true });
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         historyPanel.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
-      } else if (event.detail === 0) {
-        rows.querySelector('.signal-select[aria-pressed="true"]').focus({ preventScroll: true });
+      } else {
+        if (event.detail === 0) {
+          rows.querySelector('.signal-select[aria-pressed="true"]').focus({ preventScroll: true });
+        }
+        const rect = historyPanel.getBoundingClientRect();
+        const stickyHeader = document.querySelector('body > header');
+        const topInset = stickyHeader?.getBoundingClientRect().bottom || 0;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (rect.bottom > window.innerHeight || rect.top < topInset) {
+          historyPanel.scrollIntoView({
+            behavior: reducedMotion ? 'instant' : 'smooth',
+            block: rect.height <= window.innerHeight - topInset && rect.top < topInset ? 'start' : 'end'
+          });
+        }
       }
     });
     company.append(select, detail);
@@ -298,7 +310,10 @@ function renderPerformance() {
     label.append(periodButton);
     row.addEventListener('click', () => selectPerformancePeriod(period, strategy, dca, periodButton));
     row.append(label);
-    row.insertCell().textContent = strategy.toFixed(1) + '%';
+    const strategyValue = document.createElement('span');
+    strategyValue.className = 'performance-strategy-value';
+    strategyValue.textContent = strategy.toFixed(1) + '%';
+    row.insertCell().append(strategyValue);
     row.insertCell().textContent = dca.toFixed(1) + '%';
     const uplift = (strategy - dca) / dca * 100;
     const cell = row.insertCell();
@@ -334,14 +349,14 @@ function drawJourneyChart(canvas) {
   const ctx = canvas.getContext('2d');
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   const values = [42, 48, 44, 37, 31, 39, 45, 54, 50, 42, 36, 44, 53, 63, 58, 65, 72];
-  const point = i => [12 + i * (width - 24) / (values.length - 1), height - 24 - (values[i] - 25) / 55 * (height - 36)];
+  const point = i => [20 + i * (width - 40) / (values.length - 1), height - 24 - (values[i] - 25) / 50 * (height - 32)];
   ctx.strokeStyle = '#343746';
   for (let i = 1; i < 4; i++) {
     ctx.beginPath(); ctx.moveTo(0, i * height / 4); ctx.lineTo(width, i * height / 4); ctx.stroke();
   }
   ctx.beginPath();
-  values.forEach((value, i) => {
-    const [x, y] = point(i);
+  [1, 4, 7, 10, 13, 16].forEach((index, i) => {
+    const [x, y] = point(index);
     if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   });
   ctx.strokeStyle = '#bfaaff'; ctx.lineWidth = 2; ctx.stroke();
@@ -451,7 +466,7 @@ function selectPerformancePeriod(period, strategyReturn, benchmarkReturn, button
     control.setAttribute('aria-pressed', String(control === button));
   });
   const monthCount = 12;
-  const scale = period === '2026' ? 15 : 30;
+  const scale = period === '2026' ? 20 : 30;
   const yAt = value => 168.75 - 133.65 * value / scale;
   const returns = [benchmarkReturn, strategyReturn];
   const series = timelineShapes.map((shape, index) =>
@@ -463,9 +478,20 @@ function selectPerformancePeriod(period, strategyReturn, benchmarkReturn, button
   timeline.closest('.comparison-visual').querySelector('.example-heading span').textContent =
     'Illustrative comparison · ' + period;
   timeline.setAttribute('aria-label', period + ' illustrative monthly return paths');
-  timeline.querySelectorAll('.timeline-percent-axis text').forEach((label, index) => {
-    label.textContent = scale * (3 - index) / 3 + '%';
-  });
+  const axis = timeline.querySelector('.timeline-percent-axis');
+  const grid = timeline.querySelector('.timeline-grid path');
+  axis.replaceChildren();
+  const lines = [];
+  for (let value = scale; value >= 0; value -= 5) {
+    const y = yAt(value);
+    const label = document.createElementNS(timeline.namespaceURI, 'text');
+    label.setAttribute('x', '25');
+    label.setAttribute('y', y);
+    label.textContent = value + '%';
+    axis.append(label);
+    lines.push('M30 ' + y + 'H385');
+  }
+  grid.setAttribute('d', lines.join(' '));
   const months = timeline.querySelectorAll('.timeline-axis:not(.timeline-percent-axis) text');
   months[1].textContent = monthCount === 9 ? 'May' : 'Jun';
   months[2].textContent = monthCount === 9 ? 'Sep' : 'Dec';

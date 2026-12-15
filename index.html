@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SI Investing — Signals</title>
-<link rel="stylesheet" href="style.css?v=performance-row-hover-1">
-<script src="app.js?v=portfolio-performance-1" defer></script>
+<link rel="stylesheet" href="style.css?v=formula-return-label-2">
+<script src="app.js?v=formula-graph-space-3" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -129,7 +129,7 @@
       <h2>Signal performance</h2>
     </div>
     <p id="sample-performance">See how our signal-based strategy portfolio return compares with investing the same amount monthly in the S&amp;P 500.*</p>
-    <div class="table-wrap">
+    <div class="table-wrap performance-table-wrap">
       <table class="performance-table" aria-describedby="sample-performance">
         <thead><tr><th scope="col">Period</th><th scope="col">Our signal strategy return*</th><th scope="col">S&amp;P 500 return*</th><th scope="col">Multiple*</th></tr></thead>
         <tbody id="performance-rows"></tbody>
@@ -173,29 +173,29 @@
   </section>
   <section id="formula" class="formula">
     <h2>The signal formula</h2>
-    <p>Our goal is to outperform monthly dollar-cost averaging into an S&amp;P 500 index fund. With the same monthly budget, we use buy and sell signals to rotate between sectors as prices move.</p>
+    <p>Our formula looks to buy after dips and sell after rallies, moving money between S&amp;P 500 sectors as opportunities change. Here’s how that compares with monthly investing in an S&amp;P 500 index fund.</p>
     <div class="formula-example journey-example">
       <div class="journey-summary" aria-label="Signal strategy return compared with monthly buy and hold">
         <strong><span data-sector-multiple>2.5×</span> return<a class="performance-note-link" href="#sector-backtest" aria-label="See the sector ETF backtest behind this comparison">*</a></strong>
-        <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="comparison-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#bfaaff" stroke="none"/></marker></defs><path d="M54 52 C100 4 200 4 246 52" marker-end="url(#comparison-arrowhead)"/></svg>
-        <span class="journey-summary-start"><span data-sector-return="hold">6.3%</span> annual return</span>
-        <span class="journey-summary-end"><span data-sector-return="signal">15.6%</span> annual return</span>
+        <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="comparison-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#bfaaff" stroke="none"/></marker></defs><path d="M54 52 C100 -10 200 -10 246 52" marker-end="url(#comparison-arrowhead)"/></svg>
+        <span class="journey-summary-start"><span data-sector-return="hold">6.3%</span> return · 2026</span>
+        <span class="journey-summary-end"><span data-sector-return="signal">15.6%</span> return · 2026</span>
       </div>
       <div class="journey-panels">
         <div class="journey-panel">
           <div class="journey-card-heading"><span class="journey-approach">Benchmark</span><h3 class="journey-card-title">Dollar-cost averaging</h3><span class="journey-card-scope">S&amp;P 500 index fund</span></div>
-          <strong><span class="journey-step" aria-hidden="true">1</span>Invest in the entire S&amp;P 500</strong>
-          <span class="journey-method">Companies weighted by market capitalization.<br>Rebalanced every 3 months.</span>
+          <strong><span class="journey-step" aria-hidden="true">1</span>Buy an S&amp;P 500 fund</strong>
+          <span class="journey-method"><span>Companies weighted by market cap.</span><span>Rebalanced every 3 months.</span></span>
           <div class="journey-universe journey-whole" role="img" aria-label="S&amp;P 500 as one investment"><strong>S&amp;P 500</strong></div>
-          <span class="journey-chart-title"><span class="journey-step" aria-hidden="true">2</span>Buy &amp; hold monthly</span>
-          <p class="journey-description">Set aside the same amount each month.<br>Buy on the first trading day and hold.</p>
-          <canvas class="journey-chart" data-chart="monthly" role="img" aria-label="Illustrative price chart with monthly investment markers"></canvas>
-          <div class="journey-legend"><span class="buy-key">● Buy</span></div>
+          <span class="journey-chart-title"><span class="journey-step" aria-hidden="true">2</span>Dollar-cost averaging</span>
+          <p class="journey-description"><span>Add the same cash each month.</span><span>Buy on the first trading day and hold.</span></p>
+          <div class="journey-chart-box"><div class="journey-legend"><span class="buy-key">● Buy</span></div>
+          <canvas class="journey-chart" data-chart="monthly" role="img" aria-label="Illustrative price chart with monthly investment markers"></canvas></div>
         </div>
         <div class="journey-panel">
-          <div class="journey-card-heading"><span class="journey-approach">Our approach</span><h3 class="journey-card-title">Buy and sell with signals</h3><span class="journey-card-scope">Rotate S&amp;P 500 sectors</span></div>
-          <strong><span class="journey-step" aria-hidden="true">1</span>Move between S&amp;P 500 sectors</strong>
-          <span class="journey-method">Favor sectors with opportunities.<br>Signals checked every minute.</span>
+          <div class="journey-card-heading"><span class="journey-approach">Our approach</span><h3 class="journey-card-title">Buy &amp; sell with signals</h3><span class="journey-card-scope">Rotate S&amp;P 500 sectors</span></div>
+          <strong><span class="journey-step" aria-hidden="true">1</span>Rotate S&amp;P 500 sectors</strong>
+          <span class="journey-method"><span>Favor sectors with opportunities.</span><span>Signals checked every minute.</span></span>
           <div class="journey-universe journey-sectors" role="group" aria-label="Eleven S&amp;P 500 sectors: Technology, Health Care, Financials, Communication Services, Energy, Utilities, Materials, Industrials, Real Estate, Consumer Staples and Consumer Discretionary. An example technology sale returns money to the shared budget, then a later signal buys energy.">
             <div class="sector-wheel">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g><line x1="50" y1="50" x2="50.0" y2="13.0"/><line x1="50" y1="50" x2="70.0" y2="18.87"/><line x1="50" y1="50" x2="83.66" y2="34.63"/><line x1="50" y1="50" x2="86.62" y2="55.27"/><line x1="50" y1="50" x2="77.96" y2="74.23"/><line x1="50" y1="50" x2="60.42" y2="85.5"/><line x1="50" y1="50" x2="39.58" y2="85.5"/><line x1="50" y1="50" x2="22.04" y2="74.23"/><line x1="50" y1="50" x2="13.38" y2="55.27"/><line x1="50" y1="50" x2="16.34" y2="34.63"/><line x1="50" y1="50" x2="30.0" y2="18.87"/></g><defs><marker id="wheel-arrow-sell" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ffabb5" stroke="none"/></marker><marker id="wheel-arrow-buy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#94e1ba" stroke="none"/></marker></defs><path d="M50 20L50 37" stroke="#ffabb5" stroke-width="0.8" stroke-dasharray="none" marker-end="url(#wheel-arrow-sell)"/><path d="M61 52L77 54" stroke="#94e1ba" stroke-width="0.8" stroke-dasharray="none" marker-end="url(#wheel-arrow-buy)"/></svg>
@@ -215,22 +215,22 @@
             </div>
           </div>
           <span class="journey-chart-title"><span class="journey-step" aria-hidden="true">2</span>Buy &amp; sell with signals</span>
-          <p class="journey-description">Set aside the same amount each month.<br>Look to buy after dips and sell after rallies.</p>
-          <canvas class="journey-chart" data-chart="signals" role="img" aria-label="Illustrative price chart with buy and sell markers"></canvas>
-          <div class="journey-legend"><span class="buy-key">● Buy</span><span class="sell-key">● Sell</span></div>
+          <p class="journey-description"><span>Add the same cash each month.</span><span>Buy after dips, sell after rallies.</span></p>
+          <div class="journey-chart-box"><div class="journey-legend"><span class="buy-key">● Buy</span><span class="sell-key">● Sell</span></div>
+          <canvas class="journey-chart" data-chart="signals" role="img" aria-label="Illustrative price chart with buy and sell markers"></canvas></div>
         </div>
       </div>
       <p class="journey-figures-note"><a href="#sector-backtest">Illustrative figures</a></p>
     </div>
     <h3 class="formula-explainer-title">How are buy and sell signals determined?</h3>
-    <p>Our formula takes a contrarian approach. It looks at recent price moves and longer-term trends to spot chances to buy after a dip or sell after a rally. The exact rules are our secret sauce.</p>
+    <p>Our contrarian formula aims to buy low and sell high. It combines multiple indicators, including recent price moves and longer-term trends, and checks new data every minute. The exact rules are our secret sauce.</p>
     <ul class="formula-principles">
-      <li><span aria-hidden="true">✓</span><div><strong>Minute-by-minute scanning</strong><p>We check new prices and flag opportunities when the rules match.</p></div></li>
       <li><span aria-hidden="true">✓</span><div><strong>One formula, multiple indicators</strong><p>We combine several measures of how prices move to decide when to signal.</p></div></li>
-      <li><span aria-hidden="true">✓</span><div><strong>Rules, not emotions</strong><p>The formula follows its rules even when fear or excitement can cloud judgment.</p></div></li>
-      <li><span aria-hidden="true">✓</span><div><strong>Built for consistency</strong><p>We look for rules that hold up across different years, stocks and sectors.</p></div></li>
-      <li><span aria-hidden="true">✓</span><div><strong>Risk management</strong><p>We aim for higher returns while keeping risk in check. We never put all our money in one sector.</p></div></li>
-      <li><span aria-hidden="true">✓</span><div><strong>Monthly review</strong><p>We use a rolling window of price history and test possible improvements each month.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Minute-by-minute scanning</strong><p>We check new prices and flag opportunities when the rules match.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Rules, not emotions</strong><p>Rules stay consistent when fear or excitement clouds judgment.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Built for consistency</strong><p>We look for rules that hold up across different years and sectors.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Risk management</strong><p>We never put all our money in one sector.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Monthly review</strong><p>Each month, we review new data and test ways to improve the formula.</p></div></li>
     </ul>
   </section>
   <section id="plans" class="plans">
@@ -290,6 +290,7 @@
   <section id="faq" class="faq">
     <h2>Frequently asked questions</h2>
     <div class="faq-list">
+      <details><summary>How can I start?</summary><p>Choose the plan that suits you to get started. <a href="#plans">See plans →</a></p></details>
       <details><summary>What is a signal?</summary><p>A signal shows a stock or ETF, whether the formula indicates a buy or sell, and the price and time of the signal.</p></details>
       <details><summary>How do I receive signals?</summary><p>Free buy signals are planned for the WhatsApp community. Membership also includes sell signals.</p></details>
       <details><summary>Do I need a broker?</summary><p>Yes. You can place orders with your own broker. You don’t need to transfer money to SI Investing to buy or sell.</p></details>
