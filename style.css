@@ -969,10 +969,10 @@ footer.wrap {
 /* Keep the complete hero and the notification legible side by side on phones. */
 @media (max-width: 600px) {
   .intro {
-    grid-template-columns: minmax(0, 1fr) clamp(112px, 32vw, 142px);
+    grid-template-columns: minmax(0, 1fr) clamp(120px, 35vw, 156px);
     column-gap: clamp(8px, 2.8vw, 14px);
   }
-  .intro h1 { font-size: clamp(1.1rem, 5vw, 1.65rem); }
+  .intro h1 { font-size: clamp(1.16rem, 5.35vw, 1.7rem); }
   .intro-result-value,
   .intro .intro-goal { font-size: clamp(.82rem, 3.45vw, 1.12rem); }
   .intro-benefits { font-size: clamp(.74rem, 3.05vw, .9rem); }
@@ -981,7 +981,7 @@ footer.wrap {
     justify-self: center;
     transform: translateX(-3px) rotate(3deg);
   }
-  .phone-screen { height: clamp(200px, 60vw, 245px); }
+  .phone-screen { height: clamp(215px, 64vw, 265px); }
   .phone-alert {
     top: 68px;
     left: 5px;
