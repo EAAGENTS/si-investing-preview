@@ -274,11 +274,11 @@ render();
 
 const backtestPerformance = {
   mag7: [
-    ['2026 YTD', 28.13366132, 9.79777348],
+    ['2026', 28.13366132, 9.79777348],
     ['2025', 54.47409465, 25.8114338],
   ],
   sectors: [
-    ['2026 YTD', 15.59867945, 6.25015446],
+    ['2026', 15.59867945, 6.25015446],
     ['2025', 25.98588899, 11.36308215],
   ],
 };
@@ -294,7 +294,7 @@ function renderPerformance() {
     periodButton.type = 'button';
     periodButton.className = 'performance-period';
     periodButton.textContent = period;
-    periodButton.setAttribute('aria-pressed', String(period === '2026 YTD'));
+    periodButton.setAttribute('aria-pressed', String(period === '2026'));
     label.append(periodButton);
     row.addEventListener('click', () => selectPerformancePeriod(period, strategy, dca, periodButton));
     row.append(label);
@@ -450,8 +450,8 @@ function selectPerformancePeriod(period, strategyReturn, benchmarkReturn, button
   performanceBody.querySelectorAll('.performance-period').forEach(control => {
     control.setAttribute('aria-pressed', String(control === button));
   });
-  const monthCount = period === '2026 YTD' ? 9 : 12;
-  const scale = period === '2026 YTD' ? 15 : 30;
+  const monthCount = 12;
+  const scale = period === '2026' ? 15 : 30;
   const yAt = value => 168.75 - 133.65 * value / scale;
   const returns = [benchmarkReturn, strategyReturn];
   const series = timelineShapes.map((shape, index) =>
@@ -499,7 +499,7 @@ function renderPerformanceMonths(series, year) {
     const points = series.map(line => line[month]);
     const [benchmark, strategy] = points;
     const monthName = monthNames.format(new Date(Date.UTC(year, month, 1)));
-    const summary = monthName + ' · Benchmark ' + benchmark.value.toFixed(1) +
+    const summary = monthName + ' · S&P 500 ' + benchmark.value.toFixed(1) +
       '% · Our approach ' + strategy.value.toFixed(1) + '%';
     const target = document.createElementNS(timeline.namespaceURI, 'rect');
     const width = 355 / (series[0].length - 1);

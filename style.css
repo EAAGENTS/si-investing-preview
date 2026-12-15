@@ -637,7 +637,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .timeline-multiple {
   fill: var(--green);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 400;
 }
 .timeline-benchmark { stroke: #c9cddd; }
 .timeline-benchmark-dot { fill: #c9cddd; }
@@ -759,4 +759,13 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   background: transparent;
   color: inherit;
   font: inherit;
+}
+
+#sample-performance {
+  margin-bottom: 28px;
+}
+@media (hover: hover) {
+  #performance-rows tr:not(:has(.performance-period[aria-pressed="true"])):hover {
+    background: #262236;
+  }
 }
