@@ -952,3 +952,16 @@ footer.wrap {
   text-decoration: underline;
   text-underline-offset: .18em;
 }
+
+.nav-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #17241d;
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}

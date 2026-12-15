@@ -1,7 +1,7 @@
 const signals = [
-  { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'ASML', country: 'NL', name: 'ASML Holding', price: '€1,050.00', status: 'Active', date: '2026-12-11', time: '10:15' },
-  { topics: ['AI', 'Cloud'], sector: 'Technology', ticker: 'ORCL', country: 'US', name: 'Oracle', side: 'Sell', price: '$105.00', status: 'Active', date: '2026-12-11', time: '09:42' },
-  { sector: 'Technology', ticker: 'XLK', country: 'US', name: 'State Street® Technology Select Sector SPDR® ETF', price: '$100.00', status: 'Active', date: '2026-12-11', time: '09:15' },
+  { sector: 'Technology', ticker: 'XLK', country: 'US', name: 'Technology sector ETF', price: '$100.00', status: 'Active', date: '2026-12-11', time: '10:15' },
+  { sector: 'Energy', ticker: 'XLE', country: 'US', name: 'Energy sector ETF', side: 'Sell', price: '$95.00', status: 'Active', date: '2026-12-11', time: '09:42' },
+  { sector: 'Health Care', ticker: 'XLV', country: 'US', name: 'Health Care sector ETF', price: '$145.00', status: 'Active', date: '2026-12-11', time: '09:15' },
   { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'NVDA', country: 'US', name: 'NVIDIA', price: '$135.00', status: 'Expired', date: '2026-12-10', time: '09:05' },
   { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'ASML', country: 'NL', name: 'ASML Holding', side: 'Sell', price: '€1,180.00', status: 'Expired', date: '2026-12-09', time: '15:20' },
   { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'ASML', country: 'NL', name: 'ASML Holding', price: '€1,040.00', status: 'Expired', date: '2026-12-08', time: '11:10' },
