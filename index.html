@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SI Investing — Signals</title>
-<link rel="stylesheet" href="style.css?v=faq-nav-formula-spacing-1">
-<script src="app.js?v=sector-signal-preview-1" defer></script>
+<link rel="stylesheet" href="style.css?v=founder-fit-1">
+<script src="app.js?v=signals-five-columns-1" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -27,9 +27,10 @@
     <ul class="intro-benefits">
       <li><span aria-hidden="true">✓</span> Know when to buy or sell</li>
       <li><span aria-hidden="true">✓</span> No need to watch charts all day</li>
-      <li><span aria-hidden="true">✓</span> Use signals at your own broker</li>
+      <li><span aria-hidden="true">✓</span> You decide which signals to follow</li>
     </ul>
     <a class="primary" href="#plans" id="intro-plans-link">Get started for free <span aria-hidden="true">→</span></a>
+    <p class="intro-control">Get signals on WhatsApp. Place orders with your own broker. You never transfer money to us to buy or sell.</p>
     </div>
     <div class="phone-visual" aria-hidden="true">
       <div class="phone-screen">
@@ -46,7 +47,7 @@
     <div class="table-wrap signal-panel">
     <div class="signal-filters">
     <label class="sr" for="signal-search">Search by ticker, company or ETF</label>
-    <input id="signal-search" class="signal-search" type="search" placeholder="Search a ticker, company or ETF">
+    <input id="signal-search" class="signal-search" type="search" placeholder="Search a ticker, company or ETF…" aria-label="Search a ticker, company or ETF">
     <div class="filter-menus">
     <details class="filter-menu" name="signal-filters">
       <summary>Sectors</summary>
@@ -97,13 +98,13 @@
     </details>
     </div>
     </div>
-      <table class="signal-table" aria-label="Sample signals"><thead><tr><th scope="col">Stock / ETF</th><th scope="col">Signal</th><th scope="col">Signal price</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col">Time</th></tr></thead><tbody id="rows"></tbody></table>
+      <table class="signal-table" aria-label="Sample signals"><thead><tr><th scope="col">Stock / ETF</th><th scope="col">Signal</th><th scope="col">Signal price</th><th scope="col">Date</th><th scope="col">Time</th></tr></thead><tbody id="rows"></tbody></table>
       <p class="signal-empty" id="signal-empty" role="status" hidden>No matching sample signals.</p>
       <div class="locked-preview">
         <table class="signal-table locked-rows" aria-hidden="true">
           <tbody>
-            <tr><td>MSFT<small>Microsoft</small></td><td><span class="tag buy">Buy</span></td><td>$425.00</td><td><span class="tag active">Active</span></td><td>10 Dec 26</td><td>14:20 CET</td></tr>
-            <tr><td>AAPL<small>Apple</small></td><td><span class="tag sell">Sell</span></td><td>$250.00</td><td><span class="tag">Expired</span></td><td>9 Dec 26</td><td>11:35 CET</td></tr>
+            <tr><td>MSFT<small>Microsoft</small></td><td><span class="tag buy">Buy</span></td><td>$425.00</td><td>10 Dec 26</td><td>14:20 CET</td></tr>
+            <tr><td>AAPL<small>Apple</small></td><td><span class="tag sell">Sell</span></td><td>$250.00</td><td>9 Dec 26</td><td>11:35 CET</td></tr>
           </tbody>
         </table>
         <div class="locked-action"><a href="#plans" class="primary">Unlock all signals →</a></div>
@@ -120,15 +121,16 @@
     <h2>How it works</h2>
     <ol class="formula-principles">
       <li><span aria-hidden="true">1</span><div><strong>Get a signal via WhatsApp</strong><p>See the stock or ETF, buy or sell, price, date and time.</p></div></li>
-      <li><span aria-hidden="true">2</span><div><strong>Choose whether to act</strong><p>It’s always up to you.</p></div></li>
+      <li><span aria-hidden="true">2</span><div><strong>Choose whether to act</strong><p>Nothing is bought or sold automatically.</p></div></li>
       <li><span aria-hidden="true">3</span><div><strong>Place orders with your own broker</strong><p>You never have to transfer money to us to buy or sell.</p></div></li>
     </ol>
+    <div class="founder-credit"><img src="dennis-kroon.png?v=preview-assets-1" alt="" width="68" height="68"><p><strong>Developed by Dennis Kroon</strong><br>Founder, SI Investing<br><a class="faq-link" href="#about">Read my story</a></p></div>
   </section>
   <section id="performance" class="performance">
     <div class="section-head">
       <h2>Signal performance</h2>
     </div>
-    <p id="sample-performance">Our signal-based strategy looks to buy after dips and sell after rallies, moving money between S&amp;P 500 sectors as opportunities change. See how its return compares with investing the same amount monthly in the S&amp;P 500.*</p>
+    <p id="sample-performance">In this illustrative comparison, our strategy portfolio returns 26.0% in 2025 and 15.6% in 2026, ahead of monthly investing in an S&amp;P 500 index fund in both years. These figures are placeholders pending verification.<a class="performance-note-link" href="#sector-backtest" aria-label="How we calculate returns">*</a></p>
     <div class="table-wrap performance-table-wrap">
       <table class="performance-table" aria-describedby="sample-performance">
         <thead><tr><th scope="col">Period</th><th scope="col">Our signal strategy return*</th><th scope="col">S&amp;P 500 return*</th><th scope="col">Multiple*</th></tr></thead>
@@ -173,7 +175,7 @@
   </section>
   <section id="formula" class="formula">
     <h2>The signal formula</h2>
-    <p>Our formula looks to buy after dips and sell after rallies, moving money between S&amp;P 500 sectors as opportunities change. Here’s how the strategy compares to investing monthly in an S&amp;P 500 index fund.</p>
+    <p>S&amp;P 500 sectors often move at different times. Our formula looks to buy after dips and sell after rallies. Here’s how rotating between sectors compares with dollar-cost averaging into an S&amp;P 500 index fund.</p>
     <div class="formula-example journey-example">
       <div class="journey-summary" aria-label="Signal strategy return compared with monthly buy and hold">
         <strong><span data-sector-multiple>2.5×</span> return<a class="performance-note-link" href="#sector-backtest" aria-label="See the sector ETF backtest behind this comparison">*</a></strong>
@@ -222,19 +224,20 @@
       </div>
       <p class="journey-figures-note"><a href="#sector-backtest">Illustrative figures</a></p>
     </div>
+    <div class="story-card">
     <h3 class="formula-explainer-title">How are buy and sell signals determined?</h3>
-    <p>Our contrarian formula aims to buy low and sell high. It combines multiple indicators, including recent price moves and longer-term trends, and checks new data every minute. The exact rules are our secret sauce.</p>
     <ul class="formula-principles">
-      <li><span aria-hidden="true">✓</span><div><strong>One formula, multiple indicators</strong><p>We combine price indicators to determine signals.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Multiple indicators</strong><p>We compare recent price moves with longer-term trends.</p></div></li>
       <li><span aria-hidden="true">✓</span><div><strong>Minute-by-minute scanning</strong><p>We check prices every minute for signals.</p></div></li>
-      <li><span aria-hidden="true">✓</span><div><strong>Rules, not emotions</strong><p>Rules stay steady when emotions cloud human judgment.</p></div></li>
-      <li><span aria-hidden="true">✓</span><div><strong>Built for consistency</strong><p>We test rules across different years and sectors.</p></div></li>
-      <li><span aria-hidden="true">✓</span><div><strong>Risk management</strong><p>We never put all our money in one sector.</p></div></li>
-      <li><span aria-hidden="true">✓</span><div><strong>Monthly review</strong><p>Each month, we test ways to improve the formula.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Rules, not emotions</strong><p>The formula generates each signal automatically when its rules are met.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Risk management</strong><p>We limit how much the portfolio can invest in any one sector.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Continuous improvement</strong><p>Each month, we test ways to improve the formula.</p></div></li>
     </ul>
+    </div>
   </section>
   <section id="plans" class="plans">
     <h2>Get started</h2>
+    <p>Start with free buy signals on WhatsApp. See how they fit your routine and upgrade whenever you’re ready.</p>
     <div class="signal-plans" aria-label="Signal plans">
       <article class="signal-plan">
         <h3>Free</h3>
@@ -242,10 +245,10 @@
         <ul class="plan-features">
           <li><span class="plan-included" aria-label="Included">✓</span> Buy signals</li>
           <li><span class="plan-excluded" aria-label="Not included">×</span> Sell signals</li>
-          <li><span class="plan-excluded" aria-label="Not included">×</span> Our updated portfolio allocation <span class="benefit-info"><button type="button" class="benefit-info-button" aria-label="What does our updated portfolio allocation mean?" aria-expanded="false">i</button><span class="benefit-tooltip" role="tooltip" hidden>See our strategy portfolio allocation per ticker after each signal is processed.</span></span></li>
+          <li><span class="plan-excluded" aria-label="Not included">×</span> Portfolio allocation <span class="benefit-info"><button type="button" class="benefit-info-button" aria-label="What does portfolio allocation mean?" aria-expanded="false">i</button><span class="benefit-tooltip" role="tooltip" hidden>See our strategy portfolio allocation per ticker after each signal is processed.</span></span></li>
           <li><span class="plan-excluded" aria-label="Not included">×</span> Private members community</li>
         </ul>
-        <button class="plan-action plan-whatsapp" id="alert-example" type="button"><svg class="community-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.42 5.2 5.32-1.4A9.93 9.93 0 1 0 12.04 2Zm0 18.02a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.15.83.84-3.07-.2-.32a8.1 8.1 0 1 1 6.94 3.87Zm4.46-6.07c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.01-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.55-.86.12-.28.12-.52.08-.57-.04-.06-.22-.12-.46-.24Z"/></svg> Start free <span aria-hidden="true">↗</span></button>
+        <button class="plan-action plan-whatsapp" id="alert-example" type="button">Start free <span aria-hidden="true">↗</span></button>
       </article>
       <article class="signal-plan">
         <h3>Member</h3>
@@ -253,7 +256,7 @@
         <ul class="plan-features">
           <li><span class="plan-included" aria-label="Included">✓</span> Buy signals</li>
           <li><span class="plan-included" aria-label="Included">✓</span> Sell signals</li>
-          <li><span class="plan-included" aria-label="Included">✓</span> Our updated portfolio allocation <span class="benefit-info"><button type="button" class="benefit-info-button" aria-label="What does our updated portfolio allocation mean?" aria-expanded="false">i</button><span class="benefit-tooltip" role="tooltip" hidden>See our strategy portfolio allocation per ticker after each signal is processed.</span></span></li>
+          <li><span class="plan-included" aria-label="Included">✓</span> Portfolio allocation <span class="benefit-info"><button type="button" class="benefit-info-button" aria-label="What does portfolio allocation mean?" aria-expanded="false">i</button><span class="benefit-tooltip" role="tooltip" hidden>See our strategy portfolio allocation per ticker after each signal is processed.</span></span></li>
           <li><span class="plan-included" aria-label="Included">✓</span> Private members community</li>
         </ul>
         <button class="plan-action plan-member" type="button" data-account>Become a member ↗</button>
@@ -262,6 +265,7 @@
   </section>
   <section id="about" class="formula founder-story">
     <h2>Why I started SI Investing</h2>
+    <div class="story-card">
     <div class="founder-signoff">
       <img class="founder-photo" src="dennis-kroon.png?v=preview-assets-1" alt="Dennis Kroon" width="120" height="120">
       <div>
@@ -283,9 +287,10 @@
     <h3>How I beat the S&amp;P 500</h3>
     <p>One approach stood out: keep the same monthly budget, but use buy and sell signals to move money between S&amp;P 500 sectors as opportunities change. That idea is the basis of the strategy I use today. Each month, I test ways to keep improving it.</p>
     <h3>Sharing my signals</h3>
-    <p>When friends and family started asking me for investing ideas, I began sharing my signals in a WhatsApp group. Now I share them with everyone who wants a chance to beat the S&amp;P 500 without watching the market all day.</p>
+    <p>When friends and family started asking me for investing tips, I began sharing my signals in a WhatsApp group. Now I share them with everyone who wants a chance to beat the S&amp;P 500 without watching the market all day.</p>
     <a class="primary" href="#plans">Get started for free <span aria-hidden="true">→</span></a>
 
+    </div>
   </section>
   <section id="faq" class="faq">
     <h2>Frequently asked questions</h2>
@@ -296,6 +301,8 @@
       <details><summary>What is a signal?</summary><p>A signal shows a stock or ETF, buy or sell, the price, date and time. We look to send buy signals after dips and sell signals after rallies. <a class="faq-link" href="#signalen">See signals</a></p></details>
       <details><summary>Is this free or paid?</summary><p>We offer a free plan with buy signals and a paid membership that also includes sell signals and more benefits. <a class="faq-link" href="#plans">See plans</a></p></details>
       <details><summary>How do I receive signals?</summary><p>Buy signals are sent via our free WhatsApp community. Members also receive sell signals. <a class="faq-link" href="#plans">See plans</a></p></details>
+      <details><summary>How often will I receive signals?</summary><p>It depends on market conditions. You’ll get a signal when the formula’s rules are met, so some days may be quiet. <a class="faq-link" href="#formula">Explore the formula</a></p></details>
+      <details><summary>Can I join halfway through the year?</summary><p>Yes. You can join anytime and start following new buy signals. Members can also see what percentage of the strategy portfolio is in each holding and follow changes as new signals arrive. <a class="faq-link" href="#plans">See plans</a></p></details>
       <details><summary>Do I need to act on every signal?</summary><p>No. It’s always up to you. <a class="faq-link" href="#how-it-works">How it works</a></p></details>
       <details><summary>How much money do I need to start?</summary><p>We suggest starting with at least €500 available to invest at your broker, so you can spread your money across multiple ETFs as opportunities arise. We recommend adding the same amount each month, as assumed in our performance calculations, but it’s entirely up to you.</p></details>
       <details><summary>Do I need a broker?</summary><p>Yes. Place orders with your own broker. We don’t recommend a broker, so we can stay independent. <a class="faq-link" href="#how-it-works">How it works</a></p></details>
@@ -303,6 +310,7 @@
       <details><summary>Do I need experience or prior knowledge?</summary><p>No prior investing experience or knowledge is needed to follow the signals. <a class="faq-link" href="#how-it-works">How it works</a></p></details>
       <details><summary>Have more questions?</summary><p>Ask questions and chat with others in our free WhatsApp community. <button type="button" class="faq-community-link" id="faq-community">Join the community</button></p></details>
     </div>
+    <a class="primary" href="#plans">Get started for free <span aria-hidden="true">→</span></a>
   </section>
 
 </main>

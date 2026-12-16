@@ -1,28 +1,28 @@
 const signals = [
-  { sector: 'Technology', ticker: 'XLK', country: 'US', name: 'Technology sector ETF', price: '$100.00', status: 'Active', date: '2026-12-11', time: '10:15' },
-  { sector: 'Energy', ticker: 'XLE', country: 'US', name: 'Energy sector ETF', side: 'Sell', price: '$95.00', status: 'Active', date: '2026-12-11', time: '09:42' },
-  { sector: 'Health Care', ticker: 'XLV', country: 'US', name: 'Health Care sector ETF', price: '$145.00', status: 'Active', date: '2026-12-11', time: '09:15' },
-  { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'NVDA', country: 'US', name: 'NVIDIA', price: '$135.00', status: 'Expired', date: '2026-12-10', time: '09:05' },
-  { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'ASML', country: 'NL', name: 'ASML Holding', side: 'Sell', price: '€1,180.00', status: 'Expired', date: '2026-12-09', time: '15:20' },
-  { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'ASML', country: 'NL', name: 'ASML Holding', price: '€1,040.00', status: 'Expired', date: '2026-12-08', time: '11:10' },
-  { sector: 'Communication Services', ticker: 'XLC', country: 'US', name: 'Communication Services', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
-  { sector: 'Consumer Discretionary', ticker: 'XLY', country: 'US', name: 'Consumer Discretionary', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
-  { sector: 'Consumer Staples', ticker: 'XLP', country: 'US', name: 'Consumer Staples', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
-  { sector: 'Energy', ticker: 'XLE', country: 'US', name: 'Energy', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
-  { sector: 'Financials', ticker: 'XLF', country: 'US', name: 'Financials', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
-  { sector: 'Health Care', ticker: 'XLV', country: 'US', name: 'Health Care', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
-  { sector: 'Industrials', ticker: 'XLI', country: 'US', name: 'Industrials', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
-  { sector: 'Materials', ticker: 'XLB', country: 'US', name: 'Materials', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
-  { sector: 'Real Estate', ticker: 'XLRE', country: 'US', name: 'Real Estate', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
-  { sector: 'Utilities', ticker: 'XLU', country: 'US', name: 'Utilities', price: '$100.00', status: 'Active', date: '2026-12-07', time: '10:00' },
+  { sector: 'Technology', ticker: 'XLK', country: 'US', name: 'Technology sector ETF', price: '$100.00', date: '2026-12-11', time: '10:15' },
+  { sector: 'Energy', ticker: 'XLE', country: 'US', name: 'Energy sector ETF', side: 'Sell', price: '$95.00', date: '2026-12-11', time: '09:42' },
+  { sector: 'Health Care', ticker: 'XLV', country: 'US', name: 'Health Care sector ETF', price: '$145.00', date: '2026-12-11', time: '09:15' },
+  { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'NVDA', country: 'US', name: 'NVIDIA', price: '$135.00', date: '2026-12-10', time: '09:05' },
+  { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'ASML', country: 'NL', name: 'ASML Holding', side: 'Sell', price: '€1,180.00', date: '2026-12-09', time: '15:20' },
+  { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'ASML', country: 'NL', name: 'ASML Holding', price: '€1,040.00', date: '2026-12-08', time: '11:10' },
+  { sector: 'Communication Services', ticker: 'XLC', country: 'US', name: 'Communication Services', price: '$100.00', date: '2026-12-07', time: '10:00' },
+  { sector: 'Consumer Discretionary', ticker: 'XLY', country: 'US', name: 'Consumer Discretionary', price: '$100.00', date: '2026-12-07', time: '10:00' },
+  { sector: 'Consumer Staples', ticker: 'XLP', country: 'US', name: 'Consumer Staples', price: '$100.00', date: '2026-12-07', time: '10:00' },
+  { sector: 'Energy', ticker: 'XLE', country: 'US', name: 'Energy', price: '$100.00', date: '2026-12-07', time: '10:00' },
+  { sector: 'Financials', ticker: 'XLF', country: 'US', name: 'Financials', price: '$100.00', date: '2026-12-07', time: '10:00' },
+  { sector: 'Health Care', ticker: 'XLV', country: 'US', name: 'Health Care', price: '$100.00', date: '2026-12-07', time: '10:00' },
+  { sector: 'Industrials', ticker: 'XLI', country: 'US', name: 'Industrials', price: '$100.00', date: '2026-12-07', time: '10:00' },
+  { sector: 'Materials', ticker: 'XLB', country: 'US', name: 'Materials', price: '$100.00', date: '2026-12-07', time: '10:00' },
+  { sector: 'Real Estate', ticker: 'XLRE', country: 'US', name: 'Real Estate', price: '$100.00', date: '2026-12-07', time: '10:00' },
+  { sector: 'Utilities', ticker: 'XLU', country: 'US', name: 'Utilities', price: '$100.00', date: '2026-12-07', time: '10:00' },
 
-  { topics: ['Space'], sector: 'Industrials', ticker: 'PL', country: 'US', name: 'Planet Labs', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
-  { topics: ['Drones'], sector: 'Industrials', ticker: 'KTOS', country: 'US', name: 'Kratos', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
-  { topics: ['Crypto'], sector: 'Financials', ticker: 'COIN', country: 'US', name: 'Coinbase', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
-  { topics: ['Nuclear'], sector: 'Utilities', ticker: 'CEG', country: 'US', name: 'Constellation Energy', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
-  { topics: ['Solar'], sector: 'Technology', ticker: 'FSLR', country: 'US', name: 'First Solar', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
-  { topics: ['Cybersecurity'], sector: 'Technology', ticker: 'CRWD', country: 'US', name: 'CrowdStrike', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
-  { topics: ['Defense'], sector: 'Industrials', ticker: 'LMT', country: 'US', name: 'Lockheed Martin', price: '$100.00', status: 'Active', date: '2026-12-07', time: '09:00' },
+  { topics: ['Space'], sector: 'Industrials', ticker: 'PL', country: 'US', name: 'Planet Labs', price: '$100.00', date: '2026-12-07', time: '09:00' },
+  { topics: ['Drones'], sector: 'Industrials', ticker: 'KTOS', country: 'US', name: 'Kratos', price: '$100.00', date: '2026-12-07', time: '09:00' },
+  { topics: ['Crypto'], sector: 'Financials', ticker: 'COIN', country: 'US', name: 'Coinbase', price: '$100.00', date: '2026-12-07', time: '09:00' },
+  { topics: ['Nuclear'], sector: 'Utilities', ticker: 'CEG', country: 'US', name: 'Constellation Energy', price: '$100.00', date: '2026-12-07', time: '09:00' },
+  { topics: ['Solar'], sector: 'Technology', ticker: 'FSLR', country: 'US', name: 'First Solar', price: '$100.00', date: '2026-12-07', time: '09:00' },
+  { topics: ['Cybersecurity'], sector: 'Technology', ticker: 'CRWD', country: 'US', name: 'CrowdStrike', price: '$100.00', date: '2026-12-07', time: '09:00' },
+  { topics: ['Defense'], sector: 'Industrials', ticker: 'LMT', country: 'US', name: 'Lockheed Martin', price: '$100.00', date: '2026-12-07', time: '09:00' },
 
 ];
 const signalTableDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' });
@@ -100,13 +100,11 @@ function render() {
     company.append(select, detail);
     row.classList.toggle('selected-signal', signal === selectedSignal);
     const side = signal.side || 'Buy';
-    for (const [label, tone] of [[side, side.toLowerCase()], [signal.status, signal.status === 'Active' ? 'active' : '']]) {
-      const badge = document.createElement('span');
-      badge.className = 'tag ' + tone;
-      badge.textContent = label;
-      row.insertCell().append(badge);
-      if (label === side) row.insertCell().textContent = signal.price;
-    }
+    const badge = document.createElement('span');
+    badge.className = 'tag ' + side.toLowerCase();
+    badge.textContent = side;
+    row.insertCell().append(badge);
+    row.insertCell().textContent = signal.price;
     const date = document.createElement('time');
     date.dateTime = signal.date;
     date.textContent = signalTableDate.format(new Date(signal.date));
