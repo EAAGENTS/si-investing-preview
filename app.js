@@ -1,5 +1,5 @@
 const signals = [
-  { sector: 'Technology', ticker: 'XLK', country: 'US', name: 'Technology sector ETF', context: 'Pulled back 5%\nfrom 100-day high.', price: '$100.00', date: '2026-12-11', time: '10:15' },
+  { sector: 'Technology', ticker: 'XLK', country: 'US', name: 'Technology sector ETF', context: 'Pulled back 5% from all-time high.', price: '$100.00', date: '2026-12-11', time: '10:15' },
   { sector: 'Energy', ticker: 'XLE', country: 'US', name: 'Energy sector ETF', context: 'Up 7% in 3 days. Overbought.', side: 'Sell', price: '$95.00', date: '2026-12-11', time: '09:42' },
   { sector: 'Health Care', ticker: 'XLV', country: 'US', name: 'Health Care sector ETF', context: 'Down 4% in 2 days. Oversold.', price: '$145.00', date: '2026-12-11', time: '09:15' },
   { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'NVDA', country: 'US', name: 'NVIDIA', price: '$135.00', date: '2026-12-10', time: '09:05' },
@@ -89,7 +89,7 @@ function render() {
         const stickyHeader = document.querySelector('body > header');
         const topInset = stickyHeader?.getBoundingClientRect().bottom || 0;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (rect.bottom > window.innerHeight || rect.top < topInset) {
+        if (event.target.closest('.signal-chart-button') || rect.bottom > window.innerHeight || rect.top < topInset) {
           historyPanel.scrollIntoView({
             behavior: reducedMotion ? 'instant' : 'smooth',
             block: rect.height <= window.innerHeight - topInset && rect.top < topInset ? 'start' : 'end'
@@ -112,7 +112,18 @@ function render() {
     row.insertCell().textContent = signal.time;
     const context = row.insertCell();
     context.className = 'signal-context';
-    context.textContent = signal.context || '';
+    const contextContent = document.createElement('div');
+    contextContent.className = 'signal-context-content';
+    const contextText = document.createElement('span');
+    contextText.textContent = signal.context || '';
+    const chartButton = document.createElement('button');
+    chartButton.type = 'button';
+    chartButton.className = 'signal-chart-button';
+    chartButton.title = 'View chart';
+    chartButton.setAttribute('aria-label', 'View chart for ' + signal.ticker);
+    chartButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-6"/></svg>';
+    contextContent.append(contextText, chartButton);
+    context.append(contextContent);
 
   }
   if (selectedSignal) drawSignalHistory(selectedSignal);

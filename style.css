@@ -1429,3 +1429,12 @@ main > section[id] > p,
   main > section[id] > :is(.section-head, h2)::before,
   .intro::before { width: 83.3333vw; }
 }
+.signal-context-content { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.signal-chart-button { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 4px; border: 0; border-radius: 6px; background: transparent; color: #c8b7ef; }
+.signal-chart-button:hover, .signal-chart-button:focus-visible { background: #ffffff19; color: #fff; }
+.signal-chart-button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 600px) { .signal-chart-button { width: 36px; height: 36px; } }
+@media (min-width: 900px) {
+  .signal-chart-button { width: 32px; height: 32px; }
+  .signal-chart-button svg { width: 21px; height: 21px; }
+}
