@@ -119,7 +119,7 @@ function render() {
       contextCell.colSpan = 4;
       const context = document.createElement('div');
       context.className = 'signal-context';
-      context.textContent = 'Context · ' + signal.context;
+      context.textContent = signal.context;
       contextCell.append(context);
       contextRow.addEventListener('click', () => row.click());
     }

@@ -1376,3 +1376,11 @@ main > section[id] > p,
     background: #262236;
   }
 }
+
+.signal-context {
+  padding: 7px 0 0;
+  border-top: 1px solid rgba(192, 170, 255, .18);
+  border-radius: 0;
+  background: transparent;
+  color: #b7b9c9;
+}
