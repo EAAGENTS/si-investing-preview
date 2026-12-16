@@ -1375,3 +1375,43 @@ main > section[id] > p,
   .signal-table:not(.locked-rows) :is(th,td) { padding-inline: 5px; }
   .signal-table:not(.locked-rows) :is(th,td):first-child { width: 23%; padding-left: 10px; }
 }
+
+/* WhatsApp-inspired lock screen notification. */
+.phone-alert { background: rgba(57, 55, 75, .94); border-color: rgba(255,255,255,.16); }
+.phone-alert .phone-alert-header { align-items: center; gap: 4px; color: #e5def2; font-weight: 500; }
+.phone-alert .phone-alert-app { display: inline-flex; align-items: center; gap: 4px; }
+.phone-whatsapp-icon { width: 14px; height: 14px; flex: none; padding: 2px; border-radius: 4px; color: white; background: #25d366; }
+.phone-alert strong { margin-top: 6px; }
+.phone-alert small + small { margin-top: 2px; }
+@media (max-width: 600px) { .phone-whatsapp-icon { width: 12px; height: 12px; } }
+
+/* Readable notification text in the hero phone. */
+.phone-alert strong { font-size: .78rem; }
+.phone-alert small { font-size: .73rem; }
+.phone-alert .phone-alert-header { font-size: .63rem; }
+@media (max-width: 600px) {
+  .phone-alert strong { font-size: .7rem; }
+  .phone-alert small { font-size: .65rem; }
+  .phone-alert .phone-alert-header { font-size: .59rem; }
+}
+@media (max-width: 350px) {
+  .phone-alert small { font-size: .59rem; }
+}
+.phone-alert strong { font-size: .86rem; }
+.phone-alert small { font-size: .8rem; }
+.phone-alert .phone-alert-header { font-size: .68rem; }
+.phone-whatsapp-icon { width: 16px; height: 16px; }
+@media (max-width: 600px) {
+  .phone-alert strong { font-size: .76rem; }
+  .phone-alert small { font-size: .69rem; }
+  .phone-alert .phone-alert-header { font-size: .62rem; }
+  .phone-whatsapp-icon { width: 14px; height: 14px; }
+}
+@media (max-width: 350px) {
+  .phone-alert strong { font-size: .7rem; }
+  .phone-alert small { font-size: .59rem; }
+  .phone-alert .phone-alert-header { font-size: .55rem; }
+  .phone-whatsapp-icon { width: 12px; height: 12px; }
+}
+@media (max-width: 380px) { .phone-alert small { font-size: .6rem; } }
+@media (max-width: 350px) { .phone-alert small { font-size: .53rem; } }
