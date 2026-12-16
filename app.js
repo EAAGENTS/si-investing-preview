@@ -109,7 +109,7 @@ function render() {
     date.dateTime = signal.date;
     date.textContent = signalTableDate.format(new Date(signal.date));
     row.insertCell().append(date);
-    row.insertCell().textContent = signal.time + ' CET';
+    row.insertCell().textContent = signal.time;
     const context = row.insertCell();
     context.className = 'signal-context';
     context.textContent = signal.context || '';
