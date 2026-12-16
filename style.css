@@ -1358,7 +1358,7 @@ main > section[id] > p,
   color: #b7b9c9;
   font-size: .75rem;
   line-height: 1.4;
-  white-space: normal;
+  white-space: pre-line;
 }
 @media (min-width: 601px) {
   .signal-table:not(.locked-rows) :is(th,td) { padding-inline: 8px; }

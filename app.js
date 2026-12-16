@@ -1,5 +1,5 @@
 const signals = [
-  { sector: 'Technology', ticker: 'XLK', country: 'US', name: 'Technology sector ETF', context: 'Pulled back 5% from a 100-day high.', price: '$100.00', date: '2026-12-11', time: '10:15' },
+  { sector: 'Technology', ticker: 'XLK', country: 'US', name: 'Technology sector ETF', context: 'Pulled back 5%\nfrom a 100-day high.', price: '$100.00', date: '2026-12-11', time: '10:15' },
   { sector: 'Energy', ticker: 'XLE', country: 'US', name: 'Energy sector ETF', context: 'Up 7% in 3 days. Overbought.', side: 'Sell', price: '$95.00', date: '2026-12-11', time: '09:42' },
   { sector: 'Health Care', ticker: 'XLV', country: 'US', name: 'Health Care sector ETF', context: 'Down 4% in 2 days. Oversold.', price: '$145.00', date: '2026-12-11', time: '09:15' },
   { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'NVDA', country: 'US', name: 'NVIDIA', price: '$135.00', date: '2026-12-10', time: '09:05' },
