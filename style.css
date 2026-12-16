@@ -1421,3 +1421,11 @@ main > section[id] > p,
 @media (min-width: 601px) {
   .intro-benefits { font-size: 1rem; }
 }
+/* Desktop scale trial. */
+@media (min-width: 900px) {
+  body { zoom: 1.2; }
+}
+@media (min-width: 900px) {
+  main > section[id] > :is(.section-head, h2)::before,
+  .intro::before { width: 83.3333vw; }
+}
