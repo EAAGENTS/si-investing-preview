@@ -1,7 +1,7 @@
 const signals = [
-  { sector: 'Technology', ticker: 'XLK', country: 'US', name: 'Technology sector ETF', price: '$100.00', date: '2026-12-11', time: '10:15' },
-  { sector: 'Energy', ticker: 'XLE', country: 'US', name: 'Energy sector ETF', side: 'Sell', price: '$95.00', date: '2026-12-11', time: '09:42' },
-  { sector: 'Health Care', ticker: 'XLV', country: 'US', name: 'Health Care sector ETF', price: '$145.00', date: '2026-12-11', time: '09:15' },
+  { sector: 'Technology', ticker: 'XLK', country: 'US', name: 'Technology sector ETF', context: 'Pulled back 5% from a 100-day high', price: '$100.00', date: '2026-12-11', time: '10:15' },
+  { sector: 'Energy', ticker: 'XLE', country: 'US', name: 'Energy sector ETF', context: 'Rose sharply, up 7% in 3 days; overbought', side: 'Sell', price: '$95.00', date: '2026-12-11', time: '09:42' },
+  { sector: 'Health Care', ticker: 'XLV', country: 'US', name: 'Health Care sector ETF', context: 'Dipped 4% in 2 days; oversold', price: '$145.00', date: '2026-12-11', time: '09:15' },
   { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'NVDA', country: 'US', name: 'NVIDIA', price: '$135.00', date: '2026-12-10', time: '09:05' },
   { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'ASML', country: 'NL', name: 'ASML Holding', side: 'Sell', price: '€1,180.00', date: '2026-12-09', time: '15:20' },
   { topics: ['AI', 'Semiconductors'], sector: 'Technology', ticker: 'ASML', country: 'NL', name: 'ASML Holding', price: '€1,040.00', date: '2026-12-08', time: '11:10' },
@@ -110,6 +110,20 @@ function render() {
     date.textContent = signalTableDate.format(new Date(signal.date));
     row.insertCell().append(date);
     row.insertCell().textContent = signal.time + ' CET';
+    if (signal.context) {
+      const contextRow = rows.insertRow();
+      contextRow.className = 'signal-context-row';
+      contextRow.classList.toggle('selected-signal', signal === selectedSignal);
+      contextRow.insertCell();
+      const contextCell = contextRow.insertCell();
+      contextCell.colSpan = 4;
+      const context = document.createElement('div');
+      context.className = 'signal-context';
+      context.textContent = 'Context · ' + signal.context;
+      contextCell.append(context);
+      contextRow.addEventListener('click', () => row.click());
+    }
+
   }
   if (selectedSignal) drawSignalHistory(selectedSignal);
   updateFilterControls();

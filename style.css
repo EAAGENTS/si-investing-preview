@@ -1346,3 +1346,33 @@ main > section[id] > p,
 .journey-panel .journey-chart-title {
   margin-top: 16px;
 }
+
+/* Give the comparison arrow and return labels more room. */
+.journey-summary { height: 120px; }
+@media (max-height: 1100px) {
+  .journey-summary { height: 104px; }
+}
+
+.signal-table td:first-child .signal-context {
+  min-height: 0;
+  margin-top: 5px;
+  color: #d3cedd;
+}
+
+#rows .signal-context-row td { padding-top: 0; padding-bottom: 12px; border-top: 0; }
+#rows tr:has(+ .signal-context-row) td { border-bottom: 0; padding-bottom: 7px; }
+.signal-context { padding: 6px 9px; border-radius: 6px; background: #292637; color: #eee8df; font-size: .75rem; line-height: 1.4; white-space: normal; }
+@media (max-width: 600px) {
+  #rows .signal-context-row { grid-template-columns: minmax(0, 1fr) 4.3rem 5.2rem; padding-top: 0; }
+  #rows .signal-context-row td:first-child { grid-area: 1 / 1; }
+  #rows .signal-context-row td:last-child { grid-area: 1 / 2 / 2 / 4; width: 100%; padding-bottom: 0; }
+  #rows tr:has(+ .signal-context-row) { border-bottom: 0; padding-bottom: 7px; }
+}
+
+@media (hover: hover) {
+  #rows tr:not(.selected-signal):has(+ .signal-context-row:hover),
+  #rows tr:not(.selected-signal):hover + .signal-context-row,
+  #rows .signal-context-row:not(.selected-signal):hover {
+    background: #262236;
+  }
+}
