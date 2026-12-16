@@ -1415,3 +1415,6 @@ main > section[id] > p,
 }
 @media (max-width: 380px) { .phone-alert small { font-size: .6rem; } }
 @media (max-width: 350px) { .phone-alert small { font-size: .53rem; } }
+@media (max-width: 600px) {
+  .phone-alert { top: 43%; }
+}
