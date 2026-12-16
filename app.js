@@ -201,13 +201,16 @@ function drawSignalHistory(signal) {
   const label = document.querySelector('.chart-signal-meta');
   label.style.transform = '';
   const labelRect = label.getBoundingClientRect();
-  const signalX = plotRect.left + x;
-  label.style.transform = `translateX(${plotRect.right - labelRect.right}px)`;
+  // Bounding rectangles include desktop zoom, while SVG and canvas coordinates do not.
+  const panelScale = panelRect.width / historyPanel.offsetWidth;
+  const plotScale = plotRect.width / width;
+  const signalX = plotRect.left + x * plotScale;
+  label.style.transform = `translateX(${(plotRect.right - labelRect.right) / panelScale}px)`;
   const line = connector.querySelector('line');
-  line.setAttribute('x1', signalX - panelRect.left);
-  line.setAttribute('y1', labelRect.bottom - panelRect.top);
-  line.setAttribute('x2', signalX - panelRect.left);
-  line.setAttribute('y2', plotRect.top + y - panelRect.top);
+  line.setAttribute('x1', (signalX - panelRect.left) / panelScale);
+  line.setAttribute('y1', (labelRect.bottom - panelRect.top) / panelScale);
+  line.setAttribute('x2', (signalX - panelRect.left) / panelScale);
+  line.setAttribute('y2', (plotRect.top + y * plotScale - panelRect.top) / panelScale);
   connector.style.color = side === 'Sell' ? '#ffabb5' : '#94e1ba';
   const pulse = document.querySelector('#signal-pulse');
   pulse.style.color = side === 'Sell' ? '#ffabb5' : '#94e1ba';
