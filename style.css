@@ -1418,3 +1418,6 @@ main > section[id] > p,
 @media (max-width: 600px) {
   .phone-alert { top: 43%; }
 }
+@media (min-width: 601px) {
+  .intro-benefits { font-size: 1rem; }
+}
