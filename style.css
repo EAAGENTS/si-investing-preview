@@ -1183,7 +1183,8 @@ main > section[id] > :is(.section-head, h2)::before {
   background: #39294d;
 }
 
-#signalen .signal-filters {
+#signalen .signal-filters,
+#signalen .signal-table thead {
   background: #292637;
 }
 
