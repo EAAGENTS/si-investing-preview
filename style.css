@@ -1337,3 +1337,12 @@ main > section[id] > p,
 @media (max-width: 480px) {
   .story-card .contact-link { gap: 5px; padding-inline: 7px; }
 }
+
+/* Equal breathing room around both comparison visuals. */
+.journey-panel .journey-universe,
+.journey-panel .journey-chart-box {
+  margin-top: 16px;
+}
+.journey-panel .journey-chart-title {
+  margin-top: 16px;
+}
