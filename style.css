@@ -55,11 +55,11 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .sector-chip[aria-pressed="true"]::before,.topic-chip[aria-pressed="true"]::before{content:"✓";margin-right:5px;color:var(--green);font-weight:700}
 .sector-chip[aria-pressed="false"],.topic-chip[aria-pressed="false"]{background:#242631;border-color:#404352;color:#a9adc0}
 .sector-chip:hover,.topic-chip:hover{border-color:var(--accent)}
-#signalen { --preview-value:.9rem; --preview-detail:.75rem; }
+#signalen { --axis-size:12px; --preview-value:.9rem; --preview-detail:.75rem; }
 #signalen tbody td:not(.signal-context) { font-size:var(--preview-value); }
 #signalen tbody td:first-child small { display:block; font-size:var(--preview-detail); font-weight:400; line-height:1.35; white-space:normal; overflow-wrap:anywhere; }
 @media(max-width:600px) {
-  #signalen { --preview-value:.83rem; --preview-detail:.69rem; }
+  #signalen { --axis-size:13px; --preview-value:.83rem; --preview-detail:.69rem; }
   #signalen :is(.signal-select,.trade-ticker) { font-size:.95rem; }
 }
 .signal-select,.trade-ticker{display:block;border:0;padding:0;background:transparent;color:inherit;font:inherit;font-weight:650;text-align:left}
@@ -1379,9 +1379,10 @@ main > section[id] > p,
   .journey-summary { height: 104px; }
 }
 
+#signalen .signal-table tbody td:first-child small,
+#signalen .signal-table .signal-context { font-size:var(--preview-value); }
 .signal-table .signal-context {
   color: #b7b9c9;
-  font-size: .75rem;
   line-height: 1.4;
   white-space: pre-line;
 }
@@ -1547,7 +1548,7 @@ main > section[id] > p,
 .closed-table th:nth-child(4) { white-space:nowrap; }
 #closed-readout { font-size:.8rem; margin-top:4px; color:var(--text); font-variant-numeric:tabular-nums; }
 .closed-chart svg { touch-action:pan-y; cursor:crosshair; height:auto; }
-.closed-chart svg text { font-size:11px; }
+.closed-chart svg text { font-size:var(--axis-size); }
 .closed-chart svg .trade-label { font-size:clamp(13px, 2vw, 15px); }
 @media(max-width:600px){
   .closed-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }

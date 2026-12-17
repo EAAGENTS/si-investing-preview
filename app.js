@@ -171,18 +171,20 @@ function drawSignalHistory(signal) {
   const dailyPrices = values;
   const min = Math.min(...dailyPrices);
   const range = Math.max(...dailyPrices) - min;
-  const right = width - 58;
+  ctx.font = getComputedStyle(historyChart).getPropertyValue('--axis-size').trim() + ' system-ui';
+  const prices = Array.from({length:4}, (_, i) =>
+    currency + Math.round(min + range * i / 3).toLocaleString('en-US'));
+  const right = width - 20 - Math.ceil(Math.max(...prices.map(price => ctx.measureText(price).width)));
   const bottom = height - 23;
   const xAt = i => 8 + i * (right - 8) / (dailyPrices.length - 1);
   const yAt = price => bottom - (price - min) / range * (bottom - 14);
   ctx.strokeStyle = '#343746';
   ctx.fillStyle = '#a9adc0';
   ctx.lineWidth = 1;
-  ctx.font = '11px system-ui';
   for (let i = 0; i <= 3; i++) {
     const y = bottom - i * (bottom - 14) / 3;
     ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(right, y); ctx.stroke();
-    ctx.fillText(currency + Math.round(min + range * i / 3).toLocaleString('en-US'), right + 12, y + 4);
+    ctx.fillText(prices[i], right + 17, y + 4);
   }
   const monthLabel = new Intl.DateTimeFormat('en', { month: 'short', year: '2-digit', timeZone: 'UTC' });
   for (const fraction of [0, .5, 1]) {
@@ -872,7 +874,7 @@ function drawTrade() {
   if (!width || !activeTrade) return;
   const {start,end,entry,exit,data}=tradeHistory(activeTrade);
   const prices=data.map(d=>d.price);
-  const left=10,right=width-43;
+  const left=10,right=width-55;
   // Match SVG coordinates to the rendered card so text keeps its natural proportions.
   const bottom = tradePlot.clientHeight - 28;
   if (bottom <= 66) return;
@@ -894,9 +896,9 @@ function drawTrade() {
   for(let i=0;i<5;i++){
     const price=low+step*i;
     add('line',{x1:left,x2:right,y1:y(price),y2:y(price),stroke:'var(--line)'});
-    add('text',{x:right+6,y:y(price)+4,fill:'#bac0d2'},'$'+price);
+    add('text',{x:right+16,y:y(price)+4,fill:'#bac0d2'},'$'+price);
   }
-  const intervals=Math.max(2,Math.min(12,Math.floor((right-left)/66)));
+  const intervals=Math.max(2,Math.min(12,Math.floor((right-left)/88)));
   for(let i=0;i<=intervals;i++){
     const date=start+(end-start)*i/intervals;
     add('text',{x:x(date),y:bottom+21,fill:'#bac0d2','text-anchor':i===0?'start':i===intervals?'end':'middle'},monthLabel(date));
