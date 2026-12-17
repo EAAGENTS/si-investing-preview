@@ -1759,3 +1759,29 @@ main > section[id] > p,
   .money-demo:has(#demo-long[aria-pressed="true"]) .money-fields label { display:block; }
   .money-demo:has(#demo-long[aria-pressed="true"]) .money-fields label > .input-unit { margin-top:0 !important; }
 }
+
+#free-join { max-height:90dvh; padding:clamp(16px,4vw,25px); }
+#free-join .dialog-head { margin-bottom:6px; gap:8px; }
+#join-heading { font-size:1.28rem; line-height:1.2; margin:0; }
+#free-join p { margin:0; font-size:.9rem; color:#c8ccda; line-height:1.45; }
+#free-join label { display:block; font-size:.92rem; font-weight:600; margin-top:16px; }
+#free-join select { display:block; width:100%; margin-top:5px; background:var(--base); color:var(--text); border:1px solid #48495e; border-radius:8px; padding:10px; font-size:16px; font-weight:400; }
+#free-join select:has(option[value=""]:checked) { color:#b9bdcc; }
+#free-join .join-rules { margin:18px 0; border-left:2px solid var(--accent); padding-left:12px; }
+#join-action { width:100%; background:var(--green); color:#17241d; border:0; border-radius:8px; font-weight:700; padding:12px 6px; }
+#free-join [role="status"] { margin-top:12px; color:var(--accent); }
+#free-join .join-goals { border:0; padding:0; margin:16px 0 0; min-width:0; }
+.join-goals legend { padding:0; font-size:.92rem; font-weight:600; }
+.join-goals details, #free-join input[type=text] {
+  margin-top:5px; background:var(--base); border:1px solid #48495e;
+  border-radius:8px; width:100%; font:inherit; font-size:16px; color:var(--text);
+}
+#free-join input[type=text] { padding:10px; }
+.join-goals summary { cursor:pointer; padding:10px 12px; list-style:none; }
+.join-goals summary::-webkit-details-marker { display:none; }
+.join-goals summary::after { content:""; float:right; width:6px; height:6px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); margin-top:7px; }
+.join-goals details[open] summary::after { transform:rotate(225deg); }
+.join-goals details:not(:has(:checked)) summary { color:#b9bdcc; }
+#free-join .join-goals label { display:flex; align-items:center; gap:9px; margin:0; padding:8px 12px; font-weight:400; cursor:pointer; }
+.join-goals label:hover { background:#272338; }
+.join-goals input[type=checkbox] { margin:0; width:17px; height:17px; accent-color:var(--green); }

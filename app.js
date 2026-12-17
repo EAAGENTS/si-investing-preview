@@ -304,9 +304,38 @@ document.querySelector('#intro-plans-link').addEventListener('click', event => {
 for (const button of document.querySelectorAll('[data-signup]')) {
   button.onclick = () => show('Create a free account', 'Account creation is not available in this preview yet.');
 }
-document.querySelector('#alert-example').onclick = () => show('WhatsApp alerts', 'Sign-up is not available in this preview yet. A typical alert would say: ASML · Buy signal · 10:15 CET.');
-document.querySelector('#founder-whatsapp').onclick = () => show('WhatsApp community', 'The community invitation link will be available soon.');
-document.querySelector('#faq-community').onclick = () => show('WhatsApp community', 'The community invitation link will be available soon.');
+const joinDialog = document.querySelector('#free-join');
+const inviteUrl = ''; // Set to the free community invite before launch.
+const joinStatus = joinDialog.querySelector('[role="status"]');
+const freeButton = document.querySelector('#alert-example');
+freeButton.setAttribute('aria-haspopup', 'dialog');
+freeButton.onclick = () => joinDialog.showModal();
+const goals = joinDialog.querySelector('details');
+const source = joinDialog.querySelector('#join-source');
+const goalSummary = goals.querySelector('summary');
+const goalPrompt = goalSummary.textContent;
+function updateJoinFields() {
+  const selected = [...goals.querySelectorAll('input:checked')].map(box => box.value);
+  goalSummary.textContent = selected.length > 1 ? selected.length + ' goals selected' : selected[0] || goalPrompt;
+  goals.nextElementSibling.hidden = !selected.includes('Something else');
+  source.parentElement.nextElementSibling.hidden = source.value !== 'Other';
+}
+joinDialog.addEventListener('change', updateJoinFields);
+joinDialog.onclose = () => {
+  joinDialog.querySelector('form').reset();
+  goals.open = false;
+  updateJoinFields();
+  joinDialog.scrollTop = 0;
+  joinStatus.hidden = true;
+};
+document.querySelector('#join-action').onclick = () => {
+  if (inviteUrl) {
+    window.location.assign(inviteUrl);
+    return;
+  }
+  joinStatus.hidden = false;
+  joinStatus.scrollIntoView({block:'nearest'});
+};
 
 const backtestPerformance = {
   mag7: [
