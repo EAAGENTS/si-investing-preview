@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=lighter-filters-1">
-<script src="app.js?v=single-row-1" defer></script>
+<link rel="stylesheet" href="style.css?v=calculator-publish-1">
+<script src="app.js?v=calculator-publish-1" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -51,17 +51,17 @@
   </section>
   <section id="signalen">
     <div class="section-head"><h2>Signal preview</h2></div>
+    <p class="signals-intro">See examples of the buy and sell signals members receive via WhatsApp.</p>
     <div class="demo-range trade-switch" role="group" aria-label="Signal view">
       <button type="button" aria-controls="trades-view" aria-pressed="true">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#e8c879" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7 5H2.5q0 7 6.5 7m8-7h4.5q0 7-6.5 7M12 15v3q0 2-3 3h6q-3-1-3-3M8 21h8"/>
           <path d="M6.5 3h11v5c0 4-2.8 7-5.5 7s-5.5-3-5.5-7Z" fill="#e8c879" fill-opacity=".2"/>
-        </svg>Top completed trades</button>
+        </svg>Top trades</button>
       <button type="button" aria-controls="recent-view" aria-pressed="false">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="var(--green)"><path d="M14 1.8a.85.85 0 0 1 1.48.76L13.9 9h6a.85.85 0 0 1 .64 1.41L10 22.2a.85.85 0 0 1-1.46-.79L10.1 15h-6a.85.85 0 0 1-.64-1.41Z"/></svg>Latest signals</button>
     </div>
     <div id="recent-view" hidden>
-    <p class="signals-intro">See the latest buy and sell signals our members received via WhatsApp.</p>
     <div class="table-wrap signal-panel">
     <div class="signal-filters">
     <label class="sr" for="signal-search">Search by ticker, company or ETF</label>
@@ -78,7 +78,7 @@
       </div>
     </details>
     <details class="filter-menu" name="signal-filters">
-      <summary>Sectors</summary>
+      <summary>Sector</summary>
       <div class="filter-popover">
       <button type="button" class="filter-all" data-all="sector" aria-label="Toggle all sectors">Clear all</button>
     <div class="sector-filter" role="group" aria-label="Filter signals by sector">
@@ -97,7 +97,7 @@
       </div>
     </details>
     <details class="filter-menu" name="signal-filters">
-      <summary>Topics</summary>
+      <summary>Topic</summary>
       <div class="filter-popover">
       <button type="button" class="filter-all" data-all="topic" aria-label="Toggle all topics">Clear all</button>
     <div class="topic-filter" role="group" aria-label="Filter signals by topic">
@@ -115,7 +115,7 @@
       </div>
     </details>
     <details class="filter-menu" name="signal-filters">
-      <summary>Countries</summary>
+      <summary>Country</summary>
       <div class="filter-popover">
         <button type="button" class="filter-all" data-all="country" aria-label="Toggle all countries">Clear all</button>
         <div class="country-filter" role="group" aria-label="Filter signals by country">
@@ -137,15 +137,14 @@
     </div>
     <div id="signal-chart-panel" class="signal-chart-panel" tabindex="-1" aria-labelledby="signal-chart-title" hidden>
       <svg id="signal-connector" aria-hidden="true"><line /></svg>
-      <div class="signal-chart-heading"><div><strong id="signal-chart-title"></strong><p>Past 12 months</p></div><div class="chart-signal-meta"><strong id="signal-chart-price"></strong><p id="signal-chart-time"></p></div></div>
+      <div class="signal-chart-heading"><div><strong id="signal-chart-title"></strong></div><div class="chart-signal-meta"><strong id="signal-chart-price"></strong><p id="signal-chart-time"></p></div></div>
       <div class="signal-hover-readout"><span id="signal-tooltip" hidden></span></div>
       <div class="signal-chart-plot"><canvas id="signal-history-chart" class="signal-history-chart" role="img"></canvas><span id="signal-pulse" aria-hidden="true" hidden></span><span id="signal-hover-marker" aria-hidden="true" hidden></span></div>
     </div>
     </div>
     <div id="trades-view">
-      <p class="signals-intro">Top trades by return (%) in the past 12 months.</p>
       <div class="table-wrap">
-        <table class="closed-table" aria-label="Top illustrative completed trades">
+        <table class="closed-table" aria-label="Top illustrative completed trades by return">
           <thead><tr><th>Stock / ETF</th><th>Buy</th><th>Sell</th><th>Days<br>invested</th><th>Return</th><th>Annualized<br>return</th></tr></thead>
           <tbody></tbody>
         <tbody class="locked-preview"><tr>
@@ -158,7 +157,6 @@
       </div>
       <div class="closed-chart">
         <strong id="closed-title"></strong>
-        <div class="closed-meta">Illustrative daily closes · <span id="closed-period"></span></div>
         <div id="closed-readout"></div>
         <svg tabindex="0" role="img" aria-labelledby="closed-title" aria-label="Daily prices. Use arrow keys to explore."></svg>
       </div>
@@ -209,24 +207,31 @@
       </div>
     </div>
     <div class="money-demo">
-      <h3>Try your own numbers</h3>
+      <h3>How could your money grow?</h3>
       <div class="demo-range" role="group" aria-label="Investment period">
-        <button type="button" aria-pressed="true" id="demo-short">Through Dec <span id="demo-year"></span></button>
-        <button type="button" aria-pressed="false" id="demo-long">30 years</button>
+        <button type="button" aria-pressed="true" id="demo-long">Estimate next 30 years</button>
+        <button type="button" aria-pressed="false" id="demo-short">If you had already invested</button>
       </div>
       <p id="demo-assumption"></p>
       <div class="money-fields">
+        <label>Start year<select id="demo-start-year"><option>2025</option><option>2026</option></select></label>
         <label>Start month<select id="demo-month"></select></label>
-        <label>Starting balance (€)<input id="demo-balance" type="number" min="0" max="100000000" step="any" inputmode="decimal" value="0"></label>
-        <label>Monthly deposit (€)<input id="demo-deposit" type="number" min="0" max="100000000" step="any" inputmode="decimal" value="500"></label>
+        <label>Starting balance (€)<span class="input-unit prefix"><span aria-hidden="true">€</span><input id="demo-balance" type="number" min="0" max="100000000" step="any" inputmode="decimal" value="0"></span></label>
+        <label>Monthly deposit (€)<span class="input-unit prefix"><span aria-hidden="true">€</span><input id="demo-deposit" type="number" min="0" max="100000000" step="any" inputmode="decimal" value="500"></span></label>
       </div>
-      <svg id="growth-chart" role="img" aria-label="Illustrative investment balances in euros"></svg>
+      <div id="rate-panel" class="money-fields rate-fields" hidden>
+          <label class="rate-choice">Assumed annual returns<select id="rate-preset"><option value="average">2025–2026 average</option><option value="custom">Custom</option></select></label>
+          <label>S&amp;P 500 (%)<span class="input-unit suffix"><input type="number" step="any" min="-100" id="fund-rate"><span aria-hidden="true">%</span></span></label>
+          <label>Our strategy (%)<span class="input-unit suffix"><input type="number" step="any" min="-100" id="strategy-rate"><span aria-hidden="true">%</span></span></label>
+      </div>
+      <p id="growth-difference" aria-live="polite"></p>
+      <svg tabindex="0" id="growth-chart" role="img" aria-label="Illustrative investment balances in euros"></svg>
       <div class="growth-date" id="growth-date"></div>
       <div id="demo-results" aria-live="polite" aria-atomic="true"></div>
-      <p>Deposits start in the month you choose and earn returns from the start of each month. No additional fees, taxes, inflation or currency adjustments.</p>
     </div>
     <details class="method" id="sector-backtest">
       <summary>* How we calculate returns</summary>
+      <p>The calculator adds deposits at the start of each month and excludes fees, taxes, inflation and currency changes. The 30-year estimate repeats fixed annual returns and is not a forecast.</p>
       <p>The 2025 and 2026 S&amp;P 500 comparison figures are placeholders awaiting verification. The 2026 full-year figures and monthly chart are illustrative. The available sector ETF backtest covers January through September 2026; a matched full-year S&amp;P 500 index-fund comparison has not yet been calculated.</p>
       <p>The 2025 S&amp;P 500 ETF figure uses SPY in U.S. dollars, starting from zero and buying at the close of the first trading day of each month. It includes gross dividends and excludes brokerage fees and taxes. The sector rotation figure uses Modified Dietz, carries positions into 2025 and has no separate dividend reinvestment. These two figures use different methods.</p>
       <p>In the S&amp;P 500 sector ETF backtest from January through September 2026, the strategy returned <span data-sector-return="signal" data-decimals="2">15.60%</span> versus <span data-sector-return="hold" data-decimals="2">6.25%</span> for monthly buy &amp; hold in the same eleven sector ETFs. That’s about <span data-sector-multiple>2.5×</span> the return in that period.</p>

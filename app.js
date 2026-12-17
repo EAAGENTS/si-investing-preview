@@ -1,5 +1,5 @@
 const signals = [
-  { sector: 'Technology', type: 'ETF', ticker: 'XLK', country: 'US', name: 'Technology sector ETF', context: 'Pulled back 5% from all-time high.', price: '$100.00', date: '2026-12-11', time: '10:15' },
+  { sector: 'Technology', type: 'ETF', ticker: 'XLK', country: 'US', name: 'Technology sector ETF', context: 'Down 5% from all-time high.', price: '$100.00', date: '2026-12-11', time: '10:15' },
   { sector: 'Energy', type: 'ETF', ticker: 'XLE', country: 'US', name: 'Energy sector ETF', context: 'Up 7% in 3 days. Overbought.', side: 'Sell', price: '$95.00', date: '2026-12-11', time: '09:42' },
   { sector: 'Health Care', type: 'ETF', ticker: 'XLV', country: 'US', name: 'Health Care sector ETF', context: 'Down 4% in 2 days. Oversold.', price: '$145.00', date: '2026-12-11', time: '09:15' },
   { topics: ['AI', 'Semiconductors'], sector: 'Technology', type: 'Stock', ticker: 'NVDA', country: 'US', name: 'NVIDIA', price: '$135.00', date: '2026-12-10', time: '09:05' },
@@ -50,14 +50,18 @@ function show(title, content) {
   document.querySelector('#dialog-body').replaceChildren(paragraph);
   dialog.showModal();
 }
-function makeChartButton(ticker) {
+function tickerWithChart(button) {
+  const ticker = button.textContent;
   const chartButton = document.createElement('button');
   chartButton.type = 'button';
   chartButton.className = 'signal-chart-button';
   chartButton.title = 'View chart';
   chartButton.setAttribute('aria-label', 'View chart for ' + ticker);
   chartButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-6"/></svg>';
-  return chartButton;
+  const title = document.createElement('div');
+  title.className = 'trade-name';
+  title.append(button, chartButton);
+  return title;
 }
 function render() {
   const query = search.value.trim().toLowerCase();
@@ -115,7 +119,7 @@ function render() {
         }
       }
     });
-    company.append(select, detail);
+    company.append(tickerWithChart(select), detail);
     row.classList.toggle('selected-signal', signal === selectedSignal);
     const side = signal.side || 'Buy';
     const badge = document.createElement('span');
@@ -130,14 +134,7 @@ function render() {
     row.insertCell().textContent = signal.time;
     const context = row.insertCell();
     context.className = 'signal-context';
-    const contextContent = document.createElement('div');
-    contextContent.className = 'signal-context-content';
-    const contextText = document.createElement('span');
-    contextText.textContent = signal.context || '';
-    const chartButton = makeChartButton(signal.ticker);
-    contextContent.append(contextText, chartButton);
-    context.append(contextContent);
-
+    context.textContent = signal.context || '';
   }
   if (selectedSignal) drawSignalHistory(selectedSignal);
 }
@@ -160,7 +157,7 @@ function drawSignalHistory(signal) {
   priceLabel.textContent = side + ' signal · ' + signal.price;
   priceLabel.className = side === 'Sell' ? 'sell-key' : 'buy-key';
   document.querySelector('#signal-chart-time').textContent = signalDate.format(new Date(signal.date)) + ' · ' + signal.time + ' CET';
-  historyChart.setAttribute('aria-label', 'Illustrative one-year weekly price line for ' + signal.ticker + ', ending at the selected ' + side.toLowerCase() + ' signal at ' + signal.price);
+  historyChart.setAttribute('aria-label', 'Illustrative one-year daily price line for ' + signal.ticker + ', ending at the selected ' + side.toLowerCase() + ' signal at ' + signal.price);
   if (historyPanel.closest("[hidden]")) return;
   const width = historyChart.clientWidth;
   const height = historyChart.clientHeight;
@@ -180,19 +177,16 @@ function drawSignalHistory(signal) {
     return close;
   });
   const values = path.map(value => value / path.at(-1) * signalPrice);
-  // Group the simulated sessions into weeks, ending on the signal weekday.
-  const weekday = new Date(signal.date).getUTCDay();
-  const lastWeekDays = weekday === 0 ? 5 : Math.min(weekday, 5);
-  const weeklyPrices = [];
-  for (let end = values.length; end > 0;) {
-    weeklyPrices.unshift(values[end - 1]);
-    end -= end === values.length ? lastWeekDays : 5;
+  const dates = [];
+  for (let day = new Date(signal.date + 'T00:00:00Z'); dates.length < values.length; day.setUTCDate(day.getUTCDate() - 1)) {
+    if (day.getUTCDay() !== 0 && day.getUTCDay() !== 6) dates.unshift(new Date(day));
   }
-  const min = Math.min(...weeklyPrices);
-  const range = Math.max(...weeklyPrices) - min;
+  const dailyPrices = values;
+  const min = Math.min(...dailyPrices);
+  const range = Math.max(...dailyPrices) - min;
   const right = width - 58;
   const bottom = height - 23;
-  const xAt = i => 8 + i * (right - 8) / (weeklyPrices.length - 1);
+  const xAt = i => 8 + i * (right - 8) / (dailyPrices.length - 1);
   const yAt = price => bottom - (price - min) / range * (bottom - 14);
   ctx.strokeStyle = '#343746';
   ctx.fillStyle = '#a9adc0';
@@ -212,12 +206,12 @@ function drawSignalHistory(signal) {
   ctx.strokeStyle = '#e3e5ee';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(xAt(0), yAt(weeklyPrices[0]));
-  for (let i = 1; i < weeklyPrices.length; i++) {
-    ctx.lineTo(xAt(i), yAt(weeklyPrices[i]));
+  ctx.moveTo(xAt(0), yAt(dailyPrices[0]));
+  for (let i = 1; i < dailyPrices.length; i++) {
+    ctx.lineTo(xAt(i), yAt(dailyPrices[i]));
   }
   ctx.stroke();
-  const x = xAt(weeklyPrices.length - 1);
+  const x = xAt(dailyPrices.length - 1);
   const y = yAt(signalPrice);
   const connector = document.querySelector('#signal-connector');
   const panelRect = historyPanel.getBoundingClientRect();
@@ -245,9 +239,9 @@ function drawSignalHistory(signal) {
   ctx.beginPath();
   ctx.arc(x, y, 5, 0, Math.PI * 2);
   ctx.fill();
-  signalHistoryPoints = weeklyPrices.map((price, index) => ({
+  signalHistoryPoints = dailyPrices.map((price, index) => ({
     x: xAt(index), y: yAt(price), price,
-    date: new Date(Date.parse(signal.date) - (weeklyPrices.length - 1 - index) * 7 * 86400000),
+    date: dates[index],
     currency
   }));
   hideSignalHover();
@@ -257,7 +251,7 @@ const signalHoverMarker = document.querySelector('#signal-hover-marker');
 function showSignalTooltip(event) {
   if (!signalHistoryPoints.length) return;
   const rect = historyChart.getBoundingClientRect();
-  const pointerX = event.clientX - rect.left;
+  const pointerX = (event.clientX - rect.left) * historyChart.clientWidth / rect.width;
   const point = signalHistoryPoints.reduce((closest, candidate) =>
     Math.abs(candidate.x - pointerX) < Math.abs(closest.x - pointerX) ? candidate : closest
   );
@@ -451,22 +445,40 @@ document.querySelector('.filter-menus').addEventListener('keydown', event => {
 // Rotate only while the preview is visible and the visitor has not started exploring it.
 const signalSection = document.querySelector('#signalen');
 const reducedSignalMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let visibleTrades = [];
+let rotationTimer;
+let exploringChart = false;
+function restartRotation() {
+  clearInterval(rotationTimer);
+  if (!signalsVisible || document.hidden || reducedSignalMotion.matches) return;
+  rotationTimer = setInterval(() => {
+    if (rotationPaused || exploringChart) return;
+    if (!document.getElementById('trades-view').hidden) {
+      if (visibleTrades.length < 2) return;
+      displayTrade(visibleTrades[(visibleTrades.indexOf(activeTrade) + 1) % visibleTrades.length]);
+    } else if (visibleSignals.length > 1) {
+      selectedSignal = visibleSignals[(visibleSignals.indexOf(selectedSignal) + 1) % visibleSignals.length];
+      render();
+    }
+  }, 4000);
+}
 new IntersectionObserver(entries => {
   signalsVisible = entries[0].isIntersecting;
+  restartRotation();
 }, { threshold: 0.1 }).observe(signalSection);
-
+document.addEventListener('visibilitychange', restartRotation);
+reducedSignalMotion.addEventListener('change', restartRotation);
 signalSection.addEventListener('pointerdown', () => { rotationPaused = true; });
 signalSection.addEventListener('focusin', () => { rotationPaused = true; });
-signalSection.addEventListener('pointerenter', event => {
-  if (event.pointerType === 'mouse') rotationPaused = true;
-});
-
-setInterval(() => {
-  if (document.getElementById("recent-view").hidden || !signalsVisible || document.hidden || rotationPaused || reducedSignalMotion.matches || visibleSignals.length < 2) return;
-  const next = (visibleSignals.indexOf(selectedSignal) + 1) % visibleSignals.length;
-  selectedSignal = visibleSignals[next];
-  render();
-}, 5000);
+for (const plot of signalSection.querySelectorAll('.closed-chart, .signal-chart-panel')) {
+  plot.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse') exploringChart = true;
+  });
+  plot.addEventListener('pointerleave', () => {
+    exploringChart = false;
+    restartRotation();
+  });
+}
 
 const timeline = document.querySelector('.performance-timeline svg');
 const monthNames = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' });
@@ -588,11 +600,12 @@ function renderPerformanceMonths(series, year) {
   }
 }
 
+const demoYear = document.querySelector('#demo-start-year');
 const demoMonth = document.querySelector('#demo-month');
 const demoBalance = document.querySelector('#demo-balance');
 const demoDeposit = document.querySelector('#demo-deposit');
 const demoResults = document.querySelector('#demo-results');
-const euros = new Intl.NumberFormat('en-IE', {style: 'currency', currency: 'EUR'});
+const euros = new Intl.NumberFormat('nl-NL', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0});
 for (let month = 0; month < 12; month++) {
   demoMonth.add(new Option(monthNames.format(new Date(Date.UTC(2026, month, 1))), month));
 }
@@ -618,11 +631,11 @@ let growthData;
 
 function drawGrowth() {
   if (!growthData) return;
-  const { paths, start, period, months } = growthData;
+  const { paths, start, period, months, dates } = growthData;
   growthChart.hidden = false;
   const width = growthChart.clientWidth;
   if (!width) return;
-  const bottom = width < 420 ? 169 : 202;
+  const bottom = width < 420 ? 190 : 235;
   const left = 60, right = width - 10;
   const peak = Math.max(1, ...paths.flat());
   const unit = 10 ** Math.floor(Math.log10(peak / 4));
@@ -647,7 +660,7 @@ function drawGrowth() {
   const ticks = Math.min(months, width < 420 ? 3 : 6);
   for (let k = 0; k <= ticks; k++) {
     const i = Math.round(k * months / ticks);
-    const label = !i ? 'Start' : long ? 'Yr ' + i / 12 : demoMonth.options[start + i - 1].text.slice(0,3);
+    const label = !i ? 'Start' : long ? 'Yr ' + i / 12 : dates[i-1].slice(0,3) + ' ' + dates[i-1].slice(-2);
     add('text', {x:x(i), y:bottom + 21, 'text-anchor': !i ? 'start' : i === months ? 'end' : 'middle'}, label);
   }
   const colors = ['var(--green)', '#cbd0df', 'var(--accent)'];
@@ -666,13 +679,20 @@ function drawGrowth() {
   });
   const guide = add('line', {y1:10, y2:bottom, stroke:'#aaa5bf', 'stroke-dasharray':'3 4'});
   const markers = colors.map(fill=>add('circle',{fill,r:3.5}));
+  let currentMonth = months;
   function showPoint(i) {
+    currentMonth = i;
+    const difference = Math.round(paths[2][i]) - Math.round(paths[1][i]);
+    const timeLabel = !i ? 'At the start' : long ? 'After ' + [Math.floor(i/12), i%12].map((n,j) => n ? n + (j ? ' month' : ' year') + (n === 1 ? '' : 's') : '').filter(Boolean).join(' · ') : 'By ' + dates[i-1];
+    growthDifference.textContent = timeLabel + ', ' + (difference
+      ? euros.format(Math.abs(difference)) + (difference > 0 ? ' more' : ' less') + ' with our strategy than the S&P 500.'
+      : 'both balances are equal.');
     guide.setAttribute('x1',x(i));
     guide.setAttribute('x2',x(i));
     guide.setAttribute('opacity',i===months ? 0 : .6);
     growthDate.textContent = !i ? 'Starting balance' : long
-      ? 'After ' + Math.floor(i/12) + ' years' + (i%12 ? ' · ' + (i%12) + ' months' : '')
-      : 'End of ' + demoMonth.options[start+i-1].text + ' ' + period;
+      ? 'After ' + [Math.floor(i/12), i%12].map((n,j) => n ? n + (j ? ' month' : ' year') + (n === 1 ? '' : 's') : '').filter(Boolean).join(' · ')
+      : 'End of ' + dates[i-1];
     paths.forEach((path,j)=>{
       markers[j].setAttribute('cx',x(i));
       markers[j].setAttribute('cy',y(path[i]));
@@ -684,7 +704,13 @@ function drawGrowth() {
     const pos = (event.clientX - rect.left) * width / rect.width;
     showPoint(Math.max(0,Math.min(months,Math.round((pos-left)*months/(right-left)))));
   };
-  growthChart.onpointerleave = growthChart.onpointercancel = () => showPoint(months);
+  growthChart.onkeydown = event => {
+    const next = { ArrowLeft: currentMonth-1, ArrowRight: currentMonth+1, Home: 0, End: months }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    showPoint(Math.max(0, Math.min(months, next)));
+  };
+  growthChart.onblur = growthChart.onpointerleave = growthChart.onpointercancel = () => showPoint(months);
   showPoint(months);
 }
 let lastGrowthWidth;
@@ -696,40 +722,83 @@ new ResizeObserver(([entry]) => {
 
 const shortRange = document.querySelector('#demo-short');
 const longRange = document.querySelector('#demo-long');
+const growthDifference = document.querySelector('#growth-difference');
+const rateFields = [document.querySelector('#fund-rate'), document.querySelector('#strategy-rate')];
+const ratePreset = document.querySelector('#rate-preset');
 function updateMoneyDemo(period, series) {
-  document.querySelector('#demo-year').textContent = period;
-  const [fundRate, strategyRate] = series.map(points => points.at(-1).value.toFixed(1) + '%');
+  const annual = backtestPerformance[universe.value];
+  const defaults = [2, 1].map(index => (annual.reduce((sum, row) => sum + row[index], 0) / annual.length).toFixed(1));
+  const today = new Date();
+  const finalYear = Math.min(today.getFullYear(), 2026);
+  const finalMonth = today.getFullYear() > 2026 ? 11 : today.getMonth() - 1;
+  function restoreRates() {
+    rateFields.forEach((field, i) => { field.value = defaults[i]; });
+    calculate();
+  }
+  ratePreset.onchange = () => {
+    if (ratePreset.value === 'average') restoreRates();
+    else calculate();
+  };
   function calculate() {
     const long = longRange.getAttribute('aria-pressed') === 'true';
+    demoMonth.disabled = demoYear.disabled = long;
+    document.querySelector('#rate-panel').hidden = !long;
     document.querySelector('#demo-assumption').textContent = long
-      ? 'What if the illustrative ' + period + ' chart repeated for 30 years? This assumes ' + fundRate + ' for the S&P 500 and ' + strategyRate + ' for our strategy every year. Actual returns vary and can be negative. This is not a forecast.'
-      : 'See how your money would change using the illustrative monthly returns in the ' + period + ' chart above.';
-    if ([demoBalance, demoDeposit].some(field => !field.value || !field.validity.valid)) {
-      growthData = null;
-      growthChart.replaceChildren();
-      growthChart.hidden = true;
-      growthDate.textContent = '';
-      demoResults.textContent = 'Enter amounts from €0 to €100,000,000.';
+      ? 'Explore 30 years using assumed annual returns. Figures are illustrative. Future returns may vary.'
+      : 'See how both approaches might have grown through the latest completed month using illustrative monthly returns. These figures are placeholders.';
+    for (const field of rateFields) {
+      const marker = field.parentElement.querySelector('span');
+      marker.style.left = `min(calc(8px + ${Math.max(1, field.value.length)}ch + 2px), calc(100% - 19px))`;
+    }
+    const invalidRate = long && rateFields.some(field => !field.value || !field.validity.valid);
+    if (invalidRate || [demoBalance, demoDeposit].some(field => !field.value || !field.validity.valid)) {
+      growthDifference.textContent = ''; growthData = null; growthChart.hidden = true; growthDate.textContent = '';
+      demoResults.textContent = invalidRate ? 'Enter annual returns of −100% or higher.' : 'Enter amounts from €0 to €100,000,000.';
       return;
     }
-    const start = demoMonth.selectedIndex;
-    const balance = demoBalance.valueAsNumber;
-    const deposit = demoDeposit.valueAsNumber;
-    const months = long ? 360 : 12 - start;
+    const year = Number(demoYear.value), month = Number(demoMonth.value);
+    const balance = demoBalance.valueAsNumber, deposit = demoDeposit.valueAsNumber;
+    const dates = [];
+    if (!long) for (let y=year; y<=finalYear; y++) for (let m=(y===year ? month : 0); m <= (y===finalYear ? finalMonth : 11); m++) dates.push({year:y, month:m});
+    if (!long && !dates.length) {
+      growthData = null; growthChart.hidden = true; growthDate.textContent = growthDifference.textContent = '';
+      demoResults.textContent = 'Choose a starting month before the latest completed month.'; return;
+    }
+    const months = long ? 360 : dates.length;
     const contributions = Array.from({length: months + 1}, (_, i) => balance + i * deposit);
-    const paths = series.map(points => projectedPath(points, start, months, balance, deposit));
-    growthData = { paths: [contributions, ...paths], start, period, months };
+    const paths = long ? rateFields.map(field => {
+      const factor = (1 + field.valueAsNumber / 100) ** (1 / 12), path = [balance];
+      for (let i=0; i<months; i++) path.push((path[i] + deposit) * factor);
+      return path;
+    }) : [2,1].map((rateIndex, index) => {
+      const path = [balance];
+      for (const {year:y,month:m} of dates) {
+        const row = annual.find(r => Number(r[0]) === y);
+        const rate = row[rateIndex], shape = timelineShapes[index];
+        const current = shape[Math.round(m * (shape.length - 1) / 11)] * rate;
+        const previous = m ? shape[Math.round((m - 1) * (shape.length - 1) / 11)] * rate : 0;
+        path.push((path.at(-1) + deposit) * (100 + current) / (100 + previous));
+      }
+      return path;
+    });
+    if (paths.some(path => !Number.isFinite(path.at(-1) * 100))) {
+      growthData = null; growthChart.hidden = true; growthDifference.textContent = growthDate.textContent = '';
+      demoResults.textContent = 'Try a smaller annual return.'; return;
+    }
+    growthData = { paths: [contributions, ...paths], start:month, period, months,
+      dates: dates.map(d => monthNames.format(new Date(Date.UTC(d.year,d.month,1))) + ' ' + d.year) };
     drawGrowth();
   }
-  for (const button of [shortRange, longRange]) {
-    button.onclick = () => {
-      shortRange.setAttribute('aria-pressed', String(button === shortRange));
-      longRange.setAttribute('aria-pressed', String(button === longRange));
-      calculate();
-    };
-  }
-  for (const field of [demoMonth, demoBalance, demoDeposit]) field.oninput = calculate;
-  calculate();
+  for (const button of [shortRange, longRange]) button.onclick = () => {
+    shortRange.setAttribute('aria-pressed', String(button === shortRange));
+    longRange.setAttribute('aria-pressed', String(button === longRange)); calculate();
+  };
+  for (const field of [demoYear, demoMonth, demoBalance, demoDeposit]) field.oninput = calculate;
+  for (const field of rateFields) field.oninput = () => {
+    ratePreset.value = 'custom';
+    calculate();
+  };
+  if (ratePreset.value === 'average') restoreRates(); else calculate();
 }
 
 performanceBody.querySelector('.performance-period').click();
@@ -794,7 +863,6 @@ function drawTrade() {
   const x=date=>left+(date-start)/(end-start)*(right-left);
   const y=price=>bottom-(price-low)/(step*4)*(bottom-66);
   const monthLabel=ms=>signalTableDate.format(new Date(ms)).split(' ').slice(1).join(' ');
-  document.querySelector('#closed-period').textContent=monthLabel(start)+' – '+monthLabel(end);
   tradePlot.setAttribute('viewBox','0 0 '+width+' '+(bottom+32));
   tradePlot.replaceChildren();
   function add(tag,attrs,label) {
@@ -885,6 +953,7 @@ function displayTrade(trade) {
   drawTrade();
 }
 function renderTrades(matches) {
+  visibleTrades = matches;
   closedTable.replaceChildren();
   document.querySelector('#trade-empty').hidden = matches.length > 0;
   document.querySelector('.closed-chart').hidden = !matches.length;
@@ -900,11 +969,7 @@ function renderTrades(matches) {
     const name = document.createElement('small');
     name.textContent = trade.name;
     button.className = 'trade-ticker';
-    const chartButton = makeChartButton(trade.ticker);
-    const title = document.createElement('div');
-    title.className = 'trade-name';
-    title.append(button,chartButton);
-    row.insertCell().append(title,name);
+    row.insertCell().append(tickerWithChart(button), name);
     for (const [price, date] of [[trade.buy,trade.entry],[trade.sell,trade.exit]]) {
       const cell = row.insertCell();
       const time = document.createElement('time');
@@ -940,7 +1005,9 @@ showPreview('trades-view');
 const tradeSwitch = document.querySelectorAll('.trade-switch button');
 for (const choice of tradeSwitch) {
   choice.onclick = () => {
-    rotationPaused = choice.getAttribute('aria-controls') !== 'recent-view';
+    rotationPaused = false;
+    exploringChart = false;
+    restartRotation();
     for (const button of tradeSwitch) {
       button.setAttribute('aria-pressed', String(button === choice));
       document.getElementById(button.getAttribute('aria-controls')).hidden = button !== choice;
