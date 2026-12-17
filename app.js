@@ -62,7 +62,9 @@ function render() {
     (ticker.toLowerCase().includes(query) || name.toLowerCase().includes(query));
   updateFilterControls();
   if (!document.querySelector('#trades-view').hidden) {
-    renderTrades(examples.filter(matchesFilters).slice(0, 3));
+    const ranked = examples.filter(matchesFilters);
+    ranked.sort((a,b) => displayedReturn(b) - displayedReturn(a));
+    renderTrades(ranked.slice(0, 3));
     return;
   }
   rows.replaceChildren();
@@ -835,7 +837,33 @@ const examples = [
   ...signals.find(signal => signal.ticker === ticker), entry, buy, exit, sell, prices,
   days: (Date.parse(exit) - Date.parse(entry)) / 86400000,
   gain: sell / buy - 1
-})).sort((a,b) => b.gain - a.gain);
+}));
+
+const returnMode = document.querySelector('.return-mode');
+const returnHeader = returnMode.parentElement;
+const returnSelect = returnMode.querySelector('select');
+const mobileReturns = matchMedia('(max-width:600px)');
+function displayedReturn(trade) {
+  if (returnSelect.value === 'total') return trade.gain;
+  return Math.expm1(Math.log1p(trade.gain) / Math.max(1, trade.days));
+}
+function positionReturnMode() {
+  const firstCell = closedTable.rows[0]?.cells[4];
+  const target = mobileReturns.matches && firstCell ? firstCell : returnHeader;
+  if (returnMode.parentElement !== target) target.prepend(returnMode);
+}
+mobileReturns.addEventListener('change', positionReturnMode);
+returnMode.addEventListener('click', event => event.stopPropagation());
+returnSelect.addEventListener('pointerdown', () => returnMode.classList.add('pointer-open'));
+returnSelect.addEventListener('keydown', () => returnMode.classList.remove('pointer-open'));
+returnSelect.addEventListener('blur', () => returnMode.classList.remove('pointer-open'));
+returnSelect.addEventListener('change', () => {
+  const keyboardFocus = !returnMode.classList.contains('pointer-open') && returnSelect.matches(':focus-visible');
+  activeTrade = null;
+  render();
+  if (keyboardFocus) returnSelect.focus({preventScroll:true});
+  else returnSelect.blur();
+});
 
 const closedTable = document.querySelector('.closed-table tbody');
 const tradePlot = document.querySelector('.closed-chart svg');
@@ -984,6 +1012,7 @@ function renderTrades(matches) {
   document.querySelector('.closed-chart').hidden = !matches.length;
   if (!matches.length) {
     activeTrade = null;
+    positionReturnMode();
     return;
   }
   for (const trade of matches) {
@@ -1004,8 +1033,11 @@ function renderTrades(matches) {
       cell.append('$' + price.toFixed(2),time);
     }
     row.insertCell().textContent = trade.days;
-    row.insertCell().textContent = pct(trade.gain);
-    ['ETF','Buy','Sell','Days held','Return'].forEach((label,i)=>{
+    const value = displayedReturn(trade);
+    row.insertCell().textContent = returnSelect.value === 'daily'
+      ? (value > 0 ? '+' : '') + (100 * value).toFixed(2) + '%'
+      : pct(value);
+    ['ETF','Buy','Sell','Days held',returnSelect.selectedOptions[0].text].forEach((label,i)=>{
       if(i) row.cells[i].dataset.label=label;
     });
     row.onclick = () => {
@@ -1016,6 +1048,7 @@ function renderTrades(matches) {
       });
     };
   }
+  positionReturnMode();
   displayTrade(matches.includes(activeTrade) ? activeTrade : matches[0]);
 }
 

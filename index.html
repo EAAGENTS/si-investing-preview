@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=desktop-names">
-<script src="app.js?v=axis-spacing" defer></script>
+<link rel="stylesheet" href="style.css?v=return-switch">
+<script src="app.js?v=return-switch" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -145,7 +145,14 @@
     <div id="trades-view">
       <div class="table-wrap">
         <table class="closed-table" aria-label="Top illustrative completed trades by return">
-          <thead><tr><th>Stock / ETF</th><th>Buy</th><th>Sell</th><th>Days held</th><th>Return</th></tr></thead>
+          <thead><tr><th>Stock / ETF</th><th>Buy</th><th>Sell</th><th>Days held</th><th aria-sort="descending">
+            <label class="return-mode">
+              <select aria-label="Rank and display returns by">
+                <option value="total">Total return</option>
+                <option value="daily">Daily return</option>
+              </select>
+            </label>
+          </th></tr></thead>
           <tbody></tbody>
         <tbody class="locked-preview"><tr>
           <td><div aria-hidden="true"><strong>MSFT</strong><small>Microsoft</small></div></td>
