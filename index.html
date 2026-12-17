@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=trade-history-2">
-<script src="app.js?v=trade-history-2" defer></script>
+<link rel="stylesheet" href="style.css?v=lighter-filters-1">
+<script src="app.js?v=single-row-1" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -50,12 +50,17 @@
     </div>
   </section>
   <section id="signalen">
-    <div class="section-head"><h2>Latest signals</h2></div>
+    <div class="section-head"><h2>Signal preview</h2></div>
     <div class="demo-range trade-switch" role="group" aria-label="Signal view">
-      <button type="button" aria-controls="recent-view" aria-pressed="true">Latest signals</button>
-      <button type="button" aria-controls="trades-view" aria-pressed="false">Top completed trades</button>
+      <button type="button" aria-controls="trades-view" aria-pressed="true">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#e8c879" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 5H2.5q0 7 6.5 7m8-7h4.5q0 7-6.5 7M12 15v3q0 2-3 3h6q-3-1-3-3M8 21h8"/>
+          <path d="M6.5 3h11v5c0 4-2.8 7-5.5 7s-5.5-3-5.5-7Z" fill="#e8c879" fill-opacity=".2"/>
+        </svg>Top completed trades</button>
+      <button type="button" aria-controls="recent-view" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="var(--green)"><path d="M14 1.8a.85.85 0 0 1 1.48.76L13.9 9h6a.85.85 0 0 1 .64 1.41L10 22.2a.85.85 0 0 1-1.46-.79L10.1 15h-6a.85.85 0 0 1-.64-1.41Z"/></svg>Latest signals</button>
     </div>
-    <div id="recent-view">
+    <div id="recent-view" hidden>
     <p class="signals-intro">See the latest buy and sell signals our members received via WhatsApp.</p>
     <div class="table-wrap signal-panel">
     <div class="signal-filters">
@@ -121,17 +126,14 @@
     </details>
     </div>
     </div>
-      <table class="signal-table" aria-label="Sample signals"><thead><tr><th scope="col">Stock / ETF</th><th scope="col">Signal</th><th scope="col">Price</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Context</th></tr></thead><tbody id="rows"></tbody></table>
+      <table class="signal-table" aria-label="Sample signals"><thead><tr><th scope="col">Stock / ETF</th><th scope="col">Signal</th><th scope="col">Price</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Context</th></tr></thead><tbody id="rows"></tbody>
+        <tbody class="locked-preview"><tr>
+          <td><div aria-hidden="true"><strong>MSFT</strong><small>Microsoft</small></div></td>
+          <td aria-hidden="true"><span class="tag buy">Buy</span></td><td aria-hidden="true">$425.00</td><td aria-hidden="true">10 Dec 26</td><td aria-hidden="true">14:20</td>
+          <td aria-hidden="true" class="signal-context"><div class="signal-context-content">Pulled back from a recent high.</div></td>
+        </tr></tbody></table>
       <p class="signal-empty" id="signal-empty" role="status" hidden>No matching sample signals.</p>
-      <div class="locked-preview">
-        <table class="signal-table locked-rows" aria-hidden="true">
-          <tbody>
-            <tr><td>MSFT<small>Microsoft</small></td><td><span class="tag buy">Buy</span></td><td>$425.00</td><td>10 Dec 26</td><td>14:20</td></tr>
-            <tr><td>AAPL<small>Apple</small></td><td><span class="tag sell">Sell</span></td><td>$250.00</td><td>9 Dec 26</td><td>11:35</td></tr>
-          </tbody>
-        </table>
-        <div class="locked-action"><a href="#plans" class="primary"><svg class="unlock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 10V7a4 4 0 0 1 7.7-1.5M7 10h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/><path d="M12 14v3"/><path d="m18 4 1-2m1 5 2-1"/></svg> Unlock all signals →</a></div>
-      </div>
+      <template id="signal-gate"><div class="locked-action"><a href="#plans" class="primary"><svg class="unlock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 10V7a4 4 0 0 1 7.7-1.5M7 10h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/><path d="M12 14v3"/><path d="m18 4 1-2m1 5 2-1"/></svg> Unlock all signals →</a></div></template>
     </div>
     <div id="signal-chart-panel" class="signal-chart-panel" tabindex="-1" aria-labelledby="signal-chart-title" hidden>
       <svg id="signal-connector" aria-hidden="true"><line /></svg>
@@ -140,23 +142,25 @@
       <div class="signal-chart-plot"><canvas id="signal-history-chart" class="signal-history-chart" role="img"></canvas><span id="signal-pulse" aria-hidden="true" hidden></span><span id="signal-hover-marker" aria-hidden="true" hidden></span></div>
     </div>
     </div>
-    <div id="trades-view" hidden>
-      <p class="signals-intro">Top three by trade gain in the past 12 months. Annualized returns show the equivalent yearly rate. Select a trade to see its gain. Illustrative figures before costs.</p>
+    <div id="trades-view">
+      <p class="signals-intro">Top trades by return (%) in the past 12 months.</p>
       <div class="table-wrap">
-        <table class="closed-table" aria-label="Top three illustrative completed trades">
-          <thead><tr><th>ETF</th><th>Buy</th><th>Sell</th><th>Days<br>invested</th><th>Return</th><th>Annualized<br>return</th></tr></thead>
+        <table class="closed-table" aria-label="Top illustrative completed trades">
+          <thead><tr><th>Stock / ETF</th><th>Buy</th><th>Sell</th><th>Days<br>invested</th><th>Return</th><th>Annualized<br>return</th></tr></thead>
           <tbody></tbody>
+        <tbody class="locked-preview"><tr>
+          <td><div aria-hidden="true"><strong>MSFT</strong><small>Microsoft</small></div></td>
+          <td aria-hidden="true" data-label="Buy">$400.00<time>10 Jun 26</time></td><td aria-hidden="true" data-label="Sell">$425.00<time>10 Dec 26</time></td>
+          <td aria-hidden="true" data-label="Days invested">183</td><td aria-hidden="true" data-label="Return">+6.3%</td><td aria-hidden="true" data-label="Annualized">+12.9%</td>
+        </tr></tbody>
         </table>
+        <p class="signal-empty" id="trade-empty" role="status" hidden>No matching sample trades.</p>
       </div>
       <div class="closed-chart">
         <strong id="closed-title"></strong>
         <div class="closed-meta">Illustrative daily closes · <span id="closed-period"></span></div>
         <div id="closed-readout"></div>
         <svg tabindex="0" role="img" aria-labelledby="closed-title" aria-label="Daily prices. Use arrow keys to explore."></svg>
-        <details><summary>How annualized returns work</summary>
-          <p id="annual-example"></p>
-          <p>This assumes the same pace of growth for 365 days. Short trades can produce extreme figures. This is hypothetical, not a realized annual return or forecast.</p>
-        </details>
       </div>
     </div>
   </section>

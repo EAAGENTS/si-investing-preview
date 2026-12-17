@@ -50,16 +50,32 @@ function show(title, content) {
   document.querySelector('#dialog-body').replaceChildren(paragraph);
   dialog.showModal();
 }
+function makeChartButton(ticker) {
+  const chartButton = document.createElement('button');
+  chartButton.type = 'button';
+  chartButton.className = 'signal-chart-button';
+  chartButton.title = 'View chart';
+  chartButton.setAttribute('aria-label', 'View chart for ' + ticker);
+  chartButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-6"/></svg>';
+  return chartButton;
+}
 function render() {
-  rows.replaceChildren();
   const query = search.value.trim().toLowerCase();
   const enabledTypes = new Set(typeButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.type));
   const enabledSectors = new Set(sectorButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.sector));
   const selectedTopics = topicButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.topic);
   const enabledCountries = new Set(countryButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.country));
-  const matches = signals.filter(({ ticker, name, type, sector, country, topics = [] }) =>
-    enabledTypes.has(type) && enabledCountries.has(country) && (enabledSectors.has(sector) || selectedTopics.some(topic => topics.includes(topic))) && (ticker.toLowerCase().includes(query) || name.toLowerCase().includes(query))
-  ).slice(0, 3);
+  const matchesFilters = ({ ticker, name, type, sector, country, topics = [] }) =>
+    enabledTypes.has(type) && enabledCountries.has(country) && enabledSectors.has(sector) &&
+    (selectedTopics.length === topicButtons.length || selectedTopics.some(topic => topics.includes(topic))) &&
+    (ticker.toLowerCase().includes(query) || name.toLowerCase().includes(query));
+  updateFilterControls();
+  if (!document.querySelector('#trades-view').hidden) {
+    renderTrades(examples.filter(matchesFilters).slice(0, 3));
+    return;
+  }
+  rows.replaceChildren();
+  const matches = signals.filter(matchesFilters).slice(0, 3);
   visibleSignals = matches;
   empty.hidden = matches.length > 0;
   if (!matches.includes(selectedSignal)) selectedSignal = matches[0] || null;
@@ -118,18 +134,12 @@ function render() {
     contextContent.className = 'signal-context-content';
     const contextText = document.createElement('span');
     contextText.textContent = signal.context || '';
-    const chartButton = document.createElement('button');
-    chartButton.type = 'button';
-    chartButton.className = 'signal-chart-button';
-    chartButton.title = 'View chart';
-    chartButton.setAttribute('aria-label', 'View chart for ' + signal.ticker);
-    chartButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-6"/></svg>';
+    const chartButton = makeChartButton(signal.ticker);
     contextContent.append(contextText, chartButton);
     context.append(contextContent);
 
   }
   if (selectedSignal) drawSignalHistory(selectedSignal);
-  updateFilterControls();
 }
 function updateFilterControls() {
   for (const [kind, buttons] of Object.entries(filterButtons)) {
@@ -151,6 +161,7 @@ function drawSignalHistory(signal) {
   priceLabel.className = side === 'Sell' ? 'sell-key' : 'buy-key';
   document.querySelector('#signal-chart-time').textContent = signalDate.format(new Date(signal.date)) + ' · ' + signal.time + ' CET';
   historyChart.setAttribute('aria-label', 'Illustrative one-year weekly price line for ' + signal.ticker + ', ending at the selected ' + side.toLowerCase() + ' signal at ' + signal.price);
+  if (historyPanel.closest("[hidden]")) return;
   const width = historyChart.clientWidth;
   const height = historyChart.clientHeight;
   const scale = window.devicePixelRatio || 1;
@@ -302,7 +313,6 @@ for (const button of document.querySelectorAll('[data-signup]')) {
 document.querySelector('#alert-example').onclick = () => show('WhatsApp alerts', 'Sign-up is not available in this preview yet. A typical alert would say: ASML · Buy signal · 10:15 CET.');
 document.querySelector('#founder-whatsapp').onclick = () => show('WhatsApp community', 'The community invitation link will be available soon.');
 document.querySelector('#faq-community').onclick = () => show('WhatsApp community', 'The community invitation link will be available soon.');
-render();
 
 const backtestPerformance = {
   mag7: [
@@ -452,7 +462,7 @@ signalSection.addEventListener('pointerenter', event => {
 });
 
 setInterval(() => {
-  if (!signalsVisible || document.hidden || rotationPaused || reducedSignalMotion.matches || visibleSignals.length < 2) return;
+  if (document.getElementById("recent-view").hidden || !signalsVisible || document.hidden || rotationPaused || reducedSignalMotion.matches || visibleSignals.length < 2) return;
   const next = (visibleSignals.indexOf(selectedSignal) + 1) % visibleSignals.length;
   selectedSignal = visibleSignals[next];
   render();
@@ -728,12 +738,15 @@ performanceBody.querySelector('.performance-period').click();
 const examples = [
   ['XLK','2026-04-06',80,'2026-10-06',100,[80,84,82,86,85,90,94,91,96,100]],
   ['XLE','2026-06-15',75,'2026-11-12',88.5,[75,74,78,81,79,84,82,85,88.5]],
-  ['XLV','2026-08-03',125,'2026-12-01',140,[125,128,124,129,133,132,137,140]]
+  ['XLV','2026-08-03',125,'2026-12-01',140,[125,128,124,129,133,132,137,140]],
+  ['NVDA','2026-07-07',120,'2026-11-09',132,[120,119,124,122,128,132]],
+  ['PL','2026-08-11',10,'2026-11-18',10.8,[10,10.3,9.9,10.5,10.8]],
+  ['COIN','2026-09-10',200,'2026-12-04',210,[200,198,205,202,210]]
 ].map(([ticker, entry, buy, exit, sell, prices]) => ({
-  ticker, entry, buy, exit, sell, prices,
+  ...signals.find(signal => signal.ticker === ticker), entry, buy, exit, sell, prices,
   days: (Date.parse(exit) - Date.parse(entry)) / 86400000,
   gain: sell / buy - 1
-})).sort((a,b) => b.gain - a.gain).slice(0,3);
+})).sort((a,b) => b.gain - a.gain);
 
 const closedTable = document.querySelector('.closed-table tbody');
 const tradePlot = document.querySelector('.closed-chart svg');
@@ -773,10 +786,13 @@ function drawTrade() {
   if (!width || !activeTrade) return;
   const {start,end,entry,exit,data}=tradeHistory(activeTrade);
   const prices=data.map(d=>d.price);
-  const left=10,right=width-43,bottom=width<420?188:222;
+  const left=10,right=width-43;
+  const bottom = window.innerWidth >= 720
+    ? Math.max(148, Math.min(232, Math.round(window.innerHeight * .32 - 71)))
+    : width < 420 ? 198 : 232;
   const low=Math.floor(Math.min(...prices)), step=Math.ceil((Math.max(...prices)-low)/4)||1;
   const x=date=>left+(date-start)/(end-start)*(right-left);
-  const y=price=>bottom-(price-low)/(step*4)*(bottom-56);
+  const y=price=>bottom-(price-low)/(step*4)*(bottom-66);
   const monthLabel=ms=>signalTableDate.format(new Date(ms)).split(' ').slice(1).join(' ');
   document.querySelector('#closed-period').textContent=monthLabel(start)+' – '+monthLabel(end);
   tradePlot.setAttribute('viewBox','0 0 '+width+' '+(bottom+32));
@@ -802,8 +818,11 @@ function drawTrade() {
   add('polyline',{points:data.map(d=>x(d.date)+','+y(d.price)).join(' '),fill:'none',stroke:'#cbd0df','stroke-width':1.5});
   add('polyline',{points:data.filter(d=>d.date>=entry&&d.date<=exit).map(d=>x(d.date)+','+y(d.price)).join(' '),fill:'none',stroke:'var(--accent)','stroke-width':2});
   const {days,gain}=activeTrade;
-  const caption=pct(gain)+' in '+days+(days===1?' day':' days');
-  const label=add('text',{y:13,fill:'var(--text)','font-weight':650,'text-anchor':'middle'},caption);
+  const label=add('text',{y:13,fill:'var(--text)','font-weight':650,'text-anchor':'middle'});
+  const percent=document.createElementNS(tradePlot.namespaceURI,'tspan');
+  percent.setAttribute('fill','var(--green)');
+  percent.textContent=pct(gain);
+  label.append(percent, ' in '+days+(days===1?' day':' days'));
   const labelWidth=label.getComputedTextLength();
   const buyX=x(entry),sellX=x(exit);
   // Keep the arrow proportional unless the caption needs a standalone key.
@@ -856,48 +875,76 @@ function drawTrade() {
   clear();
 }
 new ResizeObserver(drawTrade).observe(tradePlot);
+window.addEventListener('resize', drawTrade);
 function displayTrade(trade) {
-  const {ticker, days, gain} = trade;
-  closedTable.querySelectorAll('button').forEach(button =>
+  const {ticker} = trade;
+  closedTable.querySelectorAll('button.trade-ticker').forEach(button =>
     button.setAttribute('aria-pressed', String(button.textContent === ticker)));
-  document.querySelector('#closed-title').textContent = ticker + ' · ' + signals.find(s=>s.ticker===ticker).name;
-  document.querySelector('#annual-example').textContent = ticker + ' · ' + pct(gain) + ' over ' + days +
-    (days===1?' calendar day':' calendar days') + ' annualizes to ' + pct(annualizedGain(trade)) + '.';
+  document.querySelector('#closed-title').textContent = ticker + ' · ' + trade.name;
   activeTrade = trade;
   drawTrade();
 }
-for (const trade of examples) {
-  const row = closedTable.insertRow();
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = trade.ticker;
-  const name = document.createElement('small');
-  name.textContent = signals.find(s=>s.ticker===trade.ticker).name;
-  row.insertCell().append(button,name);
-  for (const [price, date] of [[trade.buy,trade.entry],[trade.sell,trade.exit]]) {
-    const cell = row.insertCell();
-    const time = document.createElement('time');
-    time.dateTime = date;
-    time.textContent = signalTableDate.format(new Date(date));
-    cell.append('$' + price.toFixed(2),time);
+function renderTrades(matches) {
+  closedTable.replaceChildren();
+  document.querySelector('#trade-empty').hidden = matches.length > 0;
+  document.querySelector('.closed-chart').hidden = !matches.length;
+  if (!matches.length) {
+    activeTrade = null;
+    return;
   }
-  row.insertCell().textContent = trade.days;
-  row.insertCell().textContent = pct(trade.gain);
-  row.insertCell().textContent = pct(annualizedGain(trade));
-  ['ETF','Buy','Sell','Days invested','Return','Annualized'].forEach((label,i)=>{
-    if(i) row.cells[i].dataset.label=label;
-  });
-  row.onclick = () => displayTrade(trade);
+  for (const trade of matches) {
+    const row = closedTable.insertRow();
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = trade.ticker;
+    const name = document.createElement('small');
+    name.textContent = trade.name;
+    button.className = 'trade-ticker';
+    const chartButton = makeChartButton(trade.ticker);
+    const title = document.createElement('div');
+    title.className = 'trade-name';
+    title.append(button,chartButton);
+    row.insertCell().append(title,name);
+    for (const [price, date] of [[trade.buy,trade.entry],[trade.sell,trade.exit]]) {
+      const cell = row.insertCell();
+      const time = document.createElement('time');
+      time.dateTime = date;
+      time.textContent = signalTableDate.format(new Date(date));
+      cell.append('$' + price.toFixed(2),time);
+    }
+    row.insertCell().textContent = trade.days;
+    row.insertCell().textContent = pct(trade.gain);
+    row.insertCell().textContent = pct(annualizedGain(trade));
+    ['ETF','Buy','Sell','Days invested','Return','Annualized'].forEach((label,i)=>{
+      if(i) row.cells[i].dataset.label=label;
+    });
+    row.onclick = () => {
+      displayTrade(trade);
+      document.querySelector('.closed-chart').scrollIntoView({
+        block:'nearest', behavior:reducedSignalMotion.matches ? 'instant' : 'smooth'
+      });
+    };
+  }
+  displayTrade(matches.includes(activeTrade) ? activeTrade : matches[0]);
 }
-displayTrade(examples[0]);
+
+for (const panel of document.querySelectorAll('#signalen .locked-preview td:first-child')) {
+  panel.append(document.querySelector('#signal-gate').content.cloneNode(true));
+}
+const sharedFilters = document.querySelector('.signal-filters');
+function showPreview(viewId) {
+  document.querySelector('#' + viewId + ' .table-wrap').prepend(sharedFilters);
+  render();
+}
+showPreview('trades-view');
 const tradeSwitch = document.querySelectorAll('.trade-switch button');
 for (const choice of tradeSwitch) {
   choice.onclick = () => {
-    rotationPaused = true;
+    rotationPaused = choice.getAttribute('aria-controls') !== 'recent-view';
     for (const button of tradeSwitch) {
       button.setAttribute('aria-pressed', String(button === choice));
       document.getElementById(button.getAttribute('aria-controls')).hidden = button !== choice;
     }
-    if (!document.querySelector('#recent-view').hidden) render();
+    showPreview(choice.getAttribute('aria-controls'));
   };
 }

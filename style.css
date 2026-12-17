@@ -46,7 +46,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .signal-filters .signal-search{margin:0 0 14px;background:#12131b}
 .filter-menus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:8px}
 .filter-menu{border:1px solid var(--line);border-radius:8px;background:var(--card)}
-.filter-menu summary{cursor:pointer;padding:9px 11px;font-size:.85rem;font-weight:650}
+.filter-menu summary{cursor:pointer;padding:9px 11px;font-size:.85rem;font-weight:400}
 .filter-menu summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .filter-all{display:block;margin:4px 10px 8px;padding:4px 0;border:0;background:transparent;color:var(--accent);font:inherit;font-size:.75rem;cursor:pointer}
 .sector-filter,.topic-filter,.country-filter,.type-filter{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto;align-content:start;padding:4px 10px 10px}
@@ -66,17 +66,18 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 
 #rows tr:not(.selected-signal):hover{background:#262236}
 #rows .selected-signal{background:#3e3155}
-.signal-table tbody tr:not(.locked-rows tr){cursor:pointer}
+.signal-table tbody tr{cursor:pointer}
 .signal-chart-panel{scroll-margin-top:86px;margin-top:14px;padding:17px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .signal-chart-heading{display:flex;justify-content:space-between;align-items:start;gap:12px}
 .signal-chart-heading p,.signal-chart-heading>span{font-size:.75rem;color:var(--muted)}
 .signal-history-chart{display:block;width:100%;height:180px;margin-top:12px}
 .chart-signal-meta{text-align:right;font-size:.85rem}
 .signal-empty{padding:12px 15px}
-.locked-preview{position:relative;overflow:hidden}
-.locked-rows{filter:blur(4px);opacity:.5;user-select:none;pointer-events:none}
+#signalen .locked-preview tr { position:relative; cursor:default; background:var(--card); }
+.locked-preview [aria-hidden="true"]:is(td,div) { filter:blur(4px); opacity:.5; user-select:none; pointer-events:none; }
+.locked-preview .locked-action { z-index:1; }
 .locked-action{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(24,26,35,.25)}
-.locked-action .primary{margin:0}
+.locked-action .primary{margin:0;font-size:1rem}
 .tag.sell{background:#3a2531;color:#ffabb5}
 .performance-note-link{color:inherit}
 .performance{margin-top:42px}
@@ -1370,26 +1371,26 @@ main > section[id] > p,
   .journey-summary { height: 104px; }
 }
 
-#rows .signal-context {
+.signal-table .signal-context {
   color: #b7b9c9;
   font-size: .75rem;
   line-height: 1.4;
   white-space: pre-line;
 }
 @media (min-width: 601px) {
-  .signal-table:not(.locked-rows) :is(th,td) { padding-inline: 8px; }
-  .signal-table:not(.locked-rows) :is(th,td):first-child { width: 25%; padding-left: 14px; }
-  .signal-table:not(.locked-rows) :is(th,td):nth-child(n+2):nth-child(-n+5) { width: 1%; }
-  .signal-table:not(.locked-rows) :is(th,td):last-child { padding-right: 12px; }
-  #rows td:first-child small { min-height: 0; }
+  .signal-table :is(th,td) { padding-inline: 8px; }
+  .signal-table :is(th,td):first-child { width: 25%; padding-left: 14px; }
+  .signal-table :is(th,td):nth-child(n+2):nth-child(-n+5) { width: 1%; }
+  .signal-table :is(th,td):last-child { padding-right: 12px; }
+  .signal-table td:first-child small { min-height: 0; }
 }
 @media (max-width: 600px) {
-  #rows .signal-context { grid-column: 1 / -1; }
-  #rows .signal-context:empty { display: none; }
+  .signal-table .signal-context { grid-column: 1 / -1; }
+  .signal-table .signal-context:empty { display: none; }
 }
 @media (min-width: 601px) and (max-width: 650px) {
-  .signal-table:not(.locked-rows) :is(th,td) { padding-inline: 5px; }
-  .signal-table:not(.locked-rows) :is(th,td):first-child { width: 23%; padding-left: 10px; }
+  .signal-table :is(th,td) { padding-inline: 5px; }
+  .signal-table :is(th,td):first-child { width: 23%; padding-left: 10px; }
 }
 
 /* WhatsApp-inspired lock screen notification. */
@@ -1522,26 +1523,28 @@ main > section[id] > p,
 #demo-results div:first-child::before { background:none; border-top:2px dashed var(--series); height:0; border-radius:0; }
 #demo-results strong { margin-left:auto; font-variant-numeric:tabular-nums; }
 .trade-switch { margin-bottom:20px; }
-.trade-switch button { font-size:clamp(.77rem,3.3vw,.93rem); min-height:42px; }
+.trade-switch button { display:flex; align-items:center; justify-content:center; gap:6px; font-size:clamp(.77rem,3.3vw,.93rem); min-height:42px; }
+.trade-switch svg { width:1.24em; height:1.24em; flex:none; }
+@media(max-width:480px){
+  .trade-switch button:first-child { flex:1.4; }
+  .trade-switch button { gap:4px; }
+}
 .closed-table { table-layout:fixed; font-variant-numeric:tabular-nums; }
 .closed-table th,.closed-table td { padding:12px 3px; text-align:center; }
 .closed-table th { background:#292637; }
 .closed-table td:nth-last-child(-n+2) { color:var(--green); font-weight:650; }
 .closed-table time { display:block; font-size:.78em; color:#c6c6d6; }
-.closed-table button { color:var(--text); background:none; border:none; font-weight:700; padding:6px 0; }
+.closed-table .trade-ticker { color:var(--text); background:none; border:none; font-weight:700; padding:6px 0; }
 .closed-table tbody tr { cursor:pointer; }
 .closed-table tbody tr:hover { background:#282434; }
 .closed-table tr:has([aria-pressed=true]) { background:#3c3253; }
 .closed-chart { margin-top:14px; padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
-.closed-chart svg { display:block; width:100%; font-size:13px; margin:8px 0; }
-.closed-chart details { border-top:1px solid var(--line); padding-top:10px; font-size:.85rem; }
-.closed-chart summary { color:var(--accent); cursor:pointer; }
-.closed-chart p { margin-top:8px; }
+.closed-chart svg { display:block; width:100%; font-size:13px; margin:4px 0 0; }
 
 .closed-table :is(th,td):first-child { width:23%; text-align:left; padding-left:12px; }
 .closed-table th:nth-child(4) { width:13%; }
 .closed-table small { display:block; font-size:.75rem; line-height:1.3; }
-.closed-table button { padding:0; }
+.closed-table .trade-ticker { padding:0; }
 .closed-table td:last-child { color:var(--text); font-weight:500; }
 .closed-meta,#closed-readout { font-size:.8rem; color:var(--muted); margin-top:4px; }
 #closed-readout { color:var(--text); font-variant-numeric:tabular-nums; }
@@ -1555,4 +1558,45 @@ main > section[id] > p,
   .closed-table small { font-size:.68rem; }
   .closed-table time { font-size:.72rem; }
   .closed-chart { padding:12px; }
+}
+
+.trade-name { display:flex; align-items:center; gap:4px; }
+.trade-name .signal-chart-button { width:22px; height:22px; padding:2px; }
+.trade-name .signal-chart-button svg { width:16px; height:16px; }
+@media(min-width:601px){
+  #signalen .table-wrap table th { height:54px; padding-block:6px; line-height:1.3; }
+  #signalen .table-wrap table td { height:76px; padding-block:9px; }
+}
+@media(max-width:600px){
+  .trade-name { justify-content:center; }
+}
+
+/* Keep the preview table and plot together on shorter desktop screens. */
+@media (min-width: 720px) and (max-height: 1250px) {
+  #signalen .signal-filters {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:8px;
+    padding:10px;
+  }
+  #signalen .signal-search { margin:0; min-width:0; padding:6px 9px; font-size:.85rem; }
+  #signalen .filter-menus { grid-template-columns:repeat(4,auto); gap:6px; }
+  #signalen .filter-menu summary { padding:7px 8px; }
+  #signalen .filter-menu:nth-last-child(-n+2) .filter-popover { inset-inline:auto 0; }
+  #signalen .locked-action .primary { padding-block:8px; }
+  #signalen .table-wrap table th { height:44px; padding-block:3px; }
+  #signalen .table-wrap table td { height:clamp(52px, 6vh, 72px); padding-block:4px; }
+  #signalen .signal-table td:first-child small { min-height:0; }
+  #signalen :is(.closed-chart,.signal-chart-panel) { padding:10px 14px; margin-top:10px; }
+  #signalen .closed-meta { float:right; margin:0; line-height:1.9; }
+  #closed-readout { clear:both; margin:0; }
+  #signalen .signal-history-chart { height:clamp(125px, 30vh - 83px, 180px); }
+  #signalen .signal-hover-readout { margin:0; }
+  #signalen .signals-intro, #signalen .trade-switch { margin-bottom:12px; }
+}
+@media (min-width:900px) and (max-height:949px) {
+  #signalen :is(.table-wrap,.closed-chart,.signal-chart-panel) { zoom:.92; }
+}
+@media (min-width:900px) and (max-height:819px) {
+  #signalen :is(.table-wrap,.closed-chart,.signal-chart-panel) { zoom:.833333; }
 }
