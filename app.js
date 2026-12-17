@@ -50,19 +50,6 @@ function show(title, content) {
   document.querySelector('#dialog-body').replaceChildren(paragraph);
   dialog.showModal();
 }
-function tickerWithChart(button) {
-  const ticker = button.textContent;
-  const chartButton = document.createElement('button');
-  chartButton.type = 'button';
-  chartButton.className = 'signal-chart-button';
-  chartButton.title = 'View chart';
-  chartButton.setAttribute('aria-label', 'View chart for ' + ticker);
-  chartButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-6"/></svg>';
-  const title = document.createElement('div');
-  title.className = 'trade-name';
-  title.append(button, chartButton);
-  return title;
-}
 function render() {
   const query = search.value.trim().toLowerCase();
   const enabledTypes = new Set(typeButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.type));
@@ -111,7 +98,7 @@ function render() {
         const stickyHeader = document.querySelector('body > header');
         const topInset = stickyHeader?.getBoundingClientRect().bottom || 0;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (event.target.closest('.signal-chart-button') || rect.bottom > window.innerHeight || rect.top < topInset) {
+        if (rect.bottom > window.innerHeight || rect.top < topInset) {
           historyPanel.scrollIntoView({
             behavior: reducedMotion ? 'instant' : 'smooth',
             block: rect.height <= window.innerHeight - topInset && rect.top < topInset ? 'start' : 'end'
@@ -119,7 +106,7 @@ function render() {
         }
       }
     });
-    company.append(tickerWithChart(select), detail);
+    company.append(select, detail);
     row.classList.toggle('selected-signal', signal === selectedSignal);
     const side = signal.side || 'Buy';
     const badge = document.createElement('span');
@@ -1001,7 +988,8 @@ function renderTrades(matches) {
     const name = document.createElement('small');
     name.textContent = trade.name;
     button.className = 'trade-ticker';
-    row.insertCell().append(tickerWithChart(button), name);
+    button.setAttribute('aria-label', 'View chart for ' + trade.ticker);
+    row.insertCell().append(button, name);
     for (const [price, date] of [[trade.buy,trade.entry],[trade.sell,trade.exit]]) {
       const cell = row.insertCell();
       const time = document.createElement('time');
