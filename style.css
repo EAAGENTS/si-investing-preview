@@ -1523,10 +1523,9 @@ main > section[id] > p,
 #demo-results div:first-child::before { background:none; border-top:2px dashed var(--series); height:0; border-radius:0; }
 #demo-results strong { margin-left:auto; font-variant-numeric:tabular-nums; }
 .trade-switch { margin-bottom:20px; }
-.trade-switch button { display:flex; align-items:center; justify-content:center; gap:6px; font-size:clamp(.77rem,3.3vw,.93rem); min-height:42px; }
+.trade-switch button { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; gap:6px; font-size:clamp(.77rem,3.3vw,.93rem); min-height:42px; }
 .trade-switch svg { width:1.24em; height:1.24em; flex:none; }
 @media(max-width:480px){
-  .trade-switch button:first-child { flex:1.4; }
   .trade-switch button { gap:4px; }
 }
 .closed-table { table-layout:fixed; font-variant-numeric:tabular-nums; }
@@ -1535,8 +1534,10 @@ main > section[id] > p,
 .closed-table td:nth-last-child(-n+2) { color:var(--green); font-weight:650; }
 .closed-table time { display:block; font-size:var(--preview-detail); color:var(--muted); line-height:1.35; }
 .closed-table tbody tr { cursor:pointer; }
-.closed-table tbody tr:hover { background:#282434; }
-.closed-table tr:has([aria-pressed=true]) { background:#3e3155; }
+@media (hover:hover) {
+  .closed-table tbody tr:not(.selected-signal):hover { background:#282434; }
+}
+.closed-table tbody tr.selected-signal { background:#3e3155; }
 .closed-chart { margin-top:14px; padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
 .closed-chart svg { display:block; width:100%; font-size:13px; margin:4px 0 0; }
 
@@ -1785,3 +1786,8 @@ main > section[id] > p,
 #free-join .join-goals label { display:flex; align-items:center; gap:9px; margin:0; padding:8px 12px; font-weight:400; cursor:pointer; }
 .join-goals label:hover { background:#272338; }
 .join-goals input[type=checkbox] { margin:0; width:17px; height:17px; accent-color:var(--green); }
+
+@media (max-width:600px) {
+  #signalen .table-wrap { border-color:#45465a; }
+  #signalen :is(#rows,.closed-table tbody) > tr { border-bottom:1px solid #515166; }
+}

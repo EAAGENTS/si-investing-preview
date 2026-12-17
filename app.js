@@ -925,19 +925,17 @@ function drawTrade() {
   label.append(percent, ' in '+days+(days===1?' day':' days'));
   const labelWidth=label.getComputedTextLength();
   const buyX=x(entry),sellX=x(exit);
-  // Keep the arrow proportional unless the caption needs a standalone key.
-  const compact=sellX-buyX < labelWidth+14;
-  const center=compact ? width/2 : (buyX+sellX)/2;
-  const half=Math.min(width/2-24,labelWidth/2+12);
-  const from=compact ? center-half : buyX;
-  const to=compact ? center+half : sellX;
+  const center=Math.max(labelWidth/2+4, Math.min(width-labelWidth/2-4, (buyX+sellX)/2));
   label.setAttribute('x',center);
-  add('path',{d:'M'+from+' 22H'+to+'m-6 -4l6 4-6 4',fill:'none',stroke:'var(--accent)',
+  const arrowHead=Math.min(6,(sellX-buyX)/2);
+  add('path',{d:`M${buyX} 22H${sellX}m-${arrowHead} -${arrowHead/1.5}l${arrowHead} ${arrowHead/1.5}-${arrowHead} ${arrowHead/1.5}`,fill:'none',stroke:'var(--accent)',
     'stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round'});
-  for(const [name,date,price,color,pos] of [['Buy',entry,activeTrade.buy,'var(--green)',from],['Sell',exit,activeTrade.sell,'#ffabb5',to]]){
-    add('line',{x1:x(date),x2:x(date),y1:46,y2:y(price),stroke:color,'stroke-dasharray':'3 4'});
-    add('text',{x:pos,y:39,fill:color,'font-weight':700,'text-anchor':'middle'},name);
-    add('circle',{cx:x(date),cy:y(price),r:4.5,fill:color});
+  for(const [name,date,price,color] of [['Buy',entry,activeTrade.buy,'var(--green)'],['Sell',exit,activeTrade.sell,'#ffabb5']]){
+    const pos=x(date);
+    const labelY=name==='Sell' && sellX-buyX<30 ? 53 : 39;
+    add('line',{x1:pos,x2:pos,y1:labelY+7,y2:y(price),stroke:color,'stroke-dasharray':'3 4'});
+    add('text',{x:pos,y:labelY,fill:color,'font-weight':700,'text-anchor':'middle'},name);
+    add('circle',{cx:pos,cy:y(price),r:4.5,fill:color});
   }
   const marker=add('circle',{r:4,fill:'white',stroke:'#443561'});
   const readout=document.querySelector('#closed-readout');
@@ -978,8 +976,11 @@ new ResizeObserver(drawTrade).observe(tradePlot);
 window.addEventListener('resize', drawTrade);
 function displayTrade(trade) {
   const {ticker} = trade;
-  closedTable.querySelectorAll('button.trade-ticker').forEach(button =>
-    button.setAttribute('aria-pressed', String(button.textContent === ticker)));
+  closedTable.querySelectorAll('tr').forEach((row, index) => {
+    const selected = visibleTrades[index] === trade;
+    row.classList.toggle('selected-signal', selected);
+    row.querySelector('.trade-ticker').setAttribute('aria-pressed', String(selected));
+  });
   document.querySelector('#closed-title').textContent = ticker + ' · ' + trade.name;
   activeTrade = trade;
   drawTrade();
@@ -1016,6 +1017,7 @@ function renderTrades(matches) {
       if(i) row.cells[i].dataset.label=label;
     });
     row.onclick = () => {
+      rotationPaused = true;
       displayTrade(trade);
       document.querySelector('.closed-chart').scrollIntoView({
         block:'nearest', behavior:reducedSignalMotion.matches ? 'instant' : 'smooth'
