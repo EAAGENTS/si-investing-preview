@@ -82,7 +82,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .locked-preview [aria-hidden="true"]:is(td,div) { filter:blur(4px); opacity:.5; user-select:none; pointer-events:none; }
 .locked-preview .locked-action { z-index:1; }
 .locked-action{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(24,26,35,.25)}
-.locked-action .primary{margin:0;font-size:1rem}
+.locked-action .primary { margin:0; font-size:.9rem; gap:8px; padding:8px 12px; }
 .tag.sell{background:#3a2531;color:#ffabb5}
 .performance-note-link{color:inherit}
 .performance{margin-top:42px}
@@ -793,8 +793,8 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   margin-bottom: 32px;
 }
 .unlock-icon {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   flex: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -1494,6 +1494,10 @@ main > section[id] > p,
 .money-demo h3 { margin: 15px 0 10px; font-size: 1.05rem; }
 .demo-range { display:flex; gap:4px; background:var(--base); padding:4px; border-radius:10px; margin-bottom:12px; }
 .demo-range button { flex:1; border:none; background:transparent; color:var(--muted); font-size:.86rem; padding:8px 2px; border-radius:7px; }
+@media (hover:hover) {
+  .demo-range button[aria-pressed=false]:hover { background:#282434; color:var(--text); }
+  .demo-range button[aria-pressed=true]:hover { background:#50416d; }
+}
 .demo-range button[aria-pressed=true] { color:var(--text); background:#40345a; font-weight:650; }
 .signal-plan .plan-note { margin:8px 0 8px; text-align:center; font-size:.8rem; }
 .money-demo #demo-assumption { color:var(--text); }
@@ -1544,6 +1548,7 @@ main > section[id] > p,
 #closed-readout { font-size:.8rem; margin-top:4px; color:var(--text); font-variant-numeric:tabular-nums; }
 .closed-chart svg { touch-action:pan-y; cursor:crosshair; height:auto; }
 .closed-chart svg text { font-size:11px; }
+.closed-chart svg .trade-label { font-size:clamp(13px, 2vw, 15px); }
 @media(max-width:600px){
   .closed-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   #signalen table tbody tr { grid-template-columns:minmax(0,1fr) max(4.3rem,28%) max(5.2rem,30%); column-gap:4px; padding-inline:12px; }
@@ -1573,7 +1578,6 @@ main > section[id] > p,
   #signalen .filter-menus { grid-template-columns:repeat(4,auto); gap:6px; }
   #signalen .filter-menu summary { padding:7px 8px; }
   #signalen .filter-menu:nth-last-child(-n+2) .filter-popover { inset-inline:auto 0; }
-  #signalen .locked-action .primary { padding-block:8px; }
   #signalen .table-wrap table th { height:34px; padding-block:3px; }
   #signalen .table-wrap table td { height:clamp(52px, 6vh, 72px); padding-block:4px; }
   #signalen :is(.closed-chart,.signal-chart-panel) { padding:10px 14px; margin-top:10px; }

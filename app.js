@@ -873,14 +873,14 @@ function drawTrade() {
   const {start,end,entry,exit,data}=tradeHistory(activeTrade);
   const prices=data.map(d=>d.price);
   const left=10,right=width-43;
-  const bottom = window.innerWidth >= 720
-    ? Math.max(148, Math.min(232, Math.round(window.innerHeight * .32 - 71)))
-    : width < 420 ? 198 : 232;
+  // Match SVG coordinates to the rendered card so text keeps its natural proportions.
+  const bottom = tradePlot.clientHeight - 28;
+  if (bottom <= 66) return;
   const low=Math.floor(Math.min(...prices)), step=Math.ceil((Math.max(...prices)-low)/4)||1;
   const x=date=>left+(date-start)/(end-start)*(right-left);
   const y=price=>bottom-(price-low)/(step*4)*(bottom-66);
   const monthLabel=ms=>signalTableDate.format(new Date(ms)).split(' ').slice(1).join(' ');
-  tradePlot.setAttribute('viewBox','0 0 '+width+' '+(bottom+32));
+  tradePlot.setAttribute('viewBox','0 0 '+width+' '+(bottom+28));
   tradePlot.setAttribute('preserveAspectRatio','none');
   tradePlot.replaceChildren();
   function add(tag,attrs,label) {
@@ -904,7 +904,7 @@ function drawTrade() {
   add('polyline',{points:data.map(d=>x(d.date)+','+y(d.price)).join(' '),fill:'none',stroke:'#cbd0df','stroke-width':1.5});
   add('polyline',{points:data.filter(d=>d.date>=entry&&d.date<=exit).map(d=>x(d.date)+','+y(d.price)).join(' '),fill:'none',stroke:'var(--accent)','stroke-width':2});
   const {days,gain}=activeTrade;
-  const label=add('text',{y:13,fill:'var(--text)','font-weight':650,'text-anchor':'middle'});
+  const label=add('text',{class:'trade-label',y:16,fill:'var(--text)','font-weight':650,'text-anchor':'middle'});
   const percent=document.createElementNS(tradePlot.namespaceURI,'tspan');
   percent.setAttribute('fill','var(--green)');
   percent.textContent=pct(gain);
@@ -913,14 +913,18 @@ function drawTrade() {
   const buyX=x(entry),sellX=x(exit);
   const center=Math.max(labelWidth/2+4, Math.min(width-labelWidth/2-4, (buyX+sellX)/2));
   label.setAttribute('x',center);
-  const arrowHead=Math.min(6,(sellX-buyX)/2);
-  add('path',{d:`M${buyX} 22H${sellX}m-${arrowHead} -${arrowHead/1.5}l${arrowHead} ${arrowHead/1.5}-${arrowHead} ${arrowHead/1.5}`,fill:'none',stroke:'var(--accent)',
-    'stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round'});
+  const span = sellX - buyX;
+  if (span >= 14) {
+    add('path',{d:`M${buyX} 25H${sellX}m-6 -4l6 4-6 4`,fill:'none',stroke:'var(--accent)',
+      'stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round'});
+  }
   for(const [name,date,price,color] of [['Buy',entry,activeTrade.buy,'var(--green)'],['Sell',exit,activeTrade.sell,'#ffabb5']]){
     const pos=x(date);
-    const labelY=name==='Sell' && sellX-buyX<30 ? 53 : 39;
+    const labelY = 44;
+    const anchor = span >= 40 ? 'middle' : name === 'Buy' ? 'end' : 'start';
+    const offset = span >= 40 ? 0 : name === 'Buy' ? -3 : 3;
     add('line',{x1:pos,x2:pos,y1:labelY+7,y2:y(price),stroke:color,'stroke-dasharray':'3 4'});
-    add('text',{x:pos,y:labelY,fill:color,'font-weight':700,'text-anchor':'middle'},name);
+    add('text',{class:'trade-label',x:pos+offset,y:labelY,fill:color,'font-weight':700,'text-anchor':anchor},name);
     add('circle',{cx:pos,cy:y(price),r:4.5,fill:color});
   }
   const marker=add('circle',{r:4,fill:'white',stroke:'#443561'});
