@@ -1379,14 +1379,18 @@ main > section[id] > p,
   .journey-summary { height: 104px; }
 }
 
-#signalen .signal-table tbody td:first-child small,
-#signalen .signal-table .signal-context { font-size:var(--preview-value); }
+@media (max-width:600px) {
+  #signalen .signal-table tbody td:first-child small,
+  #signalen .signal-table .signal-context { font-size:var(--preview-value); }
+}
 .signal-table .signal-context {
+  font-size:var(--preview-detail);
   color: #b7b9c9;
   line-height: 1.4;
   white-space: pre-line;
 }
 @media (min-width: 601px) {
+  #signalen .signal-table :is(th,td):first-child { width:32%; }
   .signal-table :is(th,td) { padding-inline: 8px; }
   .signal-table :is(th,td):nth-child(n+2):nth-child(-n+5) { width: 1%; }
   .signal-table :is(th,td):last-child { padding-right: 12px; }
