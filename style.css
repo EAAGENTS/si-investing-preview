@@ -1489,3 +1489,5 @@ main > section[id] > p,
   font-weight: 700;
   letter-spacing: -.035em;
 }
+
+#formula > h2 + p { text-wrap: pretty; }
