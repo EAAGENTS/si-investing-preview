@@ -1717,8 +1717,42 @@ main > section[id] > p,
 /* Shared label and input alignment for both calculator views. */
 .money-demo .input-unit { margin-top:0 !important; }
 .money-demo .input-unit > span { top:5px; bottom:0; }
-.money-demo .input-unit.prefix > span { left:8px; }
-.money-demo .input-unit.prefix input { padding-left:20px; }
+/* Let the number input supply the baseline, including at fractional zoom. */
+.money-demo .input-unit.prefix {
+  display:flex;
+  align-items:baseline;
+  font-size:1rem;
+  line-height:normal;
+}
+.money-demo .input-unit.prefix > span {
+  position:relative;
+  inset:auto;
+  display:block;
+  flex:none;
+  padding-left:9px;
+  padding-right:2px;
+  z-index:1;
+}
+.money-demo .input-unit.prefix input {
+  flex:1;
+  width:0;
+  padding-left:0;
+  border-left:0;
+  border-radius:0 7px 7px 0;
+  background:transparent;
+  border-color:transparent;
+}
+.money-demo .input-unit.prefix::before {
+  content:"";
+  position:absolute;
+  inset:5px 0 0;
+  border:1px solid #48495e;
+  border-radius:7px;
+  background:var(--base);
+  pointer-events:none;
+}
+.money-demo .input-unit.prefix input { position:relative; outline:none; }
+.money-demo .input-unit.prefix:focus-within::before { border-color:var(--accent); }
 @media (min-width:720px) {
   .money-demo .money-fields label { font-size:clamp(.63rem, .85vw, .75rem); line-height:1.25; }
   .money-demo:has(#demo-long[aria-pressed="true"]) #rate-panel label:not(.rate-choice) { padding-top:0; }

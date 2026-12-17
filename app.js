@@ -460,7 +460,7 @@ function restartRotation() {
       selectedSignal = visibleSignals[(visibleSignals.indexOf(selectedSignal) + 1) % visibleSignals.length];
       render();
     }
-  }, 4000);
+  }, 5000);
 }
 new IntersectionObserver(entries => {
   signalsVisible = entries[0].isIntersecting;
