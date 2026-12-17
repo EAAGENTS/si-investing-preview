@@ -1872,3 +1872,7 @@ main > section[id] > p,
   }
 }
 .return-mode.pointer-open select:focus { outline:none; }
+@media (min-width:601px) {
+  .locked-action { justify-content:flex-start; padding-inline-start:12px; }
+  .locked-action .primary { padding-block:5px; }
+}
