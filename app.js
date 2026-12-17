@@ -851,7 +851,6 @@ const examples = [
 const closedTable = document.querySelector('.closed-table tbody');
 const tradePlot = document.querySelector('.closed-chart svg');
 const pct = n => (n > 0 ? '+' : '') + (100*n).toFixed(1) + '%';
-const annualizedGain = trade => (1 + trade.gain) ** (365 / trade.days) - 1;
 const dayMs = 86400000;
 function monthsBefore(ms, count) {
   const d = new Date(ms);
@@ -1012,8 +1011,7 @@ function renderTrades(matches) {
     }
     row.insertCell().textContent = trade.days;
     row.insertCell().textContent = pct(trade.gain);
-    row.insertCell().textContent = pct(annualizedGain(trade));
-    ['ETF','Buy','Sell','Days held','Return','Annualized'].forEach((label,i)=>{
+    ['ETF','Buy','Sell','Days held','Return'].forEach((label,i)=>{
       if(i) row.cells[i].dataset.label=label;
     });
     row.onclick = () => {

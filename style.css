@@ -1536,7 +1536,7 @@ main > section[id] > p,
 .closed-table { table-layout:fixed; font-variant-numeric:tabular-nums; }
 .closed-table th,.closed-table td { padding:12px 3px; text-align:center; }
 .closed-table th { background:#292637; }
-.closed-table td:nth-last-child(-n+2) { color:var(--green); font-weight:650; }
+.closed-table td:last-child { color:var(--green); font-weight:650; }
 .closed-table time { display:block; font-size:var(--preview-detail); color:var(--muted); line-height:1.35; }
 .closed-table tbody tr { cursor:pointer; }
 @media (hover:hover) {
@@ -1550,8 +1550,7 @@ main > section[id] > p,
 @media(min-width:601px){
   #signalen table :is(th,td):first-child { width:25%; padding-inline:12px 6px; }
 }
-.closed-table th:nth-child(4) { width:13%; }
-.closed-table td:last-child { color:var(--text); font-weight:500; }
+.closed-table th:nth-child(4) { white-space:nowrap; }
 #closed-readout { font-size:.8rem; margin-top:4px; color:var(--text); font-variant-numeric:tabular-nums; }
 .closed-chart svg { touch-action:pan-y; cursor:crosshair; height:auto; }
 .closed-chart svg text { font-size:11px; }
@@ -1821,7 +1820,6 @@ main > section[id] > p,
   #signalen .closed-table tbody tr {
     grid-template-columns:repeat(4,minmax(0,1fr));
   }
-  #signalen .closed-table :is(th,td):nth-child(6) { display:none; }
   #signalen .closed-table tbody td[data-label] { padding:0; line-height:1.4; }
   #signalen .closed-table tbody td[data-label]::before { margin-bottom:2px; }
   #signalen .signal-table tbody tr {
