@@ -102,7 +102,7 @@ function render() {
       if (window.matchMedia('(max-width: 600px)').matches) {
         historyPanel.focus({ preventScroll: true });
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        historyPanel.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
+        historyPanel.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'nearest' });
       } else {
         if (event.detail === 0) {
           rows.querySelector('.signal-select[aria-pressed="true"]').focus({ preventScroll: true });
