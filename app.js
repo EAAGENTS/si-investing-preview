@@ -1013,7 +1013,7 @@ function renderTrades(matches) {
     row.insertCell().textContent = trade.days;
     row.insertCell().textContent = pct(trade.gain);
     row.insertCell().textContent = pct(annualizedGain(trade));
-    ['ETF','Buy','Sell','Days invested','Return','Annualized'].forEach((label,i)=>{
+    ['ETF','Buy','Sell','Days held','Return','Annualized'].forEach((label,i)=>{
       if(i) row.cells[i].dataset.label=label;
     });
     row.onclick = () => {

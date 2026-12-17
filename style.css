@@ -1821,7 +1821,7 @@ main > section[id] > p,
   #signalen .closed-table tbody tr {
     grid-template-columns:repeat(4,minmax(0,1fr));
   }
-  #signalen .closed-table tbody td:nth-child(4) { display:none; }
+  #signalen .closed-table :is(th,td):nth-child(6) { display:none; }
   #signalen .closed-table tbody td[data-label] { padding:0; line-height:1.4; }
   #signalen .closed-table tbody td[data-label]::before { margin-bottom:2px; }
   #signalen .signal-table tbody tr {
