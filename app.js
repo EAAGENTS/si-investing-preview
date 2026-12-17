@@ -754,18 +754,21 @@ const rateFields = [document.querySelector('#fund-rate'), document.querySelector
 const ratePreset = document.querySelector('#rate-preset');
 function updateMoneyDemo(period, series) {
   const annual = backtestPerformance[universe.value];
-  const defaults = [2, 1].map(index => (annual.reduce((sum, row) => sum + row[index], 0) / annual.length).toFixed(1));
   const today = new Date();
   const finalYear = Math.min(today.getFullYear(), 2026);
   const finalMonth = today.getFullYear() > 2026 ? 11 : today.getMonth() - 1;
-  function restoreRates() {
-    rateFields.forEach((field, i) => { field.value = defaults[i]; });
+  function applyRatePreset() {
+    const preset = ratePreset.value;
+    const rows = preset === 'average' ? annual : annual.filter(([year]) => year === preset);
+    if (rows.length) {
+      rateFields.forEach((field, i) => {
+        const total = rows.reduce((sum, row) => sum + row[2 - i], 0);
+        field.value = (total / rows.length).toFixed(1);
+      });
+    }
     calculate();
   }
-  ratePreset.onchange = () => {
-    if (ratePreset.value === 'average') restoreRates();
-    else calculate();
-  };
+  ratePreset.onchange = applyRatePreset;
   function calculate() {
     const long = longRange.getAttribute('aria-pressed') === 'true';
     demoMonth.disabled = demoYear.disabled = long;
@@ -826,7 +829,7 @@ function updateMoneyDemo(period, series) {
     ratePreset.value = 'custom';
     calculate();
   };
-  if (ratePreset.value === 'average') restoreRates(); else calculate();
+  applyRatePreset();
 }
 
 performanceBody.querySelector('.performance-period').click();
