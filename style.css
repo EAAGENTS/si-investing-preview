@@ -781,6 +781,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   font: inherit;
 }
 
+#monthly-example { margin-bottom: 12px; }
 #sample-performance { margin-bottom: 24px; }
 
 .signals-intro {
