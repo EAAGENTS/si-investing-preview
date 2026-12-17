@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=performance-methods-2">
+<link rel="stylesheet" href="style.css?v=performance-comparison-13">
 <script src="app.js?v=signal-type-1" defer></script>
 </head>
 <body>
@@ -148,10 +148,10 @@
     <div class="section-head">
       <h2>Signal performance</h2>
     </div>
-    <p id="sample-performance">We aim for strong long-term returns while managing risk. Our signal-based strategy portfolio outperformed monthly investing in an S&amp;P 500 fund in 2026 and 2025.<a class="performance-note-link" href="#sector-backtest" aria-label="How we calculate returns">*</a></p>
-    <p class="performance-methods">Both approaches add the same amount each month. The S&amp;P 500 fund is bought on the first trading day and held, while our strategy uses signals to buy and sell S&amp;P 500 sector ETFs as opportunities change.</p>
+    <p id="sample-performance">Suppose you set aside the same amount from your income each month. A common approach is to invest it in a fund that tracks the S&amp;P 500, an index of 500 leading U.S. companies. Our signal-based portfolio outperformed the fund in both 2026 and 2025 while investing within the same pool of stocks.<a class="performance-note-link" href="#sector-backtest" aria-label="How we calculate returns">*</a></p>
     <div class="table-wrap performance-table-wrap">
       <table class="performance-table" aria-describedby="sample-performance">
+        <caption style="text-align:left;padding:10px 15px 0;color:var(--muted);font-size:.8rem">Illustrative annual returns</caption>
         <thead><tr><th scope="col">Period</th><th scope="col">Our signal strategy return*</th><th scope="col">S&amp;P 500 return*</th><th scope="col">Multiple*</th></tr></thead>
         <tbody id="performance-rows"></tbody>
       </table>
@@ -159,7 +159,7 @@
     <div class="formula-example comparison-visual">
       <div class="example-heading"><strong>Signals vs. S&amp;P 500</strong><span>Illustrative comparison · 2026</span></div>
       <div class="performance-timeline">
-        <svg viewBox="0 -12 465 216" role="group" aria-label="Illustrative monthly return paths ending at 6.3% for the benchmark and 15.6% for the signal strategy">
+        <svg viewBox="0 8 465 196" role="group" aria-label="Illustrative monthly return paths ending at 6.3% for the benchmark and 15.6% for the signal strategy">
           <g class="timeline-grid"><path d="M30 35.1H385 M30 79.65H385 M30 124.2H385 M30 168.75H385"/></g>
           <g class="timeline-axis timeline-percent-axis" text-anchor="end" dominant-baseline="middle">
             <text x="25" y="35.1">15%</text><text x="25" y="79.65">10%</text><text x="25" y="124.2">5%</text><text x="25" y="168.75">0%</text>
@@ -193,7 +193,7 @@
   </section>
   <section id="formula" class="formula">
     <h2>The signal formula</h2>
-    <p>The S&amp;P 500 is divided into 11 sectors whose prices don’t all move the same way. Our formula looks to buy when a sector’s price is low and sell after it has risen, moving between sectors as opportunities change; here’s how that compares with passive monthly investing in an S&amp;P 500 index fund.</p>
+    <p>An S&amp;P 500 index fund holds stocks across all 11 S&amp;P 500 sectors, giving more weight to companies with a larger market cap. Our formula checks price movements every minute for signals to buy or sell individual sector ETFs.</p>
     <div class="formula-example journey-example">
       <div class="journey-summary" aria-label="Signal strategy return compared with monthly buy and hold">
         <strong><span data-sector-multiple>2.5×</span> return<a class="performance-note-link" href="#sector-backtest" aria-label="See the sector ETF backtest behind this comparison">*</a></strong>

@@ -633,10 +633,11 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .performance-timeline p { font-size: .72rem; }
 
 .performance-timeline {
-  margin-top: 16px;
+  margin-top: 8px;
   padding-top: 0;
   border-top: 0;
 }
+.performance-timeline svg { margin-top: 6px; }
 .performance-timeline .performance-chart-labels {
   margin-left: 0;
 }
@@ -780,10 +781,8 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   font: inherit;
 }
 
-#sample-performance {
-  margin-bottom: 12px;
-}
-.performance-methods { margin-bottom: 28px; }
+#sample-performance { margin-bottom: 24px; }
+
 .signals-intro {
   margin-bottom: 28px;
 }
