@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=formula-wrap-29">
-<script src="app.js?v=signal-type-1" defer></script>
+<link rel="stylesheet" href="style.css?v=trade-history-2">
+<script src="app.js?v=trade-history-2" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -51,6 +51,11 @@
   </section>
   <section id="signalen">
     <div class="section-head"><h2>Latest signals</h2></div>
+    <div class="demo-range trade-switch" role="group" aria-label="Signal view">
+      <button type="button" aria-controls="recent-view" aria-pressed="true">Latest signals</button>
+      <button type="button" aria-controls="trades-view" aria-pressed="false">Top completed trades</button>
+    </div>
+    <div id="recent-view">
     <p class="signals-intro">See the latest buy and sell signals our members received via WhatsApp.</p>
     <div class="table-wrap signal-panel">
     <div class="signal-filters">
@@ -134,12 +139,32 @@
       <div class="signal-hover-readout"><span id="signal-tooltip" hidden></span></div>
       <div class="signal-chart-plot"><canvas id="signal-history-chart" class="signal-history-chart" role="img"></canvas><span id="signal-pulse" aria-hidden="true" hidden></span><span id="signal-hover-marker" aria-hidden="true" hidden></span></div>
     </div>
+    </div>
+    <div id="trades-view" hidden>
+      <p class="signals-intro">Top three by trade gain in the past 12 months. Annualized returns show the equivalent yearly rate. Select a trade to see its gain. Illustrative figures before costs.</p>
+      <div class="table-wrap">
+        <table class="closed-table" aria-label="Top three illustrative completed trades">
+          <thead><tr><th>ETF</th><th>Buy</th><th>Sell</th><th>Days<br>invested</th><th>Return</th><th>Annualized<br>return</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="closed-chart">
+        <strong id="closed-title"></strong>
+        <div class="closed-meta">Illustrative daily closes · <span id="closed-period"></span></div>
+        <div id="closed-readout"></div>
+        <svg tabindex="0" role="img" aria-labelledby="closed-title" aria-label="Daily prices. Use arrow keys to explore."></svg>
+        <details><summary>How annualized returns work</summary>
+          <p id="annual-example"></p>
+          <p>This assumes the same pace of growth for 365 days. Short trades can produce extreme figures. This is hypothetical, not a realized annual return or forecast.</p>
+        </details>
+      </div>
+    </div>
   </section>
   <section id="how-it-works" class="formula how-it-works">
     <h2>How it works</h2>
     <ol class="formula-principles">
       <li><span aria-hidden="true">1</span><div><strong>Get a signal via WhatsApp</strong><p>See the stock or ETF, buy or sell, price, date and time.</p></div></li>
-      <li><span aria-hidden="true">2</span><div><strong>Choose whether to act</strong><p>Nothing is bought or sold automatically.</p></div></li>
+      <li><span aria-hidden="true">2</span><div><strong>You decide whether to act</strong><p>Nothing is bought or sold automatically.</p></div></li>
       <li><span aria-hidden="true">3</span><div><strong>You place orders with your own broker</strong><p>You never have to transfer money to us to buy or sell.</p></div></li>
     </ol>
     <div class="founder-credit"><img src="dennis-kroon.png?v=preview-assets-1" alt="" width="68" height="68"><p><strong>Developed by Dennis Kroon</strong><br>Founder, Innovestor<br><a class="faq-link" href="#about">Read my story</a></p></div>
@@ -179,6 +204,23 @@
       <div class="performance-chart-labels"><div><strong>S&amp;P 500</strong><span>Dollar-cost averaging</span><span>S&amp;P 500 index fund</span></div><div><strong>Our strategy</strong><span>Buy &amp; sell with signals</span><span>Rotate S&amp;P 500 sectors</span></div></div>
       </div>
     </div>
+    <div class="money-demo">
+      <h3>Try your own numbers</h3>
+      <div class="demo-range" role="group" aria-label="Investment period">
+        <button type="button" aria-pressed="true" id="demo-short">Through Dec <span id="demo-year"></span></button>
+        <button type="button" aria-pressed="false" id="demo-long">30 years</button>
+      </div>
+      <p id="demo-assumption"></p>
+      <div class="money-fields">
+        <label>Start month<select id="demo-month"></select></label>
+        <label>Starting balance (€)<input id="demo-balance" type="number" min="0" max="100000000" step="any" inputmode="decimal" value="0"></label>
+        <label>Monthly deposit (€)<input id="demo-deposit" type="number" min="0" max="100000000" step="any" inputmode="decimal" value="500"></label>
+      </div>
+      <svg id="growth-chart" role="img" aria-label="Illustrative investment balances in euros"></svg>
+      <div class="growth-date" id="growth-date"></div>
+      <div id="demo-results" aria-live="polite" aria-atomic="true"></div>
+      <p>Deposits start in the month you choose and earn returns from the start of each month. No additional fees, taxes, inflation or currency adjustments.</p>
+    </div>
     <details class="method" id="sector-backtest">
       <summary>* How we calculate returns</summary>
       <p>The 2025 and 2026 S&amp;P 500 comparison figures are placeholders awaiting verification. The 2026 full-year figures and monthly chart are illustrative. The available sector ETF backtest covers January through September 2026; a matched full-year S&amp;P 500 index-fund comparison has not yet been calculated.</p>
@@ -193,7 +235,7 @@
   </section>
   <section id="formula" class="formula">
     <h2>The signal formula</h2>
-    <p>A passive S&amp;P 500 fund invests across all 11 sectors, weighted by company size, and is rebalanced once every three months. Our active strategy checks prices every minute, looking to buy S&amp;P 500 sector ETFs when prices are low and sell after a sharp rise.</p>
+    <p>A passive S&amp;P 500 fund invests across all 11 sectors, giving more weight to larger companies. Our active strategy scans the market every minute and looks to buy S&amp;P 500 sector ETFs when prices are low and sell after a sharp rise.</p>
     <div class="formula-example journey-example">
       <div class="journey-summary" aria-label="Signal strategy return compared with monthly buy and hold">
         <strong><span data-sector-multiple>2.5×</span> return<a class="performance-note-link" href="#sector-backtest" aria-label="See the sector ETF backtest behind this comparison">*</a></strong>
@@ -205,7 +247,7 @@
         <div class="journey-panel">
           <div class="journey-card-heading"><span class="journey-approach">Benchmark</span><h3 class="journey-card-title">Dollar-cost averaging</h3><span class="journey-card-scope">S&amp;P 500 index fund</span></div>
           <strong><span class="journey-step" aria-hidden="true">1</span>Buy an S&amp;P 500 fund</strong>
-          <span class="journey-method"><span>Stocks market-cap weighted.</span><span>Rebalanced every 3 months.</span></span>
+          <span class="journey-method"><span>Stocks market-cap weighted.</span><span>Weights shift with prices.</span></span>
           <div class="journey-universe journey-whole" role="img" aria-label="S&amp;P 500 as one investment"><strong>S&amp;P 500</strong></div>
           <span class="journey-chart-title"><span class="journey-step" aria-hidden="true">2</span>Dollar-cost averaging</span>
           <p class="journey-description"><span>Add equal cash monthly.</span><span>Buy on first trading day &amp; hold.</span></p>
@@ -260,6 +302,7 @@
       <article class="signal-plan">
         <h3>Free</h3>
         <p class="signal-plan-price"><strong>€0</strong> / month</p>
+        <p class="plan-purpose">Discover investment opportunities.</p>
         <ul class="plan-features">
           <li><span class="plan-included" aria-label="Included">✓</span> Buy signals</li>
           <li><span class="plan-excluded" aria-label="Not included">×</span> Sell signals</li>
@@ -267,10 +310,12 @@
           <li><span class="plan-excluded" aria-label="Not included">×</span> Private members community</li>
         </ul>
         <button class="plan-action plan-whatsapp" id="alert-example" type="button">Start free <span aria-hidden="true">↗</span></button>
+        <p class="plan-note">You can leave the community any time.</p>
       </article>
-      <article class="signal-plan">
+      <article class="signal-plan paid-plan">
         <h3>Member</h3>
         <p class="signal-plan-price"><strong>€9</strong> / month</p>
+        <p class="plan-purpose">Follow the full strategy.</p>
         <ul class="plan-features">
           <li><span class="plan-included" aria-label="Included">✓</span> Buy signals</li>
           <li><span class="plan-included" aria-label="Included">✓</span> Sell signals</li>
@@ -278,6 +323,7 @@
           <li><span class="plan-included" aria-label="Included">✓</span> Private members community</li>
         </ul>
         <button class="plan-action plan-member" type="button" data-account>Become a member ↗</button>
+        <p class="plan-note">You can cancel any time.</p>
       </article>
     </div>
   </section>

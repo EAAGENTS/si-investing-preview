@@ -534,6 +534,7 @@ function selectPerformancePeriod(period, strategyReturn, benchmarkReturn, button
   multipleLabel.setAttribute('y', (top + bottom) / 2 - 3);
   multipleLabel.setAttribute('aria-label', multiple + ' times return');
   multipleLabel.querySelector('tspan').textContent = multiple + '×';
+  updateMoneyDemo(period, series);
   renderPerformanceMonths(series, Number(period.slice(0, 4)));
 }
 
@@ -577,4 +578,326 @@ function renderPerformanceMonths(series, year) {
   }
 }
 
+const demoMonth = document.querySelector('#demo-month');
+const demoBalance = document.querySelector('#demo-balance');
+const demoDeposit = document.querySelector('#demo-deposit');
+const demoResults = document.querySelector('#demo-results');
+const euros = new Intl.NumberFormat('en-IE', {style: 'currency', currency: 'EUR'});
+for (let month = 0; month < 12; month++) {
+  demoMonth.add(new Option(monthNames.format(new Date(Date.UTC(2026, month, 1))), month));
+}
+
+// Convert cumulative chart points to month-to-month growth before applying cash flows.
+function projectedPath(points, start, months, balance, deposit) {
+  const path = [balance];
+  for (let offset = 0; offset < months; offset++) {
+    const month = (start + offset) % 12;
+    const previous = month ? 100 + points[month - 1].value : 100;
+    balance = (balance + deposit) * (100 + points[month].value) / previous;
+    path.push(balance);
+  }
+  return path;
+}
+
+const growthChart = document.querySelector('#growth-chart');
+const growthDate = document.querySelector('#growth-date');
+const compactEuro = new Intl.NumberFormat('en-IE', {
+  style: 'currency', currency: 'EUR', notation: 'compact', maximumSignificantDigits: 3
+});
+let growthData;
+
+function drawGrowth() {
+  if (!growthData) return;
+  const { paths, start, period, months } = growthData;
+  growthChart.hidden = false;
+  const width = growthChart.clientWidth;
+  if (!width) return;
+  const bottom = width < 420 ? 169 : 202;
+  const left = 60, right = width - 10;
+  const peak = Math.max(1, ...paths.flat());
+  const unit = 10 ** Math.floor(Math.log10(peak / 4));
+  const step = Math.ceil(peak / 4 / unit) * unit;
+  const x = i => left + (right - left) * i / months;
+  const y = amount => bottom - (bottom - 14) * amount / (4 * step);
+  growthChart.setAttribute('viewBox', '0 0 ' + width + ' ' + (bottom + 30));
+  growthChart.replaceChildren();
+  function add(tag, attrs, text) {
+    const node = document.createElementNS(growthChart.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (text) node.textContent = text;
+    growthChart.append(node);
+    return node;
+  }
+  for (let k = 0; k <= 4; k++) {
+    const pos = y(k * step);
+    add('line', {x1:left, x2:right, y1:pos, y2:pos, stroke:'var(--line)'});
+    add('text', {x:left - 7, y:pos + 4, 'text-anchor':'end'}, compactEuro.format(k * step));
+  }
+  const long = months === 360;
+  const ticks = Math.min(months, width < 420 ? 3 : 6);
+  for (let k = 0; k <= ticks; k++) {
+    const i = Math.round(k * months / ticks);
+    const label = !i ? 'Start' : long ? 'Yr ' + i / 12 : demoMonth.options[start + i - 1].text.slice(0,3);
+    add('text', {x:x(i), y:bottom + 21, 'text-anchor': !i ? 'start' : i === months ? 'end' : 'middle'}, label);
+  }
+  const colors = ['var(--green)', '#cbd0df', 'var(--accent)'];
+  const names = ['Total contributed', 'S&P 500', 'Our strategy'];
+  demoResults.replaceChildren();
+  const values = paths.map((path, j) => {
+    add('polyline', {points:path.map((amount,i)=>x(i)+','+y(amount)).join(' '),
+      fill:'none', stroke:colors[j], 'stroke-width':j ? 2 : 1.5,
+      'stroke-linejoin':'round', 'stroke-dasharray':j ? 'none' : '4 4'});
+    const row = document.createElement('div');
+    row.style.setProperty('--series', colors[j]);
+    const value = document.createElement('strong');
+    row.append(names[j],value);
+    demoResults.append(row);
+    return value;
+  });
+  const guide = add('line', {y1:10, y2:bottom, stroke:'#aaa5bf', 'stroke-dasharray':'3 4'});
+  const markers = colors.map(fill=>add('circle',{fill,r:3.5}));
+  function showPoint(i) {
+    guide.setAttribute('x1',x(i));
+    guide.setAttribute('x2',x(i));
+    guide.setAttribute('opacity',i===months ? 0 : .6);
+    growthDate.textContent = !i ? 'Starting balance' : long
+      ? 'After ' + Math.floor(i/12) + ' years' + (i%12 ? ' · ' + (i%12) + ' months' : '')
+      : 'End of ' + demoMonth.options[start+i-1].text + ' ' + period;
+    paths.forEach((path,j)=>{
+      markers[j].setAttribute('cx',x(i));
+      markers[j].setAttribute('cy',y(path[i]));
+      values[j].textContent=euros.format(path[i]);
+    });
+  }
+  growthChart.onpointerdown = growthChart.onpointermove = event => {
+    const rect = growthChart.getBoundingClientRect();
+    const pos = (event.clientX - rect.left) * width / rect.width;
+    showPoint(Math.max(0,Math.min(months,Math.round((pos-left)*months/(right-left)))));
+  };
+  growthChart.onpointerleave = growthChart.onpointercancel = () => showPoint(months);
+  showPoint(months);
+}
+let lastGrowthWidth;
+new ResizeObserver(([entry]) => {
+  if (lastGrowthWidth === entry.contentRect.width) return;
+  lastGrowthWidth = entry.contentRect.width;
+  drawGrowth();
+}).observe(growthChart);
+
+const shortRange = document.querySelector('#demo-short');
+const longRange = document.querySelector('#demo-long');
+function updateMoneyDemo(period, series) {
+  document.querySelector('#demo-year').textContent = period;
+  const [fundRate, strategyRate] = series.map(points => points.at(-1).value.toFixed(1) + '%');
+  function calculate() {
+    const long = longRange.getAttribute('aria-pressed') === 'true';
+    document.querySelector('#demo-assumption').textContent = long
+      ? 'What if the illustrative ' + period + ' chart repeated for 30 years? This assumes ' + fundRate + ' for the S&P 500 and ' + strategyRate + ' for our strategy every year. Actual returns vary and can be negative. This is not a forecast.'
+      : 'See how your money would change using the illustrative monthly returns in the ' + period + ' chart above.';
+    if ([demoBalance, demoDeposit].some(field => !field.value || !field.validity.valid)) {
+      growthData = null;
+      growthChart.replaceChildren();
+      growthChart.hidden = true;
+      growthDate.textContent = '';
+      demoResults.textContent = 'Enter amounts from €0 to €100,000,000.';
+      return;
+    }
+    const start = demoMonth.selectedIndex;
+    const balance = demoBalance.valueAsNumber;
+    const deposit = demoDeposit.valueAsNumber;
+    const months = long ? 360 : 12 - start;
+    const contributions = Array.from({length: months + 1}, (_, i) => balance + i * deposit);
+    const paths = series.map(points => projectedPath(points, start, months, balance, deposit));
+    growthData = { paths: [contributions, ...paths], start, period, months };
+    drawGrowth();
+  }
+  for (const button of [shortRange, longRange]) {
+    button.onclick = () => {
+      shortRange.setAttribute('aria-pressed', String(button === shortRange));
+      longRange.setAttribute('aria-pressed', String(button === longRange));
+      calculate();
+    };
+  }
+  for (const field of [demoMonth, demoBalance, demoDeposit]) field.oninput = calculate;
+  calculate();
+}
+
 performanceBody.querySelector('.performance-period').click();
+
+// Illustrative trades only. Rank by the price change between entry and exit.
+const examples = [
+  ['XLK','2026-04-06',80,'2026-10-06',100,[80,84,82,86,85,90,94,91,96,100]],
+  ['XLE','2026-06-15',75,'2026-11-12',88.5,[75,74,78,81,79,84,82,85,88.5]],
+  ['XLV','2026-08-03',125,'2026-12-01',140,[125,128,124,129,133,132,137,140]]
+].map(([ticker, entry, buy, exit, sell, prices]) => ({
+  ticker, entry, buy, exit, sell, prices,
+  days: (Date.parse(exit) - Date.parse(entry)) / 86400000,
+  gain: sell / buy - 1
+})).sort((a,b) => b.gain - a.gain).slice(0,3);
+
+const closedTable = document.querySelector('.closed-table tbody');
+const tradePlot = document.querySelector('.closed-chart svg');
+const pct = n => (n > 0 ? '+' : '') + (100*n).toFixed(1) + '%';
+const annualizedGain = trade => (1 + trade.gain) ** (365 / trade.days) - 1;
+const dayMs = 86400000;
+function monthsBefore(ms, count) {
+  const d = new Date(ms);
+  const end = Date.UTC(d.getUTCFullYear(), d.getUTCMonth()-count+1, 0);
+  return end - Math.max(0, new Date(end).getUTCDate()-d.getUTCDate()) * dayMs;
+}
+
+// Synthetic weekday samples for the preview. Replace with exchange closes when connected.
+function tradeHistory(trade) {
+  const entry = Date.parse(trade.entry), exit = Date.parse(trade.exit);
+  const end = exit;
+  const start = Math.min(monthsBefore(end,12), monthsBefore(entry,3));
+  const anchors = [[start,trade.buy*1.08],[start+(entry-start)*.7,trade.buy*1.14],
+    ...trade.prices.map((price,i)=>[entry+(exit-entry)*i/(trade.prices.length-1),price])];
+  let segment=1, seed=trade.days, noise=0;
+  const data=[];
+  for(let date=start;date<=end;date+=dayMs) {
+    if([0,6].includes(new Date(date).getUTCDay())) continue;
+    while(date>anchors[segment][0]) segment++;
+    const [a,p]=anchors[segment-1], [b,q]=anchors[segment];
+    const f=(date-a)/(b-a);
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    noise=noise*.88+(seed/4294967296-.5)*.032;
+    data.push({date,price:(p+(q-p)*f)*(1+noise*Math.sin(Math.PI*f))});
+  }
+  return {start,end,entry,exit,data};
+}
+
+let activeTrade;
+function drawTrade() {
+  const width=tradePlot.clientWidth;
+  if (!width || !activeTrade) return;
+  const {start,end,entry,exit,data}=tradeHistory(activeTrade);
+  const prices=data.map(d=>d.price);
+  const left=10,right=width-43,bottom=width<420?188:222;
+  const low=Math.floor(Math.min(...prices)), step=Math.ceil((Math.max(...prices)-low)/4)||1;
+  const x=date=>left+(date-start)/(end-start)*(right-left);
+  const y=price=>bottom-(price-low)/(step*4)*(bottom-56);
+  const monthLabel=ms=>signalTableDate.format(new Date(ms)).split(' ').slice(1).join(' ');
+  document.querySelector('#closed-period').textContent=monthLabel(start)+' – '+monthLabel(end);
+  tradePlot.setAttribute('viewBox','0 0 '+width+' '+(bottom+32));
+  tradePlot.replaceChildren();
+  function add(tag,attrs,label) {
+    const node=document.createElementNS(tradePlot.namespaceURI,tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    if(label) node.textContent=label;
+    tradePlot.append(node);
+    return node;
+  }
+  const shade=add('rect',{y:45,height:bottom-45,fill:'#c0aaff22',width:0});
+  for(let i=0;i<5;i++){
+    const price=low+step*i;
+    add('line',{x1:left,x2:right,y1:y(price),y2:y(price),stroke:'var(--line)'});
+    add('text',{x:right+6,y:y(price)+4,fill:'#bac0d2'},'$'+price);
+  }
+  const intervals=Math.max(2,Math.min(12,Math.floor((right-left)/66)));
+  for(let i=0;i<=intervals;i++){
+    const date=start+(end-start)*i/intervals;
+    add('text',{x:x(date),y:bottom+21,fill:'#bac0d2','text-anchor':i===0?'start':i===intervals?'end':'middle'},monthLabel(date));
+  }
+  add('polyline',{points:data.map(d=>x(d.date)+','+y(d.price)).join(' '),fill:'none',stroke:'#cbd0df','stroke-width':1.5});
+  add('polyline',{points:data.filter(d=>d.date>=entry&&d.date<=exit).map(d=>x(d.date)+','+y(d.price)).join(' '),fill:'none',stroke:'var(--accent)','stroke-width':2});
+  const {days,gain}=activeTrade;
+  const caption=pct(gain)+' in '+days+(days===1?' day':' days');
+  const label=add('text',{y:13,fill:'var(--text)','font-weight':650,'text-anchor':'middle'},caption);
+  const labelWidth=label.getComputedTextLength();
+  const buyX=x(entry),sellX=x(exit);
+  // Keep the arrow proportional unless the caption needs a standalone key.
+  const compact=sellX-buyX < labelWidth+14;
+  const center=compact ? width/2 : (buyX+sellX)/2;
+  const half=Math.min(width/2-24,labelWidth/2+12);
+  const from=compact ? center-half : buyX;
+  const to=compact ? center+half : sellX;
+  label.setAttribute('x',center);
+  add('path',{d:'M'+from+' 22H'+to+'m-6 -4l6 4-6 4',fill:'none',stroke:'var(--accent)',
+    'stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round'});
+  for(const [name,date,price,color,pos] of [['Buy',entry,activeTrade.buy,'var(--green)',from],['Sell',exit,activeTrade.sell,'#ffabb5',to]]){
+    add('line',{x1:x(date),x2:x(date),y1:46,y2:y(price),stroke:color,'stroke-dasharray':'3 4'});
+    add('text',{x:pos,y:39,fill:color,'font-weight':700,'text-anchor':'middle'},name);
+    add('circle',{cx:x(date),cy:y(price),r:4.5,fill:color});
+  }
+  const marker=add('circle',{r:4,fill:'white',stroke:'#443561'});
+  const readout=document.querySelector('#closed-readout');
+  let index=data.length-1;
+  function clear(){
+    shade.setAttribute('width',0);
+    marker.setAttribute('visibility','hidden');
+    readout.textContent='Buy $'+activeTrade.buy.toFixed(2)+' · Sell $'+activeTrade.sell.toFixed(2);
+  }
+  function showDay(i){
+    index=Math.max(0,Math.min(i,data.length-1));
+    const {date,price}=data[index],d=new Date(date);
+    const from=Math.max(start,Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1));
+    const to=Math.min(end,Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1));
+    shade.setAttribute('x',x(from));
+    shade.setAttribute('width',x(to)-x(from));
+    marker.setAttribute('cx',x(date));
+    marker.setAttribute('cy',y(price));
+    marker.setAttribute('visibility','visible');
+    readout.textContent=signalDate.format(d)+' · $'+price.toFixed(2);
+  }
+  tradePlot.onpointermove=tradePlot.onpointerdown=e=>{
+    const rect=tradePlot.getBoundingClientRect();
+    const px=(e.clientX-rect.left)*width/rect.width;
+    showDay(data.reduce((best,d,i)=>Math.abs(x(d.date)-px)<Math.abs(x(data[best].date)-px)?i:best,0));
+  };
+  tradePlot.onpointerleave=tradePlot.onpointercancel=tradePlot.onblur=clear;
+  tradePlot.onkeydown=e=>{
+    if(e.key==='Escape') clear();
+    if(['ArrowLeft','ArrowRight'].includes(e.key)){
+      e.preventDefault();
+      showDay(index+(e.key==='ArrowLeft'?-1:1));
+    }
+  };
+  clear();
+}
+new ResizeObserver(drawTrade).observe(tradePlot);
+function displayTrade(trade) {
+  const {ticker, days, gain} = trade;
+  closedTable.querySelectorAll('button').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.textContent === ticker)));
+  document.querySelector('#closed-title').textContent = ticker + ' · ' + signals.find(s=>s.ticker===ticker).name;
+  document.querySelector('#annual-example').textContent = ticker + ' · ' + pct(gain) + ' over ' + days +
+    (days===1?' calendar day':' calendar days') + ' annualizes to ' + pct(annualizedGain(trade)) + '.';
+  activeTrade = trade;
+  drawTrade();
+}
+for (const trade of examples) {
+  const row = closedTable.insertRow();
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = trade.ticker;
+  const name = document.createElement('small');
+  name.textContent = signals.find(s=>s.ticker===trade.ticker).name;
+  row.insertCell().append(button,name);
+  for (const [price, date] of [[trade.buy,trade.entry],[trade.sell,trade.exit]]) {
+    const cell = row.insertCell();
+    const time = document.createElement('time');
+    time.dateTime = date;
+    time.textContent = signalTableDate.format(new Date(date));
+    cell.append('$' + price.toFixed(2),time);
+  }
+  row.insertCell().textContent = trade.days;
+  row.insertCell().textContent = pct(trade.gain);
+  row.insertCell().textContent = pct(annualizedGain(trade));
+  ['ETF','Buy','Sell','Days invested','Return','Annualized'].forEach((label,i)=>{
+    if(i) row.cells[i].dataset.label=label;
+  });
+  row.onclick = () => displayTrade(trade);
+}
+displayTrade(examples[0]);
+const tradeSwitch = document.querySelectorAll('.trade-switch button');
+for (const choice of tradeSwitch) {
+  choice.onclick = () => {
+    rotationPaused = true;
+    for (const button of tradeSwitch) {
+      button.setAttribute('aria-pressed', String(button === choice));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== choice;
+    }
+    if (!document.querySelector('#recent-view').hidden) render();
+  };
+}
