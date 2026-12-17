@@ -780,6 +780,9 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 #sample-performance {
   margin-bottom: 28px;
 }
+.signals-intro {
+  margin-bottom: 28px;
+}
 @media (hover: hover) {
   #performance-rows tr:not(:has(.performance-period[aria-pressed="true"])):hover {
     background: #262236;
