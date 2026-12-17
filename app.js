@@ -1030,7 +1030,7 @@ function showPreview(viewId) {
   document.querySelector('#' + viewId + ' .table-wrap').prepend(sharedFilters);
   render();
 }
-showPreview('trades-view');
+showPreview('recent-view');
 const tradeSwitch = document.querySelectorAll('.trade-switch button');
 for (const choice of tradeSwitch) {
   choice.onclick = () => {

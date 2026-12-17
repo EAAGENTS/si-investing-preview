@@ -5,7 +5,7 @@
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
 <link rel="stylesheet" href="style.css?v=join-preview-2">
-<script src="app.js?v=join-preview-2" defer></script>
+<script src="app.js?v=latest-signals-first" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -50,18 +50,18 @@
     </div>
   </section>
   <section id="signalen">
-    <div class="section-head"><h2>Signal preview</h2></div>
-    <p class="signals-intro">See examples of buy and sell signals our members received via WhatsApp.</p>
+    <div class="section-head"><h2>Latest signals</h2></div>
+    <p class="signals-intro">See buy and sell signals our members received via WhatsApp.</p>
     <div class="demo-range trade-switch" role="group" aria-label="Signal view">
-      <button type="button" aria-controls="trades-view" aria-pressed="true">
+      <button type="button" aria-controls="recent-view" aria-pressed="true">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="var(--green)"><path d="M14 1.8a.85.85 0 0 1 1.48.76L13.9 9h6a.85.85 0 0 1 .64 1.41L10 22.2a.85.85 0 0 1-1.46-.79L10.1 15h-6a.85.85 0 0 1-.64-1.41Z"/></svg>Latest signals</button>
+      <button type="button" aria-controls="trades-view" aria-pressed="false">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#e8c879" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7 5H2.5q0 7 6.5 7m8-7h4.5q0 7-6.5 7M12 15v3q0 2-3 3h6q-3-1-3-3M8 21h8"/>
           <path d="M6.5 3h11v5c0 4-2.8 7-5.5 7s-5.5-3-5.5-7Z" fill="#e8c879" fill-opacity=".2"/>
         </svg>Top trades</button>
-      <button type="button" aria-controls="recent-view" aria-pressed="false">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="var(--green)"><path d="M14 1.8a.85.85 0 0 1 1.48.76L13.9 9h6a.85.85 0 0 1 .64 1.41L10 22.2a.85.85 0 0 1-1.46-.79L10.1 15h-6a.85.85 0 0 1-.64-1.41Z"/></svg>Latest signals</button>
     </div>
-    <div id="recent-view" hidden>
+    <div id="recent-view">
     <div class="table-wrap signal-panel">
     <div class="signal-filters">
     <label class="sr" for="signal-search">Search by ticker, company or ETF</label>
@@ -142,7 +142,7 @@
       <div class="signal-chart-plot"><canvas id="signal-history-chart" class="signal-history-chart" role="img"></canvas><span id="signal-pulse" aria-hidden="true" hidden></span><span id="signal-hover-marker" aria-hidden="true" hidden></span></div>
     </div>
     </div>
-    <div id="trades-view">
+    <div id="trades-view" hidden>
       <div class="table-wrap">
         <table class="closed-table" aria-label="Top illustrative completed trades by return">
           <thead><tr><th>Stock / ETF</th><th>Buy</th><th>Sell</th><th>Days<br>invested</th><th>Return</th><th>Annualized<br>return</th></tr></thead>
