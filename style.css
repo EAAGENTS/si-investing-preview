@@ -1652,3 +1652,76 @@ main > section[id] > p,
 .input-unit.prefix > span { color:var(--text); }
 .money-fields .input-unit.prefix input { padding-left:21px; }
 .input-unit.suffix > span { right:auto; color:var(--text); }
+
+#growth-difference:not(:empty) { font-size:clamp(.72rem, 2.8vw, .9rem); line-height:1.35; }
+/* Keep both preview cards the same height when switching tabs. */
+#signalen .closed-chart, #signalen .signal-chart-panel { height:340px; box-sizing:border-box; }
+#signalen .closed-chart { display:flex; flex-direction:column; }
+#signalen .closed-chart[hidden] { display:none; }
+#signalen .closed-chart svg { flex:1; min-height:0; width:100%; }
+#signalen .signal-chart-panel { display:flex; flex-direction:column; }
+#signalen .signal-chart-panel[hidden] { display:none; }
+#signalen .signal-chart-plot { flex:1; min-height:0; }
+#signalen .signal-chart-plot .signal-history-chart { height:100%; }
+@media (min-width:720px) and (max-height:1260px) {
+  #signalen .closed-chart, #signalen .signal-chart-panel { height:clamp(235px, 30vh, 300px); }
+}
+/* Place both input groups on one row for the long-term estimate on desktop. */
+@media (min-width:720px) {
+  .money-demo:has(#demo-long[aria-pressed="true"]) { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); column-gap:8px; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) > :not(.money-fields):not(#rate-panel) { grid-column:1 / -1; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) > .money-fields:not(.rate-fields) { grid-column:1 / 3; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) > #rate-panel { grid-column:3 / 6; margin:0; gap:8px; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) .money-fields label { min-width:0; font-size:.75rem; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) #rate-panel .rate-choice select { font-size:.72rem; }
+}
+@media (min-width:720px) {
+  .money-demo:has(#demo-long[aria-pressed="true"]) .money-fields label { display:flex; flex-direction:column; justify-content:space-between; }
+}
+@media (min-width:720px) {
+  .money-demo:has(#demo-long[aria-pressed="true"]) > .money-fields:not(.rate-fields) label { grid-column:auto; }
+}
+.money-demo:has(#demo-long[aria-pressed="true"]) .money-fields label:has(#demo-month:disabled),
+.money-demo:has(#demo-long[aria-pressed="true"]) .money-fields label:has(#demo-start-year:disabled) { display:none; }
+
+.calc-break { display:none; }
+@media (min-width:720px) {
+  .money-demo:has(#demo-long[aria-pressed="true"]) { grid-template-columns: minmax(0,1.8fr) minmax(0,3.2fr); }
+  .money-demo:has(#demo-long[aria-pressed="true"]) > .money-fields:not(.rate-fields) { grid-column:1; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) > #rate-panel { grid-column:2; grid-template-columns:minmax(0,1.55fr) repeat(2,minmax(0,1fr)); }
+  .money-demo:has(#demo-long[aria-pressed="true"]) .money-fields label { font-size:.82rem; display:block; line-height:1.2; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) .money-fields label > .input-unit, .money-demo:has(#demo-long[aria-pressed="true"]) .rate-choice select { margin-top:5px; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) .money-fields label { display:flex; flex-direction:column; justify-content:space-between; min-height:78px; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) .calc-break { display:block; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) #rate-panel .rate-choice select { font-size:.82rem; }
+}
+
+@media (min-width:720px) {
+  .money-demo:has(#demo-long[aria-pressed="true"]) > .money-fields:not(.rate-fields) { grid-template-columns:repeat(2,minmax(0,1.05fr)); }
+  .money-demo:has(#demo-long[aria-pressed="true"]) > #rate-panel { grid-template-columns:minmax(0,1.9fr) repeat(2,minmax(0,.82fr)); }
+}
+
+@media (min-width:720px) {
+  .money-demo:has(#demo-long[aria-pressed="true"]) #rate-panel label:not(.rate-choice) { padding-top:1.2em; }
+}
+/* Keep calculator labels on a common line when all five fields fit. */
+@media (min-width:720px) {
+  .money-demo:has(#demo-long[aria-pressed="true"]) .calc-break { display:none; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) .money-fields label { min-height:0; font-size:clamp(.63rem, .85vw, .75rem); line-height:1.25; white-space:nowrap; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) #rate-panel .rate-choice { font-size:clamp(.63rem, .85vw, .75rem); }
+  .money-demo:has(#demo-long[aria-pressed="true"]) .money-fields label > .input-unit,
+  .money-demo:has(#demo-long[aria-pressed="true"]) #rate-panel .rate-choice select { margin-top:5px; }
+}
+.input-unit > span { top:5px; bottom:0; transform:none; display:flex; align-items:center; font:inherit; font-size:1rem; line-height:normal; }
+
+/* Shared label and input alignment for both calculator views. */
+.money-demo .input-unit { margin-top:0 !important; }
+.money-demo .input-unit > span { top:5px; bottom:0; }
+.money-demo .input-unit.prefix > span { left:8px; }
+.money-demo .input-unit.prefix input { padding-left:20px; }
+@media (min-width:720px) {
+  .money-demo .money-fields label { font-size:clamp(.63rem, .85vw, .75rem); line-height:1.25; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) #rate-panel label:not(.rate-choice) { padding-top:0; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) .money-fields label { display:block; }
+  .money-demo:has(#demo-long[aria-pressed="true"]) .money-fields label > .input-unit { margin-top:0 !important; }
+}

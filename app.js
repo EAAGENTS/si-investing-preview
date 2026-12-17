@@ -682,11 +682,9 @@ function drawGrowth() {
   let currentMonth = months;
   function showPoint(i) {
     currentMonth = i;
-    const difference = Math.round(paths[2][i]) - Math.round(paths[1][i]);
-    const timeLabel = !i ? 'At the start' : long ? 'After ' + [Math.floor(i/12), i%12].map((n,j) => n ? n + (j ? ' month' : ' year') + (n === 1 ? '' : 's') : '').filter(Boolean).join(' · ') : 'By ' + dates[i-1];
-    growthDifference.textContent = timeLabel + ', ' + (difference
-      ? euros.format(Math.abs(difference)) + (difference > 0 ? ' more' : ' less') + ' with our strategy than the S&P 500.'
-      : 'both balances are equal.');
+    const duration = [Math.floor(i/12), i%12].map((n,j) => n ? n + (j ? ' month' : ' year') + (n === 1 ? '' : 's') : '').filter(Boolean).join(' ');
+    const when = !i ? 'at the start' : long ? 'after ' + duration : 'by ' + dates[i-1];
+    growthDifference.textContent = euros.format(paths[2][i]) + ' with our strategy ' + when + '.';
     guide.setAttribute('x1',x(i));
     guide.setAttribute('x2',x(i));
     guide.setAttribute('opacity',i===months ? 0 : .6);
@@ -743,12 +741,13 @@ function updateMoneyDemo(period, series) {
     const long = longRange.getAttribute('aria-pressed') === 'true';
     demoMonth.disabled = demoYear.disabled = long;
     document.querySelector('#rate-panel').hidden = !long;
-    document.querySelector('#demo-assumption').textContent = long
-      ? 'Explore 30 years using assumed annual returns. Figures are illustrative. Future returns may vary.'
-      : 'See how both approaches might have grown through the latest completed month using illustrative monthly returns. These figures are placeholders.';
     for (const field of rateFields) {
       const marker = field.parentElement.querySelector('span');
-      marker.style.left = `min(calc(8px + ${Math.max(1, field.value.length)}ch + 2px), calc(100% - 19px))`;
+      const context = document.createElement('canvas').getContext('2d');
+      const style = getComputedStyle(field);
+      context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const displayed = field.value.replace('.', new Intl.NumberFormat().format(1.1).replace(/\d/g, ''));
+      marker.style.left = `min(${8 + context.measureText(displayed || '0').width + 1}px, calc(100% - 19px))`;
     }
     const invalidRate = long && rateFields.some(field => !field.value || !field.validity.valid);
     if (invalidRate || [demoBalance, demoDeposit].some(field => !field.value || !field.validity.valid)) {
@@ -864,6 +863,7 @@ function drawTrade() {
   const y=price=>bottom-(price-low)/(step*4)*(bottom-66);
   const monthLabel=ms=>signalTableDate.format(new Date(ms)).split(' ').slice(1).join(' ');
   tradePlot.setAttribute('viewBox','0 0 '+width+' '+(bottom+32));
+  tradePlot.setAttribute('preserveAspectRatio','none');
   tradePlot.replaceChildren();
   function add(tag,attrs,label) {
     const node=document.createElementNS(tradePlot.namespaceURI,tag);

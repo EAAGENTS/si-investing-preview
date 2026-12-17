@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=calculator-publish-1">
-<script src="app.js?v=calculator-publish-1" defer></script>
+<link rel="stylesheet" href="style.css?v=calculator-align-units-1">
+<script src="app.js?v=calculator-align-units-1" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -51,7 +51,7 @@
   </section>
   <section id="signalen">
     <div class="section-head"><h2>Signal preview</h2></div>
-    <p class="signals-intro">See examples of the buy and sell signals members receive via WhatsApp.</p>
+    <p class="signals-intro">See examples of buy and sell signals our members received via WhatsApp.</p>
     <div class="demo-range trade-switch" role="group" aria-label="Signal view">
       <button type="button" aria-controls="trades-view" aria-pressed="true">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#e8c879" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -212,17 +212,16 @@
         <button type="button" aria-pressed="true" id="demo-long">Estimate next 30 years</button>
         <button type="button" aria-pressed="false" id="demo-short">If you had already invested</button>
       </div>
-      <p id="demo-assumption"></p>
       <div class="money-fields">
         <label>Start year<select id="demo-start-year"><option>2025</option><option>2026</option></select></label>
         <label>Start month<select id="demo-month"></select></label>
-        <label>Starting balance (€)<span class="input-unit prefix"><span aria-hidden="true">€</span><input id="demo-balance" type="number" min="0" max="100000000" step="any" inputmode="decimal" value="0"></span></label>
-        <label>Monthly deposit (€)<span class="input-unit prefix"><span aria-hidden="true">€</span><input id="demo-deposit" type="number" min="0" max="100000000" step="any" inputmode="decimal" value="500"></span></label>
+        <label>Starting<br class="calc-break"> balance<span class="input-unit prefix"><span aria-hidden="true">€</span><input id="demo-balance" type="number" min="0" max="100000000" step="any" inputmode="decimal" value="0"></span></label>
+        <label>Monthly<br class="calc-break"> deposit<span class="input-unit prefix"><span aria-hidden="true">€</span><input id="demo-deposit" type="number" min="0" max="100000000" step="any" inputmode="decimal" value="500"></span></label>
       </div>
       <div id="rate-panel" class="money-fields rate-fields" hidden>
-          <label class="rate-choice">Assumed annual returns<select id="rate-preset"><option value="average">2025–2026 average</option><option value="custom">Custom</option></select></label>
-          <label>S&amp;P 500 (%)<span class="input-unit suffix"><input type="number" step="any" min="-100" id="fund-rate"><span aria-hidden="true">%</span></span></label>
-          <label>Our strategy (%)<span class="input-unit suffix"><input type="number" step="any" min="-100" id="strategy-rate"><span aria-hidden="true">%</span></span></label>
+          <label class="rate-choice">Assumed<br class="calc-break"> annual returns<select id="rate-preset"><option value="average">2025–2026 average</option><option value="custom">Custom</option></select></label>
+          <label>S&amp;P 500<span class="input-unit suffix"><input type="number" step="any" min="-100" id="fund-rate"><span aria-hidden="true">%</span></span></label>
+          <label>Our strategy<span class="input-unit suffix"><input type="number" step="any" min="-100" id="strategy-rate"><span aria-hidden="true">%</span></span></label>
       </div>
       <p id="growth-difference" aria-live="polite"></p>
       <svg tabindex="0" id="growth-chart" role="img" aria-label="Illustrative investment balances in euros"></svg>
