@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=innovestor-1">
-<script src="app.js?v=signal-chart-icon-2" defer></script>
+<link rel="stylesheet" href="style.css?v=performance-methods-2">
+<script src="app.js?v=signal-type-1" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -57,6 +57,16 @@
     <label class="sr" for="signal-search">Search by ticker, company or ETF</label>
     <input id="signal-search" class="signal-search" type="search" placeholder="Search a ticker, company or ETF…" aria-label="Search a ticker, company or ETF">
     <div class="filter-menus">
+    <details class="filter-menu" name="signal-filters">
+      <summary>Type</summary>
+      <div class="filter-popover">
+        <button type="button" class="filter-all" data-all="type" aria-label="Toggle all instrument types">Clear all</button>
+        <div class="type-filter" role="group" aria-label="Filter signals by instrument type">
+          <button type="button" class="sector-chip" data-type="ETF" aria-pressed="true">ETFs</button>
+          <button type="button" class="sector-chip" data-type="Stock" aria-pressed="true">Stocks</button>
+        </div>
+      </div>
+    </details>
     <details class="filter-menu" name="signal-filters">
       <summary>Sectors</summary>
       <div class="filter-popover">
@@ -115,7 +125,7 @@
             <tr><td>AAPL<small>Apple</small></td><td><span class="tag sell">Sell</span></td><td>$250.00</td><td>9 Dec 26</td><td>11:35</td></tr>
           </tbody>
         </table>
-        <div class="locked-action"><a href="#plans" class="primary">Unlock all signals →</a></div>
+        <div class="locked-action"><a href="#plans" class="primary"><svg class="unlock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 10V7a4 4 0 0 1 7.7-1.5M7 10h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/><path d="M12 14v3"/><path d="m18 4 1-2m1 5 2-1"/></svg> Unlock all signals →</a></div>
       </div>
     </div>
     <div id="signal-chart-panel" class="signal-chart-panel" tabindex="-1" aria-labelledby="signal-chart-title" hidden>
@@ -138,7 +148,8 @@
     <div class="section-head">
       <h2>Signal performance</h2>
     </div>
-    <p id="sample-performance">We aim for strong long-term returns. Our signal-based strategy portfolio outperformed monthly investing in an S&amp;P 500 fund in 2026 and 2025.<a class="performance-note-link" href="#sector-backtest" aria-label="How we calculate returns">*</a></p>
+    <p id="sample-performance">We aim for strong long-term returns while managing risk. Our signal-based strategy portfolio outperformed monthly investing in an S&amp;P 500 fund in 2026 and 2025.<a class="performance-note-link" href="#sector-backtest" aria-label="How we calculate returns">*</a></p>
+    <p class="performance-methods">Both approaches add the same amount each month. The S&amp;P 500 fund is bought on the first trading day and held, while our strategy uses signals to buy and sell S&amp;P 500 sector ETFs as opportunities change.</p>
     <div class="table-wrap performance-table-wrap">
       <table class="performance-table" aria-describedby="sample-performance">
         <thead><tr><th scope="col">Period</th><th scope="col">Our signal strategy return*</th><th scope="col">S&amp;P 500 return*</th><th scope="col">Multiple*</th></tr></thead>
@@ -147,7 +158,6 @@
     </div>
     <div class="formula-example comparison-visual">
       <div class="example-heading"><strong>Signals vs. S&amp;P 500</strong><span>Illustrative comparison · 2026</span></div>
-      <p class="comparison-subtitle">Both approaches add the same amount at the start of each month. The S&amp;P 500 fund is bought on the first trading day. The strategy uses signals to decide when to put the cash to work.</p>
       <div class="performance-timeline">
         <svg viewBox="0 -12 465 216" role="group" aria-label="Illustrative monthly return paths ending at 6.3% for the benchmark and 15.6% for the signal strategy">
           <g class="timeline-grid"><path d="M30 35.1H385 M30 79.65H385 M30 124.2H385 M30 168.75H385"/></g>
