@@ -81,7 +81,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 #signalen .locked-preview tr { position:relative; cursor:default; background:var(--card); }
 .locked-preview [aria-hidden="true"]:is(td,div) { filter:blur(4px); opacity:.5; user-select:none; pointer-events:none; }
 .locked-preview .locked-action { z-index:1; }
-.locked-action{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(24,26,35,.25)}
+.locked-action{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding-inline-start:10px;background:rgba(24,26,35,.25)}
 .locked-action .primary { margin:0; font-size:.9rem; gap:8px; padding:8px 12px; }
 .tag.sell{background:#3a2531;color:#ffabb5}
 .performance-note-link{color:inherit}
