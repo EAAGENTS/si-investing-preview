@@ -1639,7 +1639,7 @@ main > section[id] > p,
 #demo-results { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:4px 0 12px; }
 #demo-results div { display:flex; flex-wrap:wrap; padding:4px 0; gap:5px; font-size:.78rem; }
 #demo-results strong { flex-basis:100%; margin-left:14px; }
-@media (max-width:600px) { #rate-panel { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; } #rate-panel .rate-choice select { font-size:.7rem; padding-inline:4px; } #rate-panel label { font-size:.72rem; } #demo-results { gap:4px; } #demo-results div { font-size:.72rem; } }
+@media (max-width:600px) { #demo-results { gap:4px; } #demo-results div { font-size:.72rem; } }
 @media (min-width:900px) and (max-height:819px) {
   .money-demo { zoom:.77; }
 }
@@ -1647,9 +1647,15 @@ main > section[id] > p,
   .money-demo { zoom:.86; }
 }
 
-@media (min-width:601px) { .money-demo .money-fields:not(.rate-fields):has(#demo-month:disabled) { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:719px) {
+  .money-demo .money-fields:not(.rate-fields):has(#demo-month:disabled),
+  .money-demo #rate-panel {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  .money-demo #rate-panel .rate-choice { grid-column:1 / -1; }
+}
 #demo-start-year, #demo-month, #rate-panel .rate-choice select { appearance:none; padding-right:30px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c9cddd' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 10px center; }
-@media(max-width:600px){ .money-demo .money-fields:not(.rate-fields):has(#demo-month:disabled) { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; } .money-demo .money-fields:not(.rate-fields):has(#demo-month:disabled) label { grid-column:auto; font-size:.72rem; } }
 
 .input-unit.prefix > span { color:var(--text); }
 .money-fields .input-unit.prefix input { padding-left:21px; }
