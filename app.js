@@ -1056,10 +1056,7 @@ for (const panel of document.querySelectorAll('#signalen .locked-preview td:firs
   panel.append(document.querySelector('#signal-gate').content.cloneNode(true));
 }
 const sharedFilters = document.querySelector('.signal-filters');
-const signalsIntro = document.querySelector('.signals-intro');
-const tradesIntro = signalsIntro.textContent;
 function showPreview(viewId) {
-  signalsIntro.textContent = document.getElementById(viewId).dataset.intro || tradesIntro;
   document.querySelector('#' + viewId + ' .table-wrap').prepend(sharedFilters);
   render();
 }
