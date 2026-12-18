@@ -61,6 +61,16 @@ let selectedSignal = null;
 let visibleSignals = [];
 let signalsVisible = false;
 let rotationPaused = false;
+let manualSelection = false;
+function stopRotation() {
+  manualSelection = true;
+  rotationPaused = true;
+}
+function updatePreviewArrows(panel, items, selected) {
+  const index = items.indexOf(selected);
+  panel.querySelector('[data-step="-1"]').disabled = index <= 0;
+  panel.querySelector('[data-step="1"]').disabled = index < 0 || index >= items.length - 1;
+}
 function show(title, content) {
   document.querySelector('#dialog-title').textContent = title;
   const paragraph = document.createElement('p');
@@ -92,6 +102,7 @@ function render() {
   historyPanel.querySelector('.chart-nav').hidden = matches.length < 2;
   empty.hidden = matches.length > 0;
   if (!matches.includes(selectedSignal)) selectedSignal = matches[0] || null;
+  updatePreviewArrows(historyPanel, matches, selectedSignal);
   historyPanel.hidden = !selectedSignal;
   for (const signal of matches) {
     const row = rows.insertRow();
@@ -105,7 +116,7 @@ function render() {
     select.setAttribute('aria-pressed', String(signal === selectedSignal));
     select.setAttribute('aria-label', 'View chart for ' + signal.ticker + ', ' + (signal.side || 'Buy') + ' signal on ' + signal.date);
     row.addEventListener('click', event => {
-      rotationPaused = true;
+      stopRotation();
       selectedSignal = signal;
       render();
       if (window.matchMedia('(max-width: 600px)').matches) {
@@ -514,12 +525,14 @@ const reducedSignalMotion = window.matchMedia('(prefers-reduced-motion: reduce)'
 let visibleTrades = [];
 let rotationTimer;
 let exploringChart = false;
-function stepPreview(step) {
+function stepPreview(step, automatic = false) {
   const trades = !document.getElementById('trades-view').hidden;
   const items = trades ? visibleTrades : visibleSignals;
   if (items.length < 2) return;
   const current = items.indexOf(trades ? activeTrade : selectedSignal);
-  const next = items[(current + step + items.length) % items.length];
+  const reset = automatic && current === items.length - 1;
+  const next = items[reset ? 0 : current + step];
+  if (!next) return;
   if (trades) {
     displayTrade(next);
   } else {
@@ -529,7 +542,7 @@ function stepPreview(step) {
 }
 for (const button of signalSection.querySelectorAll('.chart-nav button')) {
   button.addEventListener('click', () => {
-    rotationPaused = true;
+    stopRotation();
     stepPreview(Number(button.dataset.step));
   });
 }
@@ -540,7 +553,9 @@ function restartRotation() {
     if (rotationPaused || exploringChart) return;
     const arrow = signalSection.querySelector('div[id$="-view"]:not([hidden]) .chart-nav:not([hidden]) button[data-step="1"]');
     if (!arrow) return;
-    stepPreview(1);
+    const resetting = arrow.disabled;
+    stepPreview(1, true);
+    if (resetting) return;
     arrow.animate([
       { backgroundColor: '#40345a', borderColor: '#c0aaff', color: '#fff' },
       { backgroundColor: 'transparent', borderColor: '#49475d', color: 'var(--accent)' }
@@ -1080,6 +1095,7 @@ function displayTrade(trade) {
   });
   setChartTitle('#closed-title', ticker, trade.name);
   activeTrade = trade;
+  updatePreviewArrows(document.querySelector('.closed-chart'), visibleTrades, trade);
   drawTrade();
 }
 function renderTrades(matches) {
@@ -1119,7 +1135,7 @@ function renderTrades(matches) {
       if(i) row.cells[i].dataset.label=label;
     });
     row.onclick = () => {
-      rotationPaused = true;
+      stopRotation();
       displayTrade(trade);
       if (!splitLayout.matches) document.querySelector('.closed-chart').scrollIntoView({
         block:'nearest', behavior:reducedSignalMotion.matches ? 'instant' : 'smooth'
@@ -1148,7 +1164,7 @@ showPreview('trades-view');
 const tradeSwitch = document.querySelectorAll('.trade-switch button');
 for (const choice of tradeSwitch) {
   choice.onclick = () => {
-    rotationPaused = false;
+    rotationPaused = manualSelection;
     exploringChart = false;
     restartRotation();
     for (const button of tradeSwitch) {
