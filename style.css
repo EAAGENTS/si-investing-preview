@@ -2259,3 +2259,18 @@ main > section[id] > p,
 @media(min-width:1024px) and (max-width:1180px) {
   #signalen .closed-chart .trade-chart-heading #closed-title {font-size:.9rem;line-height:1.04}
 }
+@media(max-width:600px){
+  #signalen .closed-chart .fill-guide.intermediate {stroke-opacity:.6}
+  #signalen #closed-readout .trade-fill {display:grid;grid-template-columns:7px 2em 5em max-content;gap:6px;justify-content:start}
+  #closed-readout .fill-price {text-align:right}
+  #closed-readout .trade-fill small {margin-left:6px}
+  #signalen .closed-chart svg {min-height:clamp(250px,78vw,360px)}
+}
+#signalen #recent-view .signal-filters {border-bottom-color:transparent}
+#recent-view .direction-bar {background:#292637;padding:0 12px;height:34px}
+#recent-view .side-options {position:relative;top:-6px;background:#101117;border-radius:9px;padding:3px;height:33px}
+#recent-view .side-options button {padding:0 2px}
+@media(max-width:1023px){
+  #recent-view .direction-bar {height:48px;padding:0 10px}
+  #recent-view .side-options {height:44px;top:-3px}
+}

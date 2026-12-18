@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=sector-preview-1218">
-<script src="app.js?v=sector-preview-1218" defer></script>
+<link rel="stylesheet" href="style.css?v=directions-4">
+<script src="app.js?v=directions-4" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -68,11 +68,6 @@
     <input id="signal-search" class="signal-search" type="search" placeholder="Search a ticker, company or ETF…" aria-label="Search a ticker, company or ETF">
     <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="signal-options"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 6h4m4 0h8M2 14h9m4 0h3"/><circle cx="8" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>Filters<span></span></button>
     <div class="filter-menus" id="signal-options">
-    <div class="side-options" role="group" aria-label="Signal direction">
-      <button type="button" value="" aria-pressed="true">All signals</button>
-      <button type="button" value="Buy" aria-pressed="false">Buy</button>
-      <button type="button" value="Sell" aria-pressed="false">Sell</button>
-    </div>
     <details class="filter-menu" name="signal-filters">
       <summary>Type</summary>
       <div class="filter-popover">
@@ -132,6 +127,13 @@
       </div>
     </details>
     </div>
+    </div>
+    <div class="direction-bar">
+      <div class="side-options" role="group" aria-label="Signal direction">
+        <button type="button" value="" aria-pressed="true">Buy &amp; Sell</button>
+        <button type="button" value="Buy" aria-pressed="false">Buy</button>
+        <button type="button" value="Sell" aria-pressed="false">Sell</button>
+      </div>
     </div>
       <table class="signal-table" aria-label="Sample signals"><thead><tr><th scope="col">Stock / ETF</th><th scope="col">Signal</th><th scope="col">Price</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Context</th></tr></thead><tbody id="rows"></tbody>
         <tbody class="locked-preview"><tr>

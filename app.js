@@ -155,7 +155,7 @@ function render() {
 }
 function updateFilterControls() {
   const count = Object.values(filterButtons).filter(group => group.some(b => b.getAttribute('aria-pressed') === 'false')).length;
-  document.querySelector('.filter-toggle span').textContent = (count + Number(!!direction())) || '';
+  document.querySelector('.filter-toggle span').textContent = count || '';
   for (const [kind, buttons] of Object.entries(filterButtons)) {
     const allSelected = buttons.every(button => button.getAttribute('aria-pressed') === 'true');
     document.querySelector('[data-all="' + kind + '"]').textContent = allSelected ? 'Clear all' : 'Select all';
@@ -1069,8 +1069,8 @@ function drawTrade() {
   const buys = activeTrade.buys || [{date:activeTrade.entry,price:activeTrade.buy}];
   const fills = buys.map(b => ({px:x(Date.parse(b.at || b.date)),py:y(b.price),color:'var(--green)'}));
   fills.push({px:sellX,py:y(activeTrade.sell),color:'#ffabb5'});
-  for (const {px,py,color} of fills) {
-    add('path',{class:'fill-guide',d:`M${px} 25V${py}`,fill:'none',stroke:color,'stroke-dasharray':'3 4'});
+  for (const [i,{px,py,color}] of fills.entries()) {
+    add('path',{class:i>0 && i<fills.length-1 ? 'fill-guide intermediate' : 'fill-guide',d:`M${px} 25V${py}`,fill:'none',stroke:color,'stroke-dasharray':'3 4'});
   }
   for (const {px,py,color} of fills) add('circle',{cx:px,cy:py,r:4.5,fill:color});
   const marker=add('circle',{r:4,fill:'white',stroke:'#443561'});
@@ -1083,7 +1083,11 @@ function drawTrade() {
     function transaction(side, price, date) {
       const item=document.createElement('span');
       item.className='trade-fill '+side.toLowerCase();
-      item.textContent=side+' $'+price.toFixed(2);
+      item.textContent=side;
+      const amount=document.createElement('span');
+      amount.className='fill-price';
+      amount.textContent='$'+price.toFixed(2);
+      item.append(amount);
       const when=document.createElement('small');
       when.textContent=signalTableDate.format(new Date(date));
       item.append(when);
