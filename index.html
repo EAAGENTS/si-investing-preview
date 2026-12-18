@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=forecast-first">
-<script src="app.js?v=whatsapp-intro" defer></script>
+<link rel="stylesheet" href="style.css?v=graph-arrows">
+<script src="app.js?v=graph-arrows" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -51,7 +51,7 @@
   </section>
   <section id="signalen">
     <div class="section-head"><h2>Signals in action</h2></div>
-    <p class="signals-intro">Buy low and sell high with signals via WhatsApp.</p>
+    <p class="signals-intro">Buy low &amp; sell high with WhatsApp signals.</p>
     <div class="demo-range trade-switch" role="group" aria-label="Signal view">
       <button type="button" aria-controls="trades-view" aria-pressed="true">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#e8c879" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -137,7 +137,10 @@
     </div>
     <div id="signal-chart-panel" class="signal-chart-panel" tabindex="-1" aria-labelledby="signal-chart-title" hidden>
       <svg id="signal-connector" aria-hidden="true"><line /></svg>
-      <div class="signal-chart-heading"><div><strong id="signal-chart-title"></strong></div><div class="chart-signal-meta"><strong id="signal-chart-price"></strong><p id="signal-chart-time"></p></div></div>
+      <div class="signal-chart-heading"><div><strong id="signal-chart-title"></strong></div><div class="chart-nav">
+          <button type="button" data-step="-1" aria-label="Previous signal"></button>
+          <button type="button" data-step="1" aria-label="Next signal"></button>
+        </div><div class="chart-signal-meta"><strong id="signal-chart-price"></strong><p id="signal-chart-time"></p></div></div>
       <div class="signal-hover-readout"><span id="signal-tooltip" hidden></span></div>
       <div class="signal-chart-plot"><canvas id="signal-history-chart" class="signal-history-chart" role="img"></canvas><span id="signal-pulse" aria-hidden="true" hidden></span><span id="signal-hover-marker" aria-hidden="true" hidden></span></div>
     </div>
@@ -163,8 +166,13 @@
         <p class="signal-empty" id="trade-empty" role="status" hidden>No matching sample trades.</p>
       </div>
       <div class="closed-chart">
-        <strong id="closed-title"></strong>
-        <div id="closed-readout"></div>
+        <div class="trade-chart-heading">
+          <div><strong id="closed-title"></strong><div id="closed-readout"></div></div>
+          <div class="chart-nav">
+          <button type="button" data-step="-1" aria-label="Previous trade"></button>
+          <button type="button" data-step="1" aria-label="Next trade"></button>
+        </div>
+        </div>
         <svg tabindex="0" role="img" aria-labelledby="closed-title" aria-label="Daily prices. Use arrow keys to explore."></svg>
       </div>
     </div>

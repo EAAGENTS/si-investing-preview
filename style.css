@@ -1876,3 +1876,40 @@ main > section[id] > p,
   .locked-action { justify-content:flex-start; padding-inline-start:12px; }
   .locked-action .primary { padding-block:5px; }
 }
+
+.trade-chart-heading, .signal-chart-heading {
+  display:grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items:center;
+  gap:4px 8px;
+}
+.trade-chart-heading > div:first-child { display:contents; }
+.chart-nav:not([hidden]) { display:flex; gap:6px; grid-area:1 / 1; }
+#closed-title, .signal-chart-heading > div:first-child { grid-area:2 / 1; }
+#closed-readout, .signal-chart-heading .chart-signal-meta { grid-area:1 / 2 / 3; }
+.chart-nav button {
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:27px;
+  padding:0;
+  border:1px solid #49475d;
+  border-radius:8px;
+  color:var(--accent);
+  background:transparent;
+}
+.chart-nav button::before {
+  content:"";
+  width:6px;
+  height:6px;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  transform:translateX(-1px) rotate(-45deg);
+}
+.chart-nav button:first-child::before { transform:translateX(1px) rotate(135deg); }
+.chart-nav button:is(:hover,:focus-visible) { background:#40345a; color:white; }
+@media (max-width:600px) {
+  .chart-nav button { width:30px; height:30px; }
+  #closed-title, .signal-chart-heading > div:first-child { grid-column:1/-1; }
+  #closed-readout, .signal-chart-heading .chart-signal-meta { grid-row:1; margin:0; }
+}

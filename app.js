@@ -70,6 +70,7 @@ function render() {
   rows.replaceChildren();
   const matches = signals.filter(matchesFilters).slice(0, 3);
   visibleSignals = matches;
+  historyPanel.querySelector('.chart-nav').hidden = matches.length < 2;
   empty.hidden = matches.length > 0;
   if (!matches.includes(selectedSignal)) selectedSignal = matches[0] || null;
   historyPanel.hidden = !selectedSignal;
@@ -468,18 +469,37 @@ const reducedSignalMotion = window.matchMedia('(prefers-reduced-motion: reduce)'
 let visibleTrades = [];
 let rotationTimer;
 let exploringChart = false;
+function stepPreview(step) {
+  const trades = !document.getElementById('trades-view').hidden;
+  const items = trades ? visibleTrades : visibleSignals;
+  if (items.length < 2) return;
+  const current = items.indexOf(trades ? activeTrade : selectedSignal);
+  const next = items[(current + step + items.length) % items.length];
+  if (trades) {
+    displayTrade(next);
+  } else {
+    selectedSignal = next;
+    render();
+  }
+}
+for (const button of signalSection.querySelectorAll('.chart-nav button')) {
+  button.addEventListener('click', () => {
+    rotationPaused = true;
+    stepPreview(Number(button.dataset.step));
+  });
+}
 function restartRotation() {
   clearInterval(rotationTimer);
   if (!signalsVisible || document.hidden || reducedSignalMotion.matches) return;
   rotationTimer = setInterval(() => {
     if (rotationPaused || exploringChart) return;
-    if (!document.getElementById('trades-view').hidden) {
-      if (visibleTrades.length < 2) return;
-      displayTrade(visibleTrades[(visibleTrades.indexOf(activeTrade) + 1) % visibleTrades.length]);
-    } else if (visibleSignals.length > 1) {
-      selectedSignal = visibleSignals[(visibleSignals.indexOf(selectedSignal) + 1) % visibleSignals.length];
-      render();
-    }
+    const arrow = signalSection.querySelector('div[id$="-view"]:not([hidden]) .chart-nav:not([hidden]) button[data-step="1"]');
+    if (!arrow) return;
+    stepPreview(1);
+    arrow.animate([
+      { backgroundColor: '#40345a', borderColor: '#c0aaff', color: '#fff' },
+      { backgroundColor: 'transparent', borderColor: '#49475d', color: 'var(--accent)' }
+    ], { duration: 480, easing: 'ease-out' });
   }, 5000);
 }
 new IntersectionObserver(entries => {
@@ -1007,6 +1027,7 @@ function displayTrade(trade) {
 }
 function renderTrades(matches) {
   visibleTrades = matches;
+  document.querySelector('.closed-chart .chart-nav').hidden = matches.length < 2;
   closedTable.replaceChildren();
   document.querySelector('#trade-empty').hidden = matches.length > 0;
   document.querySelector('.closed-chart').hidden = !matches.length;
