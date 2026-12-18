@@ -1996,7 +1996,7 @@ main > section[id] > p,
   #signalen .signal-table td:nth-child(3) {grid-area:2/2}
   #signalen .signal-table td:nth-child(5) {grid-area:2/3;color:var(--muted)}
   #signalen .signal-table td.signal-context {grid-area:2/1;text-align:left;font-size:.75rem;white-space:normal}
-  #signalen .locked-action {justify-content:center;padding:0}
+  #signalen .locked-action {justify-content:flex-start;padding-inline-start:14px}
   #signalen .locked-action .primary {padding:7px 12px}
   #signalen .chart-signal-meta {padding:6px 8px}
   #signalen :is(#closed-title,#signal-chart-title) {font-size:1rem}
@@ -2107,11 +2107,11 @@ main > section[id] > p,
 
 @media(min-width:1024px) {
   #signalen .closed-table tbody:not(.locked-preview) tr {
-    height:81px;
+    height:87px;
     row-gap:6px;
   }
   #signalen .signal-table tbody:not(.locked-preview) tr {
-    height:92px;
+    height:98px;
   }
  }
 
