@@ -162,8 +162,29 @@ document.querySelectorAll('[data-all]').forEach(control => control.addEventListe
   buttons.forEach(button => button.setAttribute('aria-pressed', String(select)));
   render();
 }));
+// Map the adjacent rows into plot coordinates, accounting for desktop zoom.
+function signalGrid(plot, top, bottom, labelY) {
+  const fallback = {top, bottom, labelY};
+  if (!splitLayout.matches) return fallback;
+  const view = plot.closest('[id$="-view"]');
+  const first = view.querySelector('tbody:not(.locked-preview) tr');
+  const locked = view.querySelector('.locked-preview');
+  const rect = plot.getBoundingClientRect();
+  if (!first || !locked || !rect.height) return fallback;
+  const y = node => (node.getBoundingClientRect().top - rect.top) * plot.clientHeight / rect.height;
+  const start = Math.max(top, y(first));
+  const end = Math.min(bottom, y(locked));
+  if (end - start < 120) return fallback;
+  return {top:start, bottom:end, labelY:end + locked.getBoundingClientRect().height * plot.clientHeight / rect.height / 2 + 4};
+}
+function setChartTitle(selector, ticker, name) {
+  const detail = document.createElement('span');
+  detail.className = 'chart-company';
+  detail.textContent = ' · ' + name;
+  document.querySelector(selector).replaceChildren(ticker, detail);
+}
 function drawSignalHistory(signal) {
-  document.querySelector('#signal-chart-title').textContent = signal.ticker + ' · ' + signal.name;
+  setChartTitle('#signal-chart-title', signal.ticker, signal.name);
   const side = signal.side || 'Buy';
   document.querySelector('#chart-context').textContent = signal.context || '';
   const priceLabel = document.querySelector('#signal-chart-price');
@@ -201,14 +222,15 @@ function drawSignalHistory(signal) {
   const prices = Array.from({length:4}, (_, i) =>
     currency + Math.round(min + range * i / 3).toLocaleString('en-US'));
   const right = width - 20 - Math.ceil(Math.max(...prices.map(price => ctx.measureText(price).width)));
-  const bottom = height - 23;
+  const {top,bottom,labelY} = signalGrid(historyChart,splitLayout.matches ? 10 : 14,height-23,height-5);
+  historyPanel.querySelector('#signal-hover-marker').style.bottom = (height-bottom)+'px';
   const xAt = i => 8 + i * (right - 8) / (dailyPrices.length - 1);
-  const yAt = price => bottom - (price - min) / range * (bottom - 14);
+  const yAt = price => bottom - (price - min) / range * (bottom - top);
   ctx.strokeStyle = '#343746';
   ctx.fillStyle = '#a9adc0';
   ctx.lineWidth = 1;
   for (let i = 0; i <= 3; i++) {
-    const y = bottom - i * (bottom - 14) / 3;
+    const y = bottom - i * (bottom - top) / 3;
     ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(right, y); ctx.stroke();
     ctx.fillText(prices[i], right + 17, y + 4);
   }
@@ -216,7 +238,7 @@ function drawSignalHistory(signal) {
   for (const fraction of [0, .5, 1]) {
     const date = new Date(Date.parse(signal.date) - Math.round(365 * (1 - fraction)) * 86400000);
     ctx.textAlign = fraction === 0 ? 'left' : fraction === 1 ? 'right' : 'center';
-    ctx.fillText(monthLabel.format(date), 8 + (right - 8) * fraction, height - 5);
+    ctx.fillText(monthLabel.format(date), 8 + (right - 8) * fraction, labelY);
   }
   ctx.strokeStyle = '#e3e5ee';
   ctx.lineWidth = 2;
@@ -285,7 +307,7 @@ function hideSignalHover() {
 historyChart.addEventListener('pointermove', showSignalTooltip);
 historyChart.addEventListener('pointerdown', showSignalTooltip);
 historyChart.addEventListener('pointerleave', hideSignalHover);
-window.addEventListener('resize', () => { if (selectedSignal) drawSignalHistory(selectedSignal); });
+new ResizeObserver(() => { if (selectedSignal && historyChart.clientWidth) drawSignalHistory(selectedSignal); }).observe(historyChart);
 search.addEventListener('input', render);
 Object.values(filterButtons).flat().forEach(button => button.addEventListener('click', () => {
   button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
@@ -956,13 +978,13 @@ function drawTrade() {
   const prices=data.map(d=>d.price);
   const left=10,right=width-55;
   // Match SVG coordinates to the rendered card so text keeps its natural proportions.
-  const bottom = tradePlot.clientHeight - 28;
+  const {top,bottom,labelY:monthY} = signalGrid(tradePlot,66,tradePlot.clientHeight-28,tradePlot.clientHeight-7);
   if (bottom <= 66) return;
   const low=Math.floor(Math.min(...prices)), step=Math.ceil((Math.max(...prices)-low)/4)||1;
   const x=date=>left+(date-start)/(end-start)*(right-left);
-  const y=price=>bottom-(price-low)/(step*4)*(bottom-66);
+  const y=price=>bottom-(price-low)/(step*4)*(bottom-top);
   const monthLabel=ms=>signalTableDate.format(new Date(ms)).split(' ').slice(1).join(' ');
-  tradePlot.setAttribute('viewBox','0 0 '+width+' '+(bottom+28));
+  tradePlot.setAttribute('viewBox','0 0 '+width+' '+tradePlot.clientHeight);
   tradePlot.setAttribute('preserveAspectRatio','none');
   tradePlot.replaceChildren();
   function add(tag,attrs,label) {
@@ -981,7 +1003,7 @@ function drawTrade() {
   const intervals=Math.max(2,Math.min(12,Math.floor((right-left)/88)));
   for(let i=0;i<=intervals;i++){
     const date=start+(end-start)*i/intervals;
-    add('text',{x:x(date),y:bottom+21,fill:'#bac0d2','text-anchor':i===0?'start':i===intervals?'end':'middle'},monthLabel(date));
+    add('text',{x:x(date),y:monthY,fill:'#bac0d2','text-anchor':i===0?'start':i===intervals?'end':'middle'},monthLabel(date));
   }
   add('polyline',{points:data.map(d=>x(d.date)+','+y(d.price)).join(' '),fill:'none',stroke:'#cbd0df','stroke-width':1.5});
   add('polyline',{points:data.filter(d=>d.date>=entry&&d.date<=exit).map(d=>x(d.date)+','+y(d.price)).join(' '),fill:'none',stroke:'var(--accent)','stroke-width':2});
@@ -1015,7 +1037,10 @@ function drawTrade() {
   function clear(){
     shade.setAttribute('width',0);
     marker.setAttribute('visibility','hidden');
-    readout.textContent='Buy $'+activeTrade.buy.toFixed(2)+' · Sell $'+activeTrade.sell.toFixed(2);
+    const priceAndDate = (price, date) => '$' + price.toFixed(2) +
+      (splitLayout.matches ? ' (' + signalTableDate.format(new Date(date)) + ')' : '');
+    readout.textContent = 'Buy ' + priceAndDate(activeTrade.buy, activeTrade.entry) +
+      ' · Sell ' + priceAndDate(activeTrade.sell, activeTrade.exit);
   }
   function showDay(i){
     index=Math.max(0,Math.min(i,data.length-1));
@@ -1053,7 +1078,7 @@ function displayTrade(trade) {
     row.classList.toggle('selected-signal', selected);
     row.querySelector('.trade-ticker').setAttribute('aria-pressed', String(selected));
   });
-  document.querySelector('#closed-title').textContent = ticker + ' · ' + trade.name;
+  setChartTitle('#closed-title', ticker, trade.name);
   activeTrade = trade;
   drawTrade();
 }

@@ -2131,3 +2131,20 @@ main > section[id] > p,
   #signalen .signal-chart-panel {height:340px}
   #chart-context:not(:empty) {font-size:.77rem}
 }
+
+@media (min-width:1024px) {
+  #signalen .signal-hover-readout {
+    position:absolute;
+    inset:16px auto auto 84px;
+    margin:0;
+    line-height:27px;
+    pointer-events:none;
+  }
+  #signalen #signal-tooltip:not([hidden]) {font-size:.7rem}
+  #signalen #closed-readout {text-align:right}
+}
+@media (min-width:1024px) and (max-width:1099px) {
+  #signalen #closed-readout {font-size:.75rem}
+  #signalen #signal-tooltip:not([hidden]) {font-size:.65rem}
+}
+#signalen .chart-company { font-weight:400; }
