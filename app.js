@@ -557,8 +557,10 @@ function selectPerformancePeriod(period, strategyReturn, benchmarkReturn, button
       return { x: 30 + month * 355 / (monthCount - 1), y: yAt(value), value };
     })
   );
-  timeline.closest('.comparison-visual').querySelector('.example-heading span').textContent =
-    'Illustrative comparison · ' + period;
+  document.querySelector('#chart-year').textContent = period;
+  const row = button.closest('tr');
+  document.querySelector('[data-year-step="-1"]').disabled = !row.nextElementSibling;
+  document.querySelector('[data-year-step="1"]').disabled = !row.previousElementSibling;
   timeline.setAttribute('aria-label', period + ' illustrative monthly return paths');
   const axis = timeline.querySelector('.timeline-percent-axis');
   const grid = timeline.querySelector('.timeline-grid path');
@@ -843,6 +845,13 @@ function updateMoneyDemo(period, series) {
   applyRatePreset();
 }
 
+for (const arrow of document.querySelectorAll('[data-year-step]')) {
+  arrow.addEventListener('click', () => {
+    const years = [...performanceBody.querySelectorAll('.performance-period')].reverse();
+    const current = years.findIndex(year => year.getAttribute('aria-pressed') === 'true');
+    years[current + Number(arrow.dataset.yearStep)]?.click();
+  });
+}
 performanceBody.querySelector('.performance-period').click();
 
 // Illustrative trades only. Rank by the price change between entry and exit.

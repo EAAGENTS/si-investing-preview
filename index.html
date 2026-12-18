@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=graph-arrows">
-<script src="app.js?v=graph-arrows" defer></script>
+<link rel="stylesheet" href="style.css?v=performance-bounds">
+<script src="app.js?v=performance-bounds" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -190,16 +190,20 @@
     <div class="section-head">
       <h2>Strategy performance</h2>
     </div>
-    <p id="monthly-example">Suppose you set aside the same amount from your income each month.</p>
-    <p id="sample-performance">A common approach is to invest in an S&amp;P 500 fund covering 500 leading U.S. companies. Our overall signal-based portfolio outperformed the fund in 2026 and 2025 while using the same pool of stocks.<a class="performance-note-link" href="#sector-backtest" aria-label="How we calculate returns">*</a></p>
+    <p id="monthly-example">Suppose you set aside the same amount from your income each month to invest. A common approach is to buy and hold an S&amp;P 500 index fund.</p>
+    <p id="sample-performance">For a chance at higher returns, our strategy uses signals to decide when to buy and sell within the same pool of stocks. The figures below compare our portfolio with the fund in 2026 and 2025.<a class="performance-note-link" href="#sector-backtest" aria-label="How we calculate returns">*</a></p>
     <div class="table-wrap performance-table-wrap">
       <table class="performance-table" aria-describedby="monthly-example sample-performance">
-        <thead><tr><th scope="col">Period</th><th scope="col">Our signal strategy return*</th><th scope="col">S&amp;P 500 return*</th><th scope="col">Multiple*</th></tr></thead>
+        <thead><tr><th scope="col">Period</th><th scope="col">Our signal strategy return*</th><th scope="col">S&amp;P 500 return* <span class="benefit-info"><button type="button" class="benefit-info-button" aria-label="What is the S&amp;P 500?" aria-describedby="index-info" aria-expanded="false">i</button><span id="index-info" class="benefit-tooltip" role="tooltip" hidden>The S&amp;P 500 tracks 500 leading U.S. companies. Here, the same amount goes into an S&amp;P 500 index fund on the first trading day of each month.</span></span></th><th scope="col">Multiple*</th></tr></thead>
         <tbody id="performance-rows"></tbody>
       </table>
     </div>
     <div class="formula-example comparison-visual">
-      <div class="example-heading"><strong>Signals vs. S&amp;P 500</strong><span>Illustrative comparison · 2026</span></div>
+      <div class="example-heading"><strong>Signals vs. S&amp;P 500</strong><div class="chart-nav year-nav">
+        <button type="button" aria-label="Previous year" data-year-step="-1"></button>
+        <b aria-live="polite" id="chart-year">2026</b>
+        <button type="button" aria-label="Next year" data-year-step="1"></button>
+      </div></div>
       <div class="performance-timeline">
         <svg viewBox="0 8 465 196" role="group" aria-label="Illustrative monthly return paths ending at 6.3% for the benchmark and 15.6% for the signal strategy">
           <g class="timeline-grid"><path d="M30 35.1H385 M30 79.65H385 M30 124.2H385 M30 168.75H385"/></g>

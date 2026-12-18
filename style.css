@@ -1913,3 +1913,19 @@ main > section[id] > p,
   #closed-title, .signal-chart-heading > div:first-child { grid-column:1/-1; }
   #closed-readout, .signal-chart-heading .chart-signal-meta { grid-row:1; margin:0; }
 }
+.comparison-visual .example-heading, .year-nav { align-items:center; }
+.comparison-visual .example-heading { flex-wrap:wrap; gap:6px; }
+.year-nav { font-variant-numeric:tabular-nums; }
+.performance-table-wrap { overflow:visible; }
+.performance-table .benefit-info { position:static; vertical-align:middle; }
+#index-info:not([hidden]) { right:15%; white-space:normal; text-align:left; font-weight:400; }
+.performance-table thead th:first-child { border-top-left-radius:11px; }
+.performance-table thead th:last-child { border-top-right-radius:11px; }
+.performance-table tbody tr:last-child th { border-bottom-left-radius:11px; }
+.performance-table tbody tr:last-child td:last-child { border-bottom-right-radius:11px; }
+@media (max-width:350px) {
+  .comparison-visual .example-heading strong { font-size:.85rem; }
+  .year-nav:not([hidden]) { gap:3px; font-size:.9rem; }
+  body .nav-start { padding-inline:6px; font-size:.85rem; }
+}
+.year-nav button:disabled { opacity:.32; cursor:default; pointer-events:none; }
