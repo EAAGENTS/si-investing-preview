@@ -29,11 +29,29 @@ const signalTableDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month
 const signalDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 const rows = document.querySelector('#rows');
 const search = document.querySelector('#signal-search');
+const fullPrompt = search.placeholder;
+const narrowSearch = matchMedia('(max-width:480px)');
+function sizeSearchPrompt() {
+  search.placeholder = narrowSearch.matches ? 'Search signals…' : fullPrompt;
+}
+sizeSearchPrompt();
+narrowSearch.addEventListener('change',sizeSearchPrompt);
 const typeButtons = [...document.querySelectorAll('.type-filter [data-type]')];
 const sectorButtons = [...document.querySelectorAll('.sector-filter [data-sector]')];
 const topicButtons = [...document.querySelectorAll('[data-topic]')];
 const countryButtons = [...document.querySelectorAll('[data-country]')];
 const filterButtons = { type: typeButtons, sector: sectorButtons, topic: topicButtons, country: countryButtons };
+const splitLayout = matchMedia('(min-width:1024px)');
+const directions = [...document.querySelectorAll('.side-options button')];
+function direction() {
+  return document.querySelector('#trades-view').hidden
+    ? directions.find(b => b.getAttribute('aria-pressed') === 'true').value : '';
+}
+for (const choice of directions) choice.onclick = () => {
+  for (const button of directions) button.setAttribute('aria-pressed',String(button===choice));
+  render();
+};
+splitLayout.addEventListener('change', () => render());
 const empty = document.querySelector('#signal-empty');
 const dialog = document.querySelector('#details');
 const historyPanel = document.querySelector('#signal-chart-panel');
@@ -68,7 +86,8 @@ function render() {
     return;
   }
   rows.replaceChildren();
-  const matches = signals.filter(matchesFilters).slice(0, 3);
+  const sideFilter = direction();
+  const matches = signals.filter(s => matchesFilters(s) && (!sideFilter || (s.side || 'Buy') === sideFilter)).slice(0, 3);
   visibleSignals = matches;
   historyPanel.querySelector('.chart-nav').hidden = matches.length < 2;
   empty.hidden = matches.length > 0;
@@ -97,6 +116,7 @@ function render() {
         if (event.detail === 0) {
           rows.querySelector('.signal-select[aria-pressed="true"]').focus({ preventScroll: true });
         }
+        if (splitLayout.matches) return;
         const rect = historyPanel.getBoundingClientRect();
         const stickyHeader = document.querySelector('body > header');
         const topInset = stickyHeader?.getBoundingClientRect().bottom || 0;
@@ -129,6 +149,8 @@ function render() {
   if (selectedSignal) drawSignalHistory(selectedSignal);
 }
 function updateFilterControls() {
+  const count = Object.values(filterButtons).filter(group => group.some(b => b.getAttribute('aria-pressed') === 'false')).length;
+  document.querySelector('.filter-toggle span').textContent = (count + Number(!!direction())) || '';
   for (const [kind, buttons] of Object.entries(filterButtons)) {
     const allSelected = buttons.every(button => button.getAttribute('aria-pressed') === 'true');
     document.querySelector('[data-all="' + kind + '"]').textContent = allSelected ? 'Clear all' : 'Select all';
@@ -143,6 +165,7 @@ document.querySelectorAll('[data-all]').forEach(control => control.addEventListe
 function drawSignalHistory(signal) {
   document.querySelector('#signal-chart-title').textContent = signal.ticker + ' · ' + signal.name;
   const side = signal.side || 'Buy';
+  document.querySelector('#chart-context').textContent = signal.context || '';
   const priceLabel = document.querySelector('#signal-chart-price');
   priceLabel.textContent = side + ' signal · ' + signal.price;
   priceLabel.className = side === 'Sell' ? 'sell-key' : 'buy-key';
@@ -1073,7 +1096,7 @@ function renderTrades(matches) {
     row.onclick = () => {
       rotationPaused = true;
       displayTrade(trade);
-      document.querySelector('.closed-chart').scrollIntoView({
+      if (!splitLayout.matches) document.querySelector('.closed-chart').scrollIntoView({
         block:'nearest', behavior:reducedSignalMotion.matches ? 'instant' : 'smooth'
       });
     };
@@ -1086,6 +1109,12 @@ for (const panel of document.querySelectorAll('#signalen .locked-preview td:firs
   panel.append(document.querySelector('#signal-gate').content.cloneNode(true));
 }
 const sharedFilters = document.querySelector('.signal-filters');
+const toggleFilters = sharedFilters.querySelector('.filter-toggle');
+toggleFilters.onclick = () => {
+  const expanded = toggleFilters.getAttribute('aria-expanded') === 'true';
+  toggleFilters.setAttribute('aria-expanded', String(!expanded));
+  if (expanded) sharedFilters.querySelectorAll('details').forEach(menu => menu.open=false);
+};
 function showPreview(viewId) {
   document.querySelector('#' + viewId + ' .table-wrap').prepend(sharedFilters);
   render();
@@ -1104,3 +1133,4 @@ for (const choice of tradeSwitch) {
     showPreview(choice.getAttribute('aria-controls'));
   };
 }
+if (new URLSearchParams(location.search).get('view') === 'latest') tradeSwitch[1].click();

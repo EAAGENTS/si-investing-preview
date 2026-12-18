@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=mobile-rates">
-<script src="app.js?v=performance-bounds" defer></script>
+<link rel="stylesheet" href="style.css?v=split-dates">
+<script src="app.js?v=split-dates" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -66,7 +66,13 @@
     <div class="signal-filters">
     <label class="sr" for="signal-search">Search by ticker, company or ETF</label>
     <input id="signal-search" class="signal-search" type="search" placeholder="Search a ticker, company or ETF…" aria-label="Search a ticker, company or ETF">
-    <div class="filter-menus">
+    <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="signal-options"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 6h4m4 0h8M2 14h9m4 0h3"/><circle cx="8" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>Filters<span></span></button>
+    <div class="filter-menus" id="signal-options">
+    <div class="side-options" role="group" aria-label="Signal direction">
+      <button type="button" value="" aria-pressed="true">All signals</button>
+      <button type="button" value="Buy" aria-pressed="false">Buy</button>
+      <button type="button" value="Sell" aria-pressed="false">Sell</button>
+    </div>
     <details class="filter-menu" name="signal-filters">
       <summary>Type</summary>
       <div class="filter-popover">
@@ -137,7 +143,7 @@
     </div>
     <div id="signal-chart-panel" class="signal-chart-panel" tabindex="-1" aria-labelledby="signal-chart-title" hidden>
       <svg id="signal-connector" aria-hidden="true"><line /></svg>
-      <div class="signal-chart-heading"><div><strong id="signal-chart-title"></strong></div><div class="chart-nav">
+      <div class="signal-chart-heading"><div><strong id="signal-chart-title"></strong><small id="chart-context"></small></div><div class="chart-nav">
           <button type="button" data-step="-1" aria-label="Previous signal"></button>
           <button type="button" data-step="1" aria-label="Next signal"></button>
         </div><div class="chart-signal-meta"><strong id="signal-chart-price"></strong><p id="signal-chart-time"></p></div></div>
