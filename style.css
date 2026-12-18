@@ -1356,6 +1356,7 @@ main > section[id] > p,
 .story-card > .founder-signoff { margin-top: 0; }
 .story-card > p { color: #eee8df; }
 #formula .story-card { margin-top: 18px; }
+#formula .formula-explainer-title + p { color: var(--text); }
 @media (max-width: 480px) {
   .story-card .founder-signoff { gap: 12px; }
   .story-card .founder-photo { width: 24vw; height: 24vw; }
@@ -1934,3 +1935,17 @@ main > section[id] > p,
   .year-nav:not([hidden]) { gap:3px; font-size:.875rem; }
 }
 @media (max-width:330px) { .comparison-visual .example-heading { gap:1px; } }
+
+.journey-method { container-type:inline-size; }
+.journey-method .sector-compact, .journey-method .scan-compact { display:none; }
+@container (width < 16.7em) {
+  .sector-move > span { display:none; }
+}
+@container (width < 14.8em) {
+  .journey-method .signal-frequency { display:none; }
+  .journey-method .scan-compact { display:block; }
+}
+@container (width < 13.2em) {
+  .journey-method .sector-move { display:none; }
+  .journey-method .sector-compact { display:block; }
+}
