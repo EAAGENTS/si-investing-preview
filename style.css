@@ -2077,7 +2077,6 @@ main > section[id] > p,
   #signalen .table-wrap {grid-area:4/1}
   #signalen :is(.closed-chart,.signal-chart-panel) {grid-area:3/2/5/3}
 }
-@media (min-width:1024px) { #signalen .signal-table .locked-preview tr { height:71px; } }
 
 @media (min-width:1024px) {
   #signalen .closed-table tr {
@@ -2106,12 +2105,9 @@ main > section[id] > p,
 
 
 @media(min-width:1024px) {
-  #signalen .closed-table tbody:not(.locked-preview) tr {
+  #signalen .closed-table tbody:not(.locked-preview) tr {row-gap:6px}
+  #signalen :is(.closed-table, .signal-table) tbody:not(.locked-preview) tr {
     height:87px;
-    row-gap:6px;
-  }
-  #signalen .signal-table tbody:not(.locked-preview) tr {
-    height:98px;
   }
  }
 
