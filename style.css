@@ -320,7 +320,6 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 
 #signal-tooltip:not([hidden]){position:absolute;z-index:2;padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:#242332;color:var(--text);font-size:.72rem;white-space:nowrap;pointer-events:none}
 
-.signal-chart-heading > div:first-child{min-width:0;flex:1}
 .signal-chart-heading .chart-signal-meta{flex:0 0 auto;white-space:nowrap}
 
 @media(max-width:600px){
@@ -787,7 +786,8 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 }
 
 #monthly-example { margin-bottom: 12px; }
-#sample-performance { margin-bottom: 24px; }
+#sample-performance { margin-bottom: 6px; }
+#performance .performance-period-note { font-size: .9em; margin-bottom: 24px; }
 
 .signals-intro {
   margin-bottom: 32px;
@@ -1892,7 +1892,7 @@ main > section[id] > p,
 }
 .trade-chart-heading > div:first-child { display:contents; }
 .chart-nav:not([hidden]) { display:flex; gap:6px; grid-area:1 / 1; }
-#closed-title, .signal-chart-heading > div:first-child { grid-area:2 / 1; }
+#closed-title { grid-area:2 / 1; }
 #closed-readout, .signal-chart-heading .chart-signal-meta { grid-area:1 / 2 / 3; }
 .chart-nav button {
   display:grid;
@@ -2114,7 +2114,6 @@ main > section[id] > p,
 #signalen .signal-filters {display:grid;align-items:stretch;gap:8px}
 #signalen .signal-search {min-width:0;margin:0}
 #signalen #signal-chart-title {min-height:0;line-height:1.28}
-#signalen .signal-chart-heading > div:first-child {min-height:2.65rem}
 @media(max-width:600px) {
   #signalen .signal-filters {padding:10px}
   #signalen .signal-search {font-size:1rem;padding:8px}
@@ -2166,14 +2165,12 @@ main > section[id] > p,
 }
 @media(max-width:600px) {
   #recent-view .signal-chart-heading .chart-signal-meta {grid-row:1}
-  #recent-view .signal-chart-heading > div:first-child {grid-column:1/-1}
   #recent-view .signal-chart-heading .chart-nav {align-self:center}
   #recent-view #signal-chart-title {overflow-wrap:normal}
   #signalen #recent-view .signal-table tbody tr {grid-template-rows:23px auto}
   #signalen #recent-view .signal-table tbody tr td:nth-child(4),
   #signalen #recent-view .signal-table tbody tr td:nth-child(5) {align-self:start}
 }
-@media(max-width:600px){#recent-view .signal-chart-heading > div:first-child {padding-right:76px}}
 #signalen:not(.sector-replay) #recent-view .filter-menu:has(.type-filter) {display:none}
 #recent-view:has(#rows:empty) .locked-preview {display:none}
 @media(max-width:480px) {
@@ -2284,4 +2281,37 @@ main > section[id] > p,
     width:min(100%,var(--reading-width));
     margin-inline:auto;
   }
+}
+
+/* Use the same navigation and ticker row in both chart views. */
+#signalen #recent-view .signal-chart-heading {
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-rows:auto auto;
+  gap:10px;
+  align-items:center;
+  align-content:start;
+}
+#signalen #recent-view #signal-chart-title {grid-area:1/2/2/-1;line-height:1.2}
+#signalen #recent-view #chart-context {grid-area:2/1/3/3;align-self:start;margin:0}
+#signalen #recent-view .signal-chart-heading .chart-signal-meta {grid-area:2/3;justify-self:end}
+@media(min-width:1024px) and (max-width:1180px){
+  #signalen #recent-view #signal-chart-title {font-size:.9rem;line-height:1.04}
+}
+@media(max-width:600px){
+  #signalen #recent-view .signal-chart-heading {grid-template-rows:minmax(40px,auto) auto;gap:8px 10px}
+  #signalen #recent-view #signal-chart-title {font-size:.92rem}
+}
+@media(min-width:1024px){
+  footer.wrap {max-width:calc(var(--reading-width) + 48px)}
+}
+.journey-panel .journey-universe {width:min(100%,290px)}
+.journey-method .passive-short {display:none}
+@container (width < 13.2em) {
+  .journey-method .passive-long {display:none}
+  .journey-method .passive-short {display:block}
+}
+
+@media(min-width:601px) and (max-width:1023px){
+  #signalen .closed-chart:not([hidden]), #signalen .signal-chart-panel {height:clamp(430px,62vw,520px)}
+  #signalen #chart-context:not(:empty) {display:block;color:var(--muted);font-size:.86rem}
 }

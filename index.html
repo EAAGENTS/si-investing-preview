@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=layout-dec19">
-<script src="app.js?v=layout-dec19" defer></script>
+<link rel="stylesheet" href="style.css?v=signals-dec19b">
+<script src="app.js?v=signals-dec19b" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -36,8 +36,8 @@
       <li><span aria-hidden="true">✓</span> No need to watch charts all day</li>
       <li><span aria-hidden="true">✓</span> You decide which signals to follow</li>
     </ul>
-    <a class="primary" href="#plans" id="intro-plans-link">Get started for free <span aria-hidden="true">→</span></a>
-    <p class="intro-control">Get signals on WhatsApp. Place orders with your own broker. You never transfer money to us to buy.</p>
+    <a class="primary" href="#plans" id="intro-plans-link">Get free buy signals <span aria-hidden="true">→</span></a>
+    <p class="intro-control">Signals via WhatsApp. Your money stays with your own broker.</p>
     </div>
     <div class="phone-visual" aria-hidden="true">
       <div class="phone-screen">
@@ -145,10 +145,10 @@
     </div>
     <div id="signal-chart-panel" class="signal-chart-panel" tabindex="-1" aria-labelledby="signal-chart-title" hidden>
       <svg id="signal-connector" aria-hidden="true"><line /></svg>
-      <div class="signal-chart-heading"><div><strong id="signal-chart-title"></strong><small id="chart-context"></small></div><div class="chart-nav">
+      <div class="signal-chart-heading"><div class="chart-nav">
           <button type="button" data-step="-1" aria-label="Previous signal"></button>
           <button type="button" data-step="1" aria-label="Next signal"></button>
-        </div><div class="chart-signal-meta"><strong id="signal-chart-price"></strong><p id="signal-chart-time"></p></div></div>
+        </div><strong id="signal-chart-title"></strong><small id="chart-context"></small><div class="chart-signal-meta"><strong id="signal-chart-price"></strong><p id="signal-chart-time"></p></div></div>
       <div class="signal-hover-readout"><span id="signal-tooltip" hidden></span></div>
       <div class="signal-chart-plot"><canvas id="signal-history-chart" class="signal-history-chart" role="img"></canvas><span id="signal-pulse" aria-hidden="true" hidden></span><span id="signal-hover-marker" aria-hidden="true" hidden></span></div>
     </div>
@@ -202,10 +202,11 @@
     <p id="monthly-example">Suppose you set aside the same amount from your income each month to invest.</p>
     <p id="fund-comparison" style="margin-bottom:12px">A common approach is to buy and hold an S&amp;P 500 index fund covering 500 leading U.S. companies.</p>
     <p style="margin-bottom:12px">But could you do better?</p>
-    <p id="sample-performance">Our strategy uses price signals to help you buy low and sell high within the same pool of stocks. In backtests, our portfolio outperformed SPY in 2025 and from January through November 2026.<a class="performance-note-link" href="#sector-backtest" aria-label="How we calculate returns">*</a></p>
+    <p id="sample-performance">Our strategy outperformed the S&amp;P 500 index fund in 2026 and 2025<a class="performance-note-link" href="#sector-backtest" aria-label="How we calculate returns">*</a>.</p>
+    <p class="performance-period-note">* Simulated returns for January–November 2026 and all of 2025.</p>
     <div class="table-wrap performance-table-wrap">
       <table class="performance-table" aria-describedby="monthly-example fund-comparison sample-performance">
-        <thead><tr><th scope="col">Period</th><th scope="col">Our strategy return*</th><th scope="col">S&amp;P 500 return* <span class="benefit-info"><button type="button" class="benefit-info-button" aria-label="What is the S&amp;P 500?" aria-describedby="index-info" aria-expanded="false">i</button><span id="index-info" class="benefit-tooltip" role="tooltip" hidden>The S&amp;P 500 tracks 500 leading U.S. companies. Here, the same amount goes into an S&amp;P 500 index fund on the first trading day of each month.</span></span></th><th scope="col">Multiple*</th></tr></thead>
+        <thead><tr><th scope="col">Period</th><th scope="col">Our strategy return</th><th scope="col">S&amp;P 500 return <span class="benefit-info"><button type="button" class="benefit-info-button" aria-label="What is the S&amp;P 500?" aria-describedby="index-info" aria-expanded="false">i</button><span id="index-info" class="benefit-tooltip" role="tooltip" hidden>The S&amp;P 500 tracks 500 leading U.S. companies. Here, the same amount goes into an S&amp;P 500 index fund on the first trading day of each month.</span></span></th><th scope="col">Multiple</th></tr></thead>
         <tbody id="performance-rows"></tbody>
       </table>
     </div>
@@ -260,36 +261,36 @@
     </div>
     <details class="method" id="sector-backtest">
       <summary>* How we calculate returns</summary>
-      <p>The 2026 backtest covers January through November. Each backtest starts from zero with $1,000 added on the first trading day of each month. SPY buys fractional shares at the open. The strategy shares cash across 11 sector ETFs and invests eligible spare cash in SPY. We selected the 1.5% minimum drop for additional buys using 2026 data.</p>
+      <p>These results are simulated. The 2026 figures cover January through November. Each year starts from zero with $1,000 added on the first trading day of each month. SPY buys fractional shares at the open. The strategy shares cash across 11 sector ETFs and invests eligible spare cash in SPY. We selected the 1.5% minimum drop for additional buys using 2026 data.</p>
       <p>Modified Dietz weights deposits by time invested. We value holdings at closing prices and reinvest gross dividends at the ex-dividend close. The replay keeps the original trades and simulated commissions. Extra shares sell with the holding and proceeds stay in cash. Dividends on positions already sold stay in cash. SPY assumes free execution. Taxes and currency changes are excluded.</p>
-      <p>The historical calculator applies monthly balance changes to your deposits. Each January uses a fresh backtest. The 30-year estimate repeats an assumed annual rate. Future results may differ.</p>
+      <p>The historical calculator applies monthly balance changes to your deposits. The simulation restarts each January. The 30-year estimate repeats an assumed annual rate. Future results may differ.</p>
     </details>
   </section>
   <section id="formula" class="formula">
     <h2>The signal formula</h2>
-    <p>A passive S&amp;P 500 index fund gives more weight to larger companies.</p>
-    <p>Our active strategy uses ETFs to invest across 11 sectors within the S&amp;P 500. It checks prices every minute, looking to buy low and sell after a sharp rise.</p>
+    <p>Each WhatsApp signal recommends what to buy or sell and at what price.</p>
+    <p>Behind each recommendation, our system analyzes price movements and market trends across all 11 S&amp;P 500 sectors every minute.</p>
     <div class="formula-example journey-example">
       <div class="journey-summary" aria-label="Signal strategy return compared with monthly buy and hold">
         <strong><span data-sector-multiple>3.6×</span> return<a class="performance-note-link" href="#sector-backtest" aria-label="See the sector ETF backtest behind this comparison">*</a></strong>
         <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="comparison-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#bfaaff" stroke="none"/></marker></defs><path d="M54 52 C100 -10 200 -10 246 52" marker-end="url(#comparison-arrowhead)"/></svg>
-        <span class="journey-summary-start"><span data-sector-return="hold">6.3%</span> return · Jan–Nov 2026</span>
+        <span class="journey-summary-start"><span data-sector-return="hold">3.6%</span> return · Jan–Nov 2026</span>
         <span class="journey-summary-end"><span data-sector-return="signal">12.8%</span> return · Jan–Nov 2026</span>
       </div>
       <div class="journey-panels">
         <div class="journey-panel">
           <div class="journey-card-heading"><span class="journey-approach">Benchmark</span><h3 class="journey-card-title">Dollar-cost averaging</h3><span class="journey-card-scope">S&amp;P 500 index fund</span></div>
-          <strong><span class="journey-step" aria-hidden="true">1</span>Buy an S&amp;P 500 fund</strong>
-          <span class="journey-method"><span>Stocks market-cap weighted.</span><span>More weight after price rises.</span></span>
+          <strong><span class="journey-step" aria-hidden="true">1</span>Track the index</strong>
+          <span class="journey-method"><span class="passive-long">Invest passively.</span><span class="passive-long">Larger firms weigh more.</span><span class="passive-short">Passive tracking.</span><span class="passive-short">Weighted by size.</span></span>
           <div class="journey-universe journey-whole" role="img" aria-label="S&amp;P 500 as one investment"><strong>S&amp;P 500</strong></div>
           <span class="journey-chart-title"><span class="journey-step" aria-hidden="true">2</span>Dollar-cost averaging</span>
-          <p class="journey-description"><span>Add equal cash monthly.</span><span>Buy on first trading day &amp; hold.</span></p>
+          <p class="journey-description"><span>Add equal cash monthly.</span><span>Buy and hold.</span></p>
           <div class="journey-chart-box"><div class="journey-legend"><span class="buy-key">● Buy</span></div>
           <canvas class="journey-chart" data-chart="monthly" role="img" aria-label="Illustrative price chart with monthly investment markers"></canvas></div>
         </div>
         <div class="journey-panel">
           <div class="journey-card-heading"><span class="journey-approach">Our approach</span><h3 class="journey-card-title">Buy &amp; sell with signals</h3><span class="journey-card-scope">Rotate S&amp;P 500 sectors</span></div>
-          <strong><span class="journey-step" aria-hidden="true">1</span>Rotate S&amp;P 500 sectors</strong>
+          <strong><span class="journey-step" aria-hidden="true">1</span>Rotate sectors</strong>
           <span class="journey-method"><span class="sector-move">Move <span>money </span>to promising sectors.</span><span class="sector-compact">Seek strong sectors.</span><span class="signal-frequency">Signals checked every minute.</span><span class="scan-compact">Scan every minute.</span></span>
           <div class="journey-universe journey-sectors" role="group" aria-label="Eleven S&amp;P 500 sectors: Technology, Health Care, Financials, Communication Services, Energy, Utilities, Materials, Industrials, Real Estate, Consumer Staples and Consumer Discretionary. An example technology sale returns money to the shared budget, then a later signal buys energy.">
             <div class="sector-wheel">
@@ -319,7 +320,7 @@
     </div>
     <div class="story-card">
     <h3 class="formula-explainer-title">How are buy and sell signals determined?</h3>
-    <p>You receive a simple WhatsApp message telling you what to buy or sell and at what price. Behind every signal, our system analyzes price movements, market trends and multiple indicators every minute.</p>
+    <p>We use these rules to decide when to move money between sector ETFs and when to hold cash.</p>
     <ul class="formula-principles">
       <li><span aria-hidden="true">✓</span><div><strong>Multiple indicators</strong><p>We compare short- and long-term price trends.</p></div></li>
       <li><span aria-hidden="true">✓</span><div><strong>Minute-by-minute scanning</strong><p>We check prices every minute for signals.</p></div></li>
@@ -386,7 +387,7 @@
     <p>One approach stood out: keep the same monthly budget, but use buy and sell signals to move money between S&amp;P 500 sectors as opportunities change. That idea is the basis of the strategy I use today. Each month, I test ways to keep improving it.</p>
     <h3>Sharing my signals</h3>
     <p>When friends and family started asking me for investing tips, I began sharing my signals in a WhatsApp group. Now I share them with everyone who wants a chance to beat the S&amp;P 500 without watching the market all day.</p>
-    <a class="primary" href="#plans">Get started for free <span aria-hidden="true">→</span></a>
+    <a class="primary" href="#plans">Get free buy signals <span aria-hidden="true">→</span></a>
 
     </div>
   </section>
@@ -408,7 +409,7 @@
       <details><summary>Do I need experience or prior knowledge?</summary><p>No prior investing experience or knowledge is needed to follow the signals. <a class="faq-link" href="#how-it-works">How it works</a></p></details>
       <details><summary>Have more questions?</summary><p>Ask questions and chat with others in our free WhatsApp community. <a href="#plans" class="faq-community-link" id="faq-community">Join the community</a></p></details>
     </div>
-    <a class="primary" href="#plans">Get started for free <span aria-hidden="true">→</span></a>
+    <a class="primary" href="#plans">Get free buy signals <span aria-hidden="true">→</span></a>
   </section>
 
 </main>
