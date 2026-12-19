@@ -786,8 +786,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 }
 
 #monthly-example { margin-bottom: 12px; }
-#sample-performance { margin-bottom: 6px; }
-#performance .performance-period-note { font-size: .9em; margin-bottom: 24px; }
+#performance-result { margin-bottom: 24px; }
 
 .signals-intro {
   margin-bottom: 32px;
@@ -1175,7 +1174,7 @@ main > section:is(#how-it-works, #plans) {
   padding-bottom: var(--steps-spacing);
 }
 
-#how-it-works > h2 {
+#how-it-works > .section-head {
   margin-bottom: var(--steps-spacing);
 }
 
@@ -1492,7 +1491,7 @@ main > section[id] > p,
   letter-spacing: -.035em;
 }
 
-#formula > h2 + p { text-wrap: pretty; }
+#formula > .section-head + p { text-wrap: pretty; }
 
 .signal-plan.paid-plan { border-color: #e8c87999; }
 .signal-plan .plan-purpose { margin: 6px 0 14px; color: var(--text); }
@@ -2315,3 +2314,22 @@ main > section[id] > p,
   #signalen .closed-chart:not([hidden]), #signalen .signal-chart-panel {height:clamp(430px,62vw,520px)}
   #signalen #chart-context:not(:empty) {display:block;color:var(--muted);font-size:.86rem}
 }
+
+main > section[id] > .section-head {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding-block: 16px;
+}
+main > section[id] > .section-head > :is(h2, p) { margin: 0; }
+main > section[id] > .section-head > p { color: #e2dbee; }
+.section-head .subtitle-short { display: none; }
+@media (max-width: 520px) {
+  .section-head .subtitle-full { display: none; }
+  .section-head .subtitle-short { display: inline; }
+}
+
+/* Give both comparison steps a little more breathing room. */
+.journey-panel > strong { margin-top: 12px; }
+.journey-panel .journey-chart-title { margin-top: 18px; }
