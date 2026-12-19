@@ -1590,7 +1590,7 @@ main > section[id] > p,
   #closed-readout { margin:0; }
   #signalen .signal-history-chart { height:clamp(125px, 30vh - 83px, 180px); }
   #signalen .signal-hover-readout { margin:0; }
-  #signalen .signals-intro { margin-bottom:22px; }
+  #how-it-works .signals-intro { margin-bottom:22px; }
   #signalen .trade-switch { margin-bottom:16px; }
 }
 @media (min-width:900px) and (max-height:949px) {
@@ -2070,12 +2070,12 @@ main > section[id] > p,
     grid-template-columns:minmax(380px,2fr) minmax(0,3fr);
     column-gap:16px;
   }
-  #signalen > :is(.section-head,.signals-intro) { grid-column:1/-1 }
-  #signalen .trade-switch {grid-area:3/1; margin:0 0 10px}
+  #signalen > .section-head { grid-column:1/-1 }
+  #signalen .trade-switch {grid-area:2/1; margin:0 0 10px}
   #signalen .trade-switch button {font-size:.85rem;padding:7px 3px}
   #signalen :is(#trades-view,#recent-view):not([hidden]) {display:contents}
-  #signalen .table-wrap {grid-area:4/1}
-  #signalen :is(.closed-chart,.signal-chart-panel) {grid-area:3/2/5/3}
+  #signalen .table-wrap {grid-area:3/1}
+  #signalen :is(.closed-chart,.signal-chart-panel) {grid-area:2/2/4/3}
 }
 
 @media (min-width:1024px) {
@@ -2191,12 +2191,12 @@ main > section[id] > p,
 
 
 @media(min-width:1024px) {
-  body {--content:min(78vw,1080px)}
+  body {--content:min(78vw,1080px);--reading-width:44rem}
   .wrap {max-width:calc(var(--content) + 48px)}
   main.wrap #signalen {width:100%;margin-inline:0}
   /* The comparison needs two columns. The rest reads as one centered column. */
   main.wrap > section:not(#signalen) {
-    max-width:44rem;
+    max-width:var(--reading-width);
     margin-inline:auto;
   }
   main.wrap > .intro {grid-template-columns:minmax(0,1fr) 19rem}
@@ -2206,7 +2206,7 @@ main > section[id] > p,
   #faq summary {line-height:1.4}
 }
 @media(min-width:1024px) {
-  header nav.wrap {max-width:calc(44rem + 48px)}
+  header nav.wrap {max-width:calc(var(--reading-width) + 48px)}
 }
 #signalen .closed-chart .trade-chart-heading {
   display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;margin-bottom:6px;
@@ -2260,7 +2260,16 @@ main > section[id] > p,
   #signalen #closed-readout .trade-fill {display:grid;grid-template-columns:7px 2em 5em max-content;gap:6px;justify-content:start}
   #closed-readout .fill-price {text-align:right}
   #closed-readout .trade-fill small {margin-left:6px}
-  #signalen .closed-chart svg {min-height:clamp(250px,78vw,360px)}
+  #signalen {--mobile-chart:clamp(250px,78vw,360px)}
+  #signalen .closed-chart .trade-chart-heading {grid-template-rows:minmax(40px,auto) auto}
+  #signalen .closed-chart .trade-chart-heading #closed-readout {grid-template-rows:repeat(5,1.4em)}
+  #signalen .closed-chart svg {flex:none;height:var(--mobile-chart)}
+  #signalen .signal-chart-panel {height:auto}
+  #signalen .signal-chart-heading {min-height:131px}
+  #signalen .signal-chart-panel .replay-detail {order:1}
+  #signalen .signal-hover-readout {order:2}
+  /* The SVG includes 34px more above the plot and 5px more below it. */
+  #signalen .signal-chart-plot {order:3;flex:none;height:calc(var(--mobile-chart) - 39px);margin-bottom:5px}
 }
 #signalen #recent-view .signal-filters {border-bottom-color:transparent}
 #recent-view .direction-bar {background:#292637;padding:0 12px;height:34px}
@@ -2269,4 +2278,10 @@ main > section[id] > p,
 @media(max-width:1023px){
   #recent-view .direction-bar {height:48px;padding:0 10px}
   #recent-view .side-options {height:44px;top:-3px}
+}
+@media(min-width:1024px) {
+  main.wrap #signalen > .section-head {
+    width:min(100%,var(--reading-width));
+    margin-inline:auto;
+  }
 }
