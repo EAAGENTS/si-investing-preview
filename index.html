@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=growth-3">
-<script src="app.js?v=growth-4" defer></script>
+<link rel="stylesheet" href="style.css?v=core-spacing">
+<script src="app.js?v=top-signals-1" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -52,14 +52,14 @@
   <section id="signalen">
     <div class="section-head">
       <h2>Signals in action</h2>
-      <p><span class="subtitle-full">See recent top trades and signals sent via WhatsApp.</span><span class="subtitle-short">See signals sent via WhatsApp.</span></p>
+      <p><span class="subtitle-full">See top and latest signals members got via WhatsApp.</span><span class="subtitle-short">Signal returns are before fees.</span></p>
     </div>
     <div class="demo-range trade-switch" role="group" aria-label="Signal view">
       <button type="button" aria-controls="trades-view" aria-pressed="true">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#e8c879" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7 5H2.5q0 7 6.5 7m8-7h4.5q0 7-6.5 7M12 15v3q0 2-3 3h6q-3-1-3-3M8 21h8"/>
           <path d="M6.5 3h11v5c0 4-2.8 7-5.5 7s-5.5-3-5.5-7Z" fill="#e8c879" fill-opacity=".2"/>
-        </svg>Top trades</button>
+        </svg>Top signals</button>
       <button type="button" aria-controls="recent-view" aria-pressed="false">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="var(--green)"><path d="M14 1.8a.85.85 0 0 1 1.48.76L13.9 9h6a.85.85 0 0 1 .64 1.41L10 22.2a.85.85 0 0 1-1.46-.79L10.1 15h-6a.85.85 0 0 1-.64-1.41Z"/></svg>Latest signals</button>
     </div>
@@ -158,7 +158,7 @@
     </div>
     <div id="trades-view">
       <div class="table-wrap">
-        <table class="closed-table" aria-label="Top illustrative completed trades by return">
+        <table class="closed-table" aria-label="Simulated buy signals ranked by price return before fees">
           <thead><tr><th>Stock / ETF</th><th>Buy</th><th>Sell</th><th>Days held</th><th aria-sort="descending">
             <label class="return-mode">
               <select aria-label="Rank and display returns by">
@@ -174,14 +174,14 @@
           <td aria-hidden="true" data-label="Days held">183</td><td aria-hidden="true" data-label="Return">+6.3%</td>
         </tr></tbody>
         </table>
-        <p class="signal-empty" id="trade-empty" role="status" hidden>No matching sample trades.</p>
+        <p class="signal-empty" id="trade-empty" role="status" hidden>No matching signals.</p>
       </div>
       <div class="closed-chart">
         <div class="trade-chart-heading">
           <div><strong id="closed-title"></strong><div id="closed-readout"></div></div>
           <div class="chart-nav">
-          <button type="button" data-step="-1" aria-label="Previous trade"></button>
-          <button type="button" data-step="1" aria-label="Next trade"></button>
+          <button type="button" data-step="-1" aria-label="Previous signal"></button>
+          <button type="button" data-step="1" aria-label="Next signal"></button>
         </div>
         </div>
         <svg tabindex="0" role="img" aria-labelledby="closed-title" aria-label="Daily prices. Use arrow keys to explore."></svg>
@@ -206,8 +206,10 @@
       <p id="sample-performance" style="font-size:clamp(12px,3.78vw,.88rem)"><span class="subtitle-full">We beat the S&amp;P 500 using the same pool of stocks</span><span class="subtitle-short">We beat the S&amp;P 500 using the same stock pool</span><a class="performance-note-link" href="#sector-backtest" aria-label="How we calculate returns">*</a>.</p>
     </div>
     <p id="monthly-example">Suppose you set aside the same amount from your income each month to invest.</p>
-    <p id="fund-comparison">A common approach is to invest in an S&amp;P 500 index fund that tracks 500 leading U.S. companies.</p>
-    <p id="performance-result">Our sector rotation strategy outperformed the S&amp;P 500 index fund in 2025 and from January through November 2026 while drawing from the same pool of stocks.</p>
+    <p id="fund-comparison">A common approach is to buy and hold an S&amp;P 500 index fund.&nbsp;<span class="benefit-info"><button type="button" class="benefit-info-button" aria-label="What is the S&amp;P 500?" aria-describedby="fund-info" aria-expanded="false">i</button><span class="benefit-tooltip" id="fund-info" hidden>The S&amp;P 500 tracks 500 leading U.S. companies.</span></span></p>
+    <p style="margin-bottom: 12px">But could you do better?</p>
+    <p id="core-strategy">Our core strategy moves money between 11 sector ETFs that draw from the same pool of stocks as the S&amp;P 500. When no sector stands out, it can invest in the entire S&amp;P 500 or hold cash.</p>
+    <p id="performance-result">This active strategy outperformed the passive S&amp;P 500 index fund in 2026 and 2025<a class="performance-note-link" href="#sector-backtest" aria-label="How we calculate simulated returns, including January through November 2026">*</a>.</p>
     <div class="table-wrap performance-table-wrap">
       <table class="performance-table" aria-describedby="monthly-example fund-comparison performance-result">
         <thead><tr><th scope="col">Period</th><th scope="col">Our strategy return</th><th scope="col">S&amp;P 500 return <span class="benefit-info"><button type="button" class="benefit-info-button" aria-label="What is the S&amp;P 500?" aria-describedby="index-info" aria-expanded="false">i</button><span id="index-info" class="benefit-tooltip" role="tooltip" hidden>The S&amp;P 500 tracks 500 leading U.S. companies. Here, the same amount goes into an S&amp;P 500 index fund on the first trading day of each month.</span></span></th><th scope="col">Multiple</th></tr></thead>
@@ -328,7 +330,7 @@
   <section id="plans" class="plans">
     <div class="section-head">
       <h2>Get started</h2>
-      <p>Sign up in under a minute.</p>
+      <p>Sign up in 1 minute.</p>
     </div>
     <div class="signal-plans" aria-label="Signal plans">
       <article class="signal-plan">
@@ -362,7 +364,7 @@
   <section id="about" class="formula founder-story">
     <div class="section-head">
       <h2>Why I started Innovestor</h2>
-      <p><span class="subtitle-full">I wanted to invest actively without watching charts all day.</span><span class="subtitle-short">Active investing without the screen time.</span></p>
+      <p><span class="subtitle-full">I wanted to invest actively, without watching charts all day.</span><span class="subtitle-short">Active investing without the screen time.</span></p>
     </div>
     <div class="story-card">
     <div class="founder-signoff">

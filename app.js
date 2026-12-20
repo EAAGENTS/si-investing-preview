@@ -1025,10 +1025,6 @@ function renderTrades(matches) {
       const time = document.createElement('time');
       time.dateTime = date;
       time.textContent = signalTableDate.format(new Date(date));
-      if (date === trade.entry && trade.buys?.length > 1) {
-        time.textContent = trade.buys.length+' buys · avg';
-        cell.title = trade.buys.map(b => b.date+' · $'+b.price.toFixed(2)).join('\n');
-      }
       cell.append('$' + price.toFixed(2),time);
     }
     row.insertCell().textContent = trade.days;
@@ -1096,11 +1092,18 @@ function convert(event) {
     (change>=0?'Up ':'Down ')+Math.abs(100*change).toFixed(1)+'% vs. prior close.'};
 }
 signals.splice(0,signals.length,...backtest.latest.map(convert));
-examples.splice(0,examples.length,...backtest.closed.map(t=>({...base(t.ticker),...t,bars:backtest.charts[t.ticker]})));
+// Rank each buy independently against its position's closing sale.
+const pairs = backtest.closed.flatMap(trade => trade.buys.map(buy => ({
+  ...base(trade.ticker),
+  bars: backtest.charts[trade.ticker],
+  buys: [buy], buy: buy.price, entry: buy.date,
+  sell: trade.sell, exit: trade.exit, soldAt: trade.soldAt,
+  days: (Date.parse(trade.exit) - Date.parse(buy.date)) / 86400000,
+  gain: trade.sell / buy.price - 1
+})));
+examples.splice(0, examples.length, ...pairs);
 document.querySelector('#signalen').classList.add('sector-replay');
-document.querySelector('#trade-empty').textContent='No matching completed trades.';
 empty.textContent='No matching signals.';
-document.querySelector('.closed-table').setAttribute('aria-label','Backtested trades after commissions');
 document.querySelector('#recent-view table').setAttribute('aria-label','Backtested signals, most recent per side and ticker each day');
 const dateTime = at => signalTableDate.format(new Date(at))+' · '+timeFmt.format(new Date(at));
 function addDetails(node,make) {

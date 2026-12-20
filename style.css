@@ -785,7 +785,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
   font: inherit;
 }
 
-#monthly-example { margin-bottom: 12px; }
+#monthly-example, #fund-comparison, #core-strategy { margin-bottom: 12px; }
 #performance-result { margin-bottom: 24px; }
 
 .signals-intro {
@@ -2283,23 +2283,32 @@ main > section[id] > p,
   }
 }
 
-/* Use the same navigation and ticker row in both chart views. */
 #signalen #recent-view .signal-chart-heading {
-  grid-template-columns:auto minmax(0,1fr) auto;
-  grid-template-rows:auto auto;
-  gap:10px;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:40px auto auto;
+  gap:6px 10px;
   align-items:center;
   align-content:start;
 }
-#signalen #recent-view #signal-chart-title {grid-area:1/2/2/-1;line-height:1.2}
-#signalen #recent-view #chart-context {grid-area:2/1/3/3;align-self:start;margin:0}
-#signalen #recent-view .signal-chart-heading .chart-signal-meta {grid-area:2/3;justify-self:end}
+#signalen #recent-view #signal-chart-title {
+  grid-area:2/1;
+  line-height:1.2;
+  overflow-wrap:anywhere;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+}
+#signalen #recent-view #chart-context {grid-area:3/1;margin:0}
+#signalen #recent-view .signal-chart-heading .chart-signal-meta {grid-area:1/2/4/3;justify-self:end;align-self:start}
 @media(min-width:1024px) and (max-width:1180px){
   #signalen #recent-view #signal-chart-title {font-size:.9rem;line-height:1.04}
 }
 @media(max-width:600px){
-  #signalen #recent-view .signal-chart-heading {grid-template-rows:minmax(40px,auto) auto;gap:8px 10px}
-  #signalen #recent-view #signal-chart-title {font-size:.92rem}
+  #signalen #recent-view .signal-chart-heading {grid-template-rows:minmax(48px,auto) auto auto}
+  #signalen #recent-view .signal-chart-heading .chart-signal-meta {grid-row:1}
+  #signalen #recent-view #signal-chart-title {grid-column:1/-1;margin-right:54px;font-size:.92rem}
+  #signalen #recent-view #chart-context {grid-column:1/-1}
 }
 @media(min-width:1024px){
   footer.wrap {max-width:calc(var(--reading-width) + 48px)}
@@ -2368,3 +2377,43 @@ main > section[id] > .section-head > p { color: #e2dbee; }
 }
 .sector-funds li { break-inside: avoid; padding-block: 2px; }
 .sector-funds strong { display: inline-block; min-width: 3em; }
+
+#signalen .closed-chart .trade-chart-heading {
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:40px 2.5em;
+  align-content:start;
+  row-gap:6px;
+}
+#signalen .closed-chart .trade-chart-heading #closed-title {
+  grid-area:2 / 1;
+  align-self:start;
+  min-width:0;
+  overflow-wrap:anywhere;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+}
+#signalen .closed-chart .trade-chart-heading #closed-readout {
+  grid-area:1 / 2 / 3;
+  align-self:start;
+  justify-self:end;
+  grid-template-rows:repeat(2,1.4em);
+  grid-template-columns:max-content;
+  gap:3px;
+  line-height:1.4;
+}
+#signalen #closed-readout .trade-fill {
+  display:grid;
+  grid-template-columns:7px 2em 5em max-content;
+  gap:5px;
+}
+#closed-readout .fill-price {text-align:right}
+@media(max-width:600px) {
+  #signalen .closed-chart .trade-chart-heading {min-height:131px;grid-template-rows:48px auto}
+  #signalen .closed-chart .trade-chart-heading #closed-title {grid-column:1/-1}
+  #signalen .closed-chart .trade-chart-heading #closed-readout {grid-row:1}
+}
+#fund-comparison { position:relative; }
+#fund-comparison .benefit-info { position:static; vertical-align:middle; }
+#fund-comparison #fund-info { left:0; right:auto; width:min(100%, 340px); max-width:100%; }
