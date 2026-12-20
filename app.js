@@ -393,6 +393,7 @@ const backtestPerformance = { sectors: ['2026', '2025'].map(year => {
 }) };
 const universe = { value: 'sectors' };
 const performanceBody = document.querySelector('#performance-rows');
+let selectedPerformanceYear = "2026";
 function renderPerformance() {
   performanceBody.replaceChildren();
   for (const [period, strategy, dca] of backtestPerformance[universe.value]) {
@@ -404,9 +405,9 @@ function renderPerformance() {
     periodButton.className = 'performance-period';
     periodButton.textContent = period + '*';
     periodButton.setAttribute('aria-label', period === '2026' ? 'January–November 2026' : period);
-    periodButton.setAttribute('aria-pressed', String(period === '2026'));
+    periodButton.setAttribute('aria-pressed', String(period === selectedPerformanceYear));
     label.append(periodButton);
-    row.addEventListener('click', () => selectPerformancePeriod(period, strategy, dca, periodButton));
+    row.addEventListener('click', () => selectPerformancePeriod(period));
     row.append(label);
     const strategyValue = document.createElement('span');
     strategyValue.className = 'performance-strategy-value';
@@ -577,166 +578,51 @@ for (const plot of signalSection.querySelectorAll('.closed-chart, .signal-chart-
   });
 }
 
-const timeline = document.querySelector('.performance-timeline svg');
-function fitComparison() {
-  const compact = timeline.clientWidth < 520;
-  timeline.setAttribute('viewBox', compact ? '0 8 465 196' : '0 8 516 196');
-  timeline.querySelector('.timeline-multiple').style.display = compact ? 'none' : '';
-}
-fitComparison();
-new ResizeObserver(fitComparison).observe(timeline);
 const monthNames = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' });
-const benchmarkPoints = timeline.querySelector('.timeline-benchmark').points;
-const strategyPoints = timeline.querySelector('.timeline-strategy').points;
-const timelineTooltip = document.createElement('div');
-timelineTooltip.className = 'performance-month-tooltip';
-timelineTooltip.hidden = true;
-timeline.after(timelineTooltip);
-const monthMarkers = ['benchmark', 'strategy'].map(series => {
-  const marker = document.createElementNS(timeline.namespaceURI, 'path');
-  marker.setAttribute('class', 'timeline-endpoint timeline-' + series + '-dot');
-  marker.setAttribute('visibility', 'hidden');
-  marker.setAttribute('pointer-events', 'none');
-  marker.setAttribute('aria-hidden', 'true');
-  timeline.append(marker);
-  return marker;
-});
-
-
-function selectPerformancePeriod(period, strategyReturn, benchmarkReturn, button) {
-  performanceBody.querySelectorAll('.performance-period').forEach(control => {
-    control.setAttribute('aria-pressed', String(control === button));
+function selectPerformancePeriod(period) {
+  selectedPerformanceYear = period;
+  performanceBody.querySelectorAll('.performance-period').forEach((button, index) => {
+    button.setAttribute('aria-pressed', String(backtestPerformance[universe.value][index][0] === period));
   });
-  const rows = monthlyPerformance[period];
-  const monthCount = rows.length;
-  const scale = period === '2026' ? 20 : 30;
-  const yAt = value => 168.75 - 133.65 * (value + 10) / (scale + 10);
-  const series = [3,4].map(column => rows.map((row, month) => ({
-    x: 30 + month * 355 / (monthCount - 1), y: yAt(row[column]), value: row[column]
-  })));
-  document.querySelector('#chart-year').textContent = period + '*';
-  const row = button.closest('tr');
-  document.querySelector('[data-year-step="-1"]').disabled = !row.nextElementSibling;
-  document.querySelector('[data-year-step="1"]').disabled = !row.previousElementSibling;
-  timeline.setAttribute('aria-label', period + ' cumulative backtest returns by month');
-  const axis = timeline.querySelector('.timeline-percent-axis');
-  const grid = timeline.querySelector('.timeline-grid path');
-  axis.replaceChildren();
-  const lines = [];
-  for (let value = scale; value >= -10; value -= 5) {
-    const y = yAt(value);
-    const label = document.createElementNS(timeline.namespaceURI, 'text');
-    label.setAttribute('x', '25');
-    label.setAttribute('y', y);
-    label.textContent = value + '%';
-    axis.append(label);
-    lines.push('M30 ' + y + 'H385');
-  }
-  grid.setAttribute('d', lines.join(' '));
-  const months = timeline.querySelectorAll('.timeline-axis:not(.timeline-percent-axis) text');
-  months[1].textContent = monthCount === 9 ? 'May' : 'Jun';
-  months[2].textContent = monthCount === 11 ? 'Nov' : 'Dec';
-  ['benchmark', 'strategy'].forEach((name, index) => {
-    const points = series[index];
-    const end = points.at(-1);
-    timeline.querySelector('.timeline-' + name).setAttribute('points', points.map(p => p.x + ',' + p.y).join(' '));
-    timeline.querySelector('.timeline-endpoint.timeline-' + name + '-dot').setAttribute('d', 'M385 ' + end.y + 'h0');
-    const label = timeline.querySelector('.timeline-end.timeline-' + name + '-dot');
-    label.setAttribute('y', end.y + (index ? -1 : 1) * Math.sign(strategyReturn - benchmarkReturn || 1) * Math.max(0, (21 - Math.abs(series[0].at(-1).y - series[1].at(-1).y)) / 2));
-    label.textContent = end.value.toFixed(1) + '%';
-  });
-  const multiple = (strategyReturn / benchmarkReturn).toFixed(1);
-  const callout = timeline.querySelector('.timeline-multiple');
-  const midpoint = (series[0].at(-1).y + series[1].at(-1).y) / 2;
-  callout.setAttribute('transform', 'translate(484 ' + Math.max(39, Math.min(163, midpoint)) + ')');
-  callout.setAttribute('aria-label', multiple + ' times return');
-  callout.querySelector('text').textContent = multiple + '×';
-  updateMoneyDemo(period, series);
-  renderPerformanceMonths(series, Number(period.slice(0, 4)));
 }
 
-function renderPerformanceMonths(series, year) {
-  timeline.querySelectorAll('.performance-month-target').forEach(target => target.remove());
-  timelineTooltip.hidden = true;
-  monthMarkers.forEach(marker => marker.setAttribute('visibility', 'hidden'));
-  for (let month = 0; month < series[0].length; month++) {
-    const points = series.map(line => line[month]);
-    const [benchmark, strategy] = points;
-    const monthName = monthNames.format(new Date(Date.UTC(year, month, 1)));
-    const summary = monthName + ' · S&P 500 ' + benchmark.value.toFixed(1) +
-      '% · Our approach ' + strategy.value.toFixed(1) + '%';
-    const target = document.createElementNS(timeline.namespaceURI, 'rect');
-    const width = 355 / (series[0].length - 1);
-    target.setAttribute('x', benchmark.x - width / 2);
-    target.setAttribute('y', '16.2');
-    target.setAttribute('width', width);
-    target.setAttribute('height', '152.55');
-    target.setAttribute('tabindex', '0');
-    target.setAttribute('aria-label', summary);
-    target.setAttribute('class', 'performance-month-target');
-    const showMonth = () => {
-      timelineTooltip.textContent = summary;
-      timelineTooltip.hidden = false;
-      points.forEach((point, index) => {
-        monthMarkers[index].setAttribute('d', 'M' + point.x + ' ' + point.y + 'h0');
-        monthMarkers[index].setAttribute('visibility', 'visible');
-      });
-    };
-    const hideMonth = () => {
-      timelineTooltip.hidden = true;
-      monthMarkers.forEach(marker => marker.setAttribute('visibility', 'hidden'));
-    };
-    target.addEventListener('pointerenter', showMonth);
-    target.addEventListener('pointerleave', hideMonth);
-    target.addEventListener('click', showMonth);
-    target.addEventListener('focus', showMonth);
-    target.addEventListener('blur', hideMonth);
-    timeline.append(target);
-  }
-}
+const demoStart = document.querySelector('#demo-start-year');
 
-const demoYear = document.querySelector('#demo-start-year');
-const demoMonth = document.querySelector('#demo-month');
+const historyMonths = Object.entries(monthlyPerformance).flatMap(([year, rows]) =>
+  rows.map(([date], month) => ({year, month, key:date.slice(0,7)}))
+).sort((a,b) => a.key.localeCompare(b.key));
+const monthLabel = ({year, month}) => monthNames.format(new Date(Date.UTC(year, month, 1))).slice(0,3) + ' ' + year;
+for (const item of historyMonths) demoStart.add(new Option(monthLabel(item), item.key));
+demoStart.value = historyMonths.at(-1).year + '-01';
 const demoBalance = document.querySelector('#demo-balance');
 const demoDeposit = document.querySelector('#demo-deposit');
 const demoResults = document.querySelector('#demo-results');
 const euros = new Intl.NumberFormat('nl-NL', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0});
-for (let month = 0; month < 12; month++) {
-  demoMonth.add(new Option(monthNames.format(new Date(Date.UTC(2026, month, 1))), month));
-}
-
-// Convert cumulative chart points to month-to-month growth before applying cash flows.
-function projectedPath(points, start, months, balance, deposit) {
-  const path = [balance];
-  for (let offset = 0; offset < months; offset++) {
-    const month = (start + offset) % 12;
-    const previous = month ? 100 + points[month - 1].value : 100;
-    balance = (balance + deposit) * (100 + points[month].value) / previous;
-    path.push(balance);
-  }
-  return path;
-}
-
 const growthChart = document.querySelector('#growth-chart');
 const growthDate = document.querySelector('#growth-date');
 const compactEuro = new Intl.NumberFormat('en-IE', {
   style: 'currency', currency: 'EUR', notation: 'compact', maximumSignificantDigits: 3
 });
+const summaryAmount = amount => amount >= 1e6
+  ? '€' + (amount / 1e6).toFixed(1) + ' million'
+  : euros.format(amount);
 let growthData;
 
 function drawGrowth() {
   if (!growthData) return;
-  const { paths, start, period, months, dates } = growthData;
+  const { paths, months, dates } = growthData;
   growthChart.hidden = false;
   const width = growthChart.clientWidth;
   if (!width) return;
   const bottom = width < 420 ? 190 : 235;
   const left = 60, right = width - 10;
   const peak = Math.max(1, ...paths.flat());
-  const unit = 10 ** Math.floor(Math.log10(peak / 4));
-  const step = Math.ceil(peak / 4 / unit) * unit;
+  const intervals = 5;
+  const targetStep = peak * 1.05 / intervals;
+  const unit = 10 ** (Math.ceil(Math.log10(peak)) - 2);
+  const step = Math.ceil(targetStep / unit) * unit;
   const x = i => left + (right - left) * i / months;
-  const y = amount => bottom - (bottom - 14) * amount / (4 * step);
+  const y = amount => bottom - (bottom - 14) * amount / (intervals * step);
   growthChart.setAttribute('viewBox', '0 0 ' + width + ' ' + (bottom + 30));
   growthChart.replaceChildren();
   function add(tag, attrs, text) {
@@ -746,7 +632,7 @@ function drawGrowth() {
     growthChart.append(node);
     return node;
   }
-  for (let k = 0; k <= 4; k++) {
+  for (let k = 0; k <= intervals; k++) {
     const pos = y(k * step);
     add('line', {x1:left, x2:right, y1:pos, y2:pos, stroke:'var(--line)'});
     add('text', {x:left - 7, y:pos + 4, 'text-anchor':'end'}, compactEuro.format(k * step));
@@ -759,7 +645,7 @@ function drawGrowth() {
     add('text', {x:x(i), y:bottom + 21, 'text-anchor': !i ? 'start' : i === months ? 'end' : 'middle'}, label);
   }
   const colors = ['var(--green)', '#cbd0df', 'var(--accent)'];
-  const names = ['Total contributed', 'S&P 500', 'Our strategy'];
+  const names = ['Invested', 'S&P 500', 'Our strategy'];
   demoResults.replaceChildren();
   const values = paths.map((path, j) => {
     add('polyline', {points:path.map((amount,i)=>x(i)+','+y(amount)).join(' '),
@@ -777,15 +663,24 @@ function drawGrowth() {
   let currentMonth = months;
   function showPoint(i) {
     currentMonth = i;
-    const duration = [Math.floor(i/12), i%12].map((n,j) => n ? n + (j ? ' month' : ' year') + (n === 1 ? '' : 's') : '').filter(Boolean).join(' ');
-    const when = !i ? 'at the start' : long ? 'after ' + duration : 'by ' + dates[i-1];
-    growthDifference.textContent = euros.format(paths[2][i]) + ' with our strategy ' + when + '.';
+    const difference = paths[2][i] - paths[1][i];
+    const headline = document.createElement('strong');
+    const comparison = document.createElement('span');
+    headline.textContent = summaryAmount(paths[2][i]) + ' with our strategy';
+    comparison.textContent = Math.abs(difference) < .5 ? 'Equal to the S&P 500'
+      : summaryAmount(Math.abs(difference)) + (difference > 0 ? ' more' : ' less') + ' than the S&P 500';
+    growthDifference.replaceChildren(headline, comparison);
+    if (i) {
+      const now = new Date();
+      const end = new Date(Date.UTC(now.getFullYear(), now.getMonth() + i, 1));
+      const date = long ? monthNames.format(end) + ' ' + end.getUTCFullYear() : dates[i-1];
+      headline.textContent += ' by ' + date.replace(' ', '\u00a0');
+    }
     guide.setAttribute('x1',x(i));
     guide.setAttribute('x2',x(i));
     guide.setAttribute('opacity',i===months ? 0 : .6);
-    growthDate.textContent = !i ? 'Starting balance' : long
-      ? 'After ' + [Math.floor(i/12), i%12].map((n,j) => n ? n + (j ? ' month' : ' year') + (n === 1 ? '' : 's') : '').filter(Boolean).join(' · ')
-      : 'End of ' + dates[i-1];
+    growthDate.hidden = long;
+    growthDate.textContent = long ? '' : 'Simulated · ' + dates[0] + ' – ' + dates.at(-1);
     paths.forEach((path,j)=>{
       markers[j].setAttribute('cx',x(i));
       markers[j].setAttribute('cy',y(path[i]));
@@ -818,10 +713,9 @@ const longRange = document.querySelector('#demo-long');
 const growthDifference = document.querySelector('#growth-difference');
 const rateFields = [document.querySelector('#fund-rate'), document.querySelector('#strategy-rate')];
 const ratePreset = document.querySelector('#rate-preset');
-function updateMoneyDemo(period, series) {
+function updateMoneyDemo() {
   const annual = backtestPerformance[universe.value];
-  const today = new Date();
-  const finalYear = 2026, finalMonth = 10;
+
   function applyRatePreset() {
     const preset = ratePreset.value;
     const rows = preset === 'average' ? annual : annual.filter(([year]) => year === preset);
@@ -836,7 +730,7 @@ function updateMoneyDemo(period, series) {
   ratePreset.onchange = applyRatePreset;
   function calculate() {
     const long = longRange.getAttribute('aria-pressed') === 'true';
-    demoMonth.disabled = demoYear.disabled = long;
+    demoStart.disabled = long;
     document.querySelector('#rate-panel').hidden = !long;
     for (const field of rateFields) {
       const marker = field.parentElement.querySelector('span');
@@ -852,24 +746,18 @@ function updateMoneyDemo(period, series) {
       demoResults.textContent = invalidRate ? 'Enter annual returns of −100% or higher.' : 'Enter amounts from €0 to €100,000,000.';
       return;
     }
-    const year = Number(demoYear.value), month = Number(demoMonth.value);
     const balance = demoBalance.valueAsNumber, deposit = demoDeposit.valueAsNumber;
-    const dates = [];
-    if (!long) for (let y=year; y<=finalYear; y++) for (let m=(y===year ? month : 0); m <= (y===finalYear ? finalMonth : 11); m++) dates.push({year:y, month:m});
-    if (!long && !dates.length) {
-      growthData = null; growthChart.hidden = true; growthDate.textContent = growthDifference.textContent = '';
-      demoResults.textContent = 'Choose a starting month before the latest completed month.'; return;
-    }
+    const dates = long ? [] : historyMonths.slice(demoStart.selectedIndex);
     const months = long ? 360 : dates.length;
     const contributions = Array.from({length: months + 1}, (_, i) => balance + i * deposit);
     const paths = long ? rateFields.map(field => {
       const factor = (1 + field.valueAsNumber / 100) ** (1 / 12), path = [balance];
       for (let i=0; i<months; i++) path.push((path[i] + deposit) * factor);
       return path;
-    }) : [2,1].map((rateIndex, index) => {
+    }) : [1,2].map(column => {
       const path = [balance];
       for (const {year:y,month:m} of dates) {
-        const rows = monthlyPerformance[y], column = index + 1;
+        const rows = monthlyPerformance[y];
         const factor = rows[m][column] / (1000 + (m ? rows[m-1][column] : 0));
         path.push((path.at(-1) + deposit) * factor);
       }
@@ -879,7 +767,7 @@ function updateMoneyDemo(period, series) {
       growthData = null; growthChart.hidden = true; growthDifference.textContent = growthDate.textContent = '';
       demoResults.textContent = 'Try a smaller annual return.'; return;
     }
-    growthData = { paths: [contributions, ...paths], start:month, period, months,
+    growthData = { paths: [contributions, ...paths], months,
       dates: dates.map(d => monthNames.format(new Date(Date.UTC(d.year,d.month,1))) + ' ' + d.year) };
     drawGrowth();
   }
@@ -887,7 +775,7 @@ function updateMoneyDemo(period, series) {
     shortRange.setAttribute('aria-pressed', String(button === shortRange));
     longRange.setAttribute('aria-pressed', String(button === longRange)); calculate();
   };
-  for (const field of [demoYear, demoMonth, demoBalance, demoDeposit]) field.oninput = calculate;
+  for (const field of [demoStart, demoBalance, demoDeposit]) field.oninput = calculate;
   for (const field of rateFields) field.oninput = () => {
     ratePreset.value = 'custom';
     calculate();
@@ -895,14 +783,7 @@ function updateMoneyDemo(period, series) {
   applyRatePreset();
 }
 
-for (const arrow of document.querySelectorAll('[data-year-step]')) {
-  arrow.addEventListener('click', () => {
-    const years = [...performanceBody.querySelectorAll('.performance-period')].reverse();
-    const current = years.findIndex(year => year.getAttribute('aria-pressed') === 'true');
-    years[current + Number(arrow.dataset.yearStep)]?.click();
-  });
-}
-performanceBody.querySelector('.performance-period').click();
+updateMoneyDemo();
 
 const returnMode = document.querySelector('.return-mode');
 const returnHeader = returnMode.parentElement;
@@ -1231,6 +1112,7 @@ function addDetails(node,make) {
     const details=make();
     button.hidden=!details;
     if (!details) return;
+    button.classList.toggle("single-signal", node === historyPanel && selectedSignal?.events?.length === 1);
     button.textContent=details.text+'  ›';
     button.onclick=()=>{
       stopRotation();
