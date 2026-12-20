@@ -355,7 +355,8 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
 
 .mobile-nav{display:none}
-@media(max-width:600px){
+@media(max-width:720px){
+  header .navlinks{display:none}
   .mobile-nav{display:block;position:relative;margin-left:auto}
   nav>.mobile-nav + button{margin-left:0}
   .mobile-nav summary{list-style:none;cursor:pointer;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.85rem}
@@ -1485,10 +1486,25 @@ main > section[id] > p,
 }
 
 .aurora-wordmark {
+  line-height: 1.15;
+  font-size: 21px;
   font-family: Inter, system-ui, sans-serif;
-  font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -.035em;
+}
+
+.aurora-wordmark small {
+  display:block;
+  color:#d5b2ff;
+  font-size:.51em;
+  font-weight:550;
+  letter-spacing:0;
+  margin-top:2px;
+}
+@media (max-width:380px) {
+  .aurora-brand {gap:4px}
+  .aurora-brand svg {width:34px;height:34px}
+  .aurora-wordmark {font-size:17px}
 }
 
 #formula > .section-head + p { text-wrap: pretty; }
@@ -1520,7 +1536,6 @@ main > section[id] > p,
 #growth-chart { display:block; width:100%; height:auto; margin:16px 0 8px; touch-action:pan-y; }
 #growth-chart[hidden] { display:none; }
 #growth-chart text { fill:var(--muted); font-size:11px; }
-.growth-date { font-size:.84rem; font-weight:600; text-align:right; color:var(--muted); }
 #demo-results { margin-top:6px; }
 #demo-results div { align-items:center; gap:7px; justify-content:flex-start; }
 #demo-results div::before { content:""; width:9px; height:9px; background:var(--series); border-radius:50%; }
@@ -1553,7 +1568,7 @@ main > section[id] > p,
 #closed-readout { font-size:.8rem; margin-top:4px; color:var(--text); font-variant-numeric:tabular-nums; }
 .closed-chart svg { touch-action:pan-y; cursor:crosshair; height:auto; }
 .closed-chart svg text { font-size:var(--axis-size); }
-.closed-chart svg .trade-label { font-size:clamp(13px, 2vw, 15px); }
+
 @media(max-width:600px){
   .closed-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   #signalen table tbody tr { grid-template-columns:minmax(0,1fr) max(4.3rem,28%) max(5.2rem,30%); column-gap:4px; padding-inline:12px; }
@@ -2007,7 +2022,7 @@ main > section[id] > p,
   #signalen :is(.closed-chart,.signal-chart-panel) {contain:size}
   #signalen .closed-table tr {grid-template-columns:1.55fr 1fr 1fr .95fr minmax(84px,1.3fr)}
   #signalen .closed-table td:first-child small {display:block;overflow-wrap:normal;line-height:1.2}
-  #signalen .trade-chart-heading #closed-title {grid-column:1/-1}
+  #signalen .trade-chart-heading #closed-title {grid-area:1/2;align-self:center}
   #signalen .trade-chart-heading #closed-readout {grid-row:1}
   #signalen .table-wrap .signal-table td.signal-context {padding:0;text-align:left}
 }
@@ -2180,9 +2195,6 @@ main > section[id] > p,
   #signalen .signal-filters {grid-template-columns:1fr}
   #signalen .filter-toggle {justify-content:center;min-height:36px}
 }
-.replay-detail {align-self:flex-start;display:block;width:fit-content;margin-top:6px;border:0;background:none;color:var(--accent);padding:3px 0;font-size:.8rem;cursor:pointer}
-.replay-detail:hover {text-decoration:underline}
-.replay-detail[hidden] {display:none}
 #dialog-body p {white-space:pre-line}
 
 
@@ -2215,12 +2227,12 @@ main > section[id] > p,
   gap:2px;justify-self:stretch;text-align:left;white-space:normal;
   font-size:.78rem;line-height:1.4;margin:0;max-width:none;height:auto;
 }
-#closed-readout .trade-fill {display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-#closed-readout .trade-fill::before {content:'';background:var(--green);width:7px;height:7px;border-radius:50%}
+:is(#closed-readout,.chart-signal-meta) .trade-fill {display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+:is(#closed-readout,.chart-signal-meta) .trade-fill::before {content:'';background:var(--green);width:7px;height:7px;border-radius:50%}
 
-#closed-readout .trade-fill {font-variant-numeric:tabular-nums}
-#closed-readout .trade-fill.sell::before {background:#ffabb5}
-#closed-readout .trade-fill small {color:var(--muted);font-size:.94em}
+:is(#closed-readout,.chart-signal-meta) .trade-fill {font-variant-numeric:tabular-nums}
+:is(#closed-readout,.chart-signal-meta) .trade-fill.sell::before {background:#ffabb5}
+:is(#closed-readout,.chart-signal-meta) .trade-fill small {color:var(--muted);font-size:.94em}
 @media(max-width:600px){
   #signalen .closed-chart .trade-chart-heading #closed-readout {font-size:.74rem;column-gap:10px}
   #signalen .closed-chart .trade-chart-heading #closed-title {font-size:.92rem}
@@ -2239,8 +2251,6 @@ main > section[id] > p,
   #signalen #recent-view .signal-chart-heading .chart-signal-meta {grid-row:2;align-self:start}
   #signalen .closed-chart .trade-chart-heading {row-gap:15px}
 }
-#recent-view .chart-signal-meta {border-color:transparent;background:#21392f}
-#recent-view .chart-signal-meta:has(.sell-key) {background:#3a2531}
 @media(min-width:1024px) {
   #signalen .closed-chart .trade-chart-heading {row-gap:10px;margin-bottom:0}
   #signalen .closed-chart .trade-chart-heading #closed-readout {
@@ -2253,17 +2263,15 @@ main > section[id] > p,
 }
 @media(max-width:600px){
   #signalen .closed-chart .fill-guide.intermediate {stroke-opacity:.6}
-  #signalen #closed-readout .trade-fill {display:grid;grid-template-columns:7px 2em 5em max-content;gap:6px;justify-content:start}
-  #closed-readout .fill-price {text-align:right}
-  #closed-readout .trade-fill small {margin-left:6px}
+  #signalen :is(#closed-readout,.chart-signal-meta) .trade-fill {display:grid;grid-template-columns:7px 2em 5em max-content;gap:6px;justify-content:start}
+  :is(#closed-readout,.chart-signal-meta) .fill-price {text-align:right}
+  :is(#closed-readout,.chart-signal-meta) .trade-fill small {margin-left:6px}
   #signalen {--mobile-chart:clamp(250px,78vw,360px)}
   #signalen .closed-chart .trade-chart-heading {grid-template-rows:minmax(40px,auto) auto}
   #signalen .closed-chart .trade-chart-heading #closed-readout {grid-template-rows:repeat(5,1.4em)}
   #signalen .closed-chart svg {flex:none;height:var(--mobile-chart)}
   #signalen .signal-chart-panel {height:auto}
   #signalen .signal-chart-heading {min-height:131px}
-  #signalen .signal-chart-panel .replay-detail {order:1}
-  #recent-view .replay-detail.single-signal {display:none}
   #signalen .signal-hover-readout {order:2}
   /* The SVG includes 34px more above the plot and 5px more below it. */
   #signalen .signal-chart-plot {order:3;flex:none;height:calc(var(--mobile-chart) - 39px);margin-bottom:5px}
@@ -2300,7 +2308,7 @@ main > section[id] > p,
   overflow:hidden;
 }
 #signalen #recent-view #chart-context {grid-area:3/1;margin:0}
-#signalen #recent-view .signal-chart-heading .chart-signal-meta {grid-area:1/2/4/3;justify-self:end;align-self:start}
+#signalen #recent-view .signal-chart-heading .chart-signal-meta {border:1px solid #94e1ba80;background:#94e1ba16;padding:7px 10px;text-align:left;font-size:.78rem;line-height:1.4;grid-area:2/2/4/3;justify-self:end;align-self:start}
 @media(min-width:1024px) and (max-width:1180px){
   #signalen #recent-view #signal-chart-title {font-size:.9rem;line-height:1.04}
 }
@@ -2362,7 +2370,6 @@ main > section[id] > .section-head > p { color: #e2dbee; }
 @media (min-width: 470px) {
   .money-demo .demo-range button { min-height: 0; }
 }
-.money-demo #growth-date { text-align:left; margin:10px 0 0; font-weight:400; }
 
 #growth-difference strong, #growth-difference span { display:block; }
 #growth-difference strong { font-size:1.13em; }
@@ -2396,24 +2403,44 @@ main > section[id] > .section-head > p { color: #e2dbee; }
 }
 #signalen .closed-chart .trade-chart-heading #closed-readout {
   grid-area:1 / 2 / 3;
-  align-self:start;
+  align-self:end;
   justify-self:end;
-  grid-template-rows:repeat(2,1.4em);
+  grid-template-rows:auto auto auto;
   grid-template-columns:max-content;
   gap:3px;
   line-height:1.4;
+  padding:8px 12px;
+  border:1px solid #bba2ff88;
+  border-radius:10px;
+  background:#ad88ff17;
+  transform:translateY(14px);
+  z-index:1;
 }
-#signalen #closed-readout .trade-fill {
+#signalen .closed-chart svg {overflow:visible}
+#closed-readout .trade-return {text-align:center;font-size:1.08em;margin-top:3px}
+#closed-readout .trade-return span {color:var(--green)}
+#signalen #recent-view .signal-chart-heading .chart-signal-meta:has(.sell) {
+  border-color:#ffabb580;background:#ffabb516;
+}
+#signalen :is(#closed-readout,.chart-signal-meta) .trade-fill {
   display:grid;
   grid-template-columns:7px 2em 5em max-content;
   gap:5px;
 }
-#closed-readout .fill-price {text-align:right}
+:is(#closed-readout,.chart-signal-meta) .fill-price {text-align:right}
 @media(max-width:600px) {
-  #signalen .closed-chart .trade-chart-heading {min-height:131px;grid-template-rows:48px auto}
-  #signalen .closed-chart .trade-chart-heading #closed-title {grid-column:1/-1}
-  #signalen .closed-chart .trade-chart-heading #closed-readout {grid-row:1}
+  #signalen .closed-chart .trade-chart-heading {min-height:131px;grid-template-columns:auto 1fr;grid-template-rows:42px auto}
+  #signalen .closed-chart .trade-chart-heading #closed-title {grid-area:1/2;align-self:center}
+  #signalen .closed-chart .trade-chart-heading #closed-readout {grid-area:2/1/3/-1;padding:6px 9px}
 }
 #fund-comparison { position:relative; }
 #fund-comparison .benefit-info { position:static; vertical-align:middle; }
 #fund-comparison #fund-info { left:0; right:auto; width:min(100%, 340px); max-width:100%; }
+
+@media(max-width:600px) {
+  #signalen #recent-view .signal-chart-heading .chart-signal-meta {font-size:.74rem}
+}
+@media (max-width:350px) {
+  header nav.wrap {gap:5px}
+  .aurora-brand svg {width:30px;height:30px}
+}

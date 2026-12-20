@@ -176,14 +176,24 @@ function setChartTitle(selector, ticker, name) {
   detail.textContent = ' · ' + name;
   document.querySelector(selector).replaceChildren(ticker, detail);
 }
+function signalRow(side, price, date) {
+  const item=document.createElement('span');
+  item.className='trade-fill '+side.toLowerCase();
+  item.textContent=side;
+  const amount=document.createElement('span');
+  amount.className='fill-price';
+  amount.textContent=typeof price === 'number' ? '$'+price.toFixed(2) : price;
+  item.append(amount);
+  const when=document.createElement('small');
+  when.textContent=signalTableDate.format(new Date(date));
+  item.append(when);
+  return item;
+}
 function drawSignalHistory(signal) {
   setChartTitle('#signal-chart-title', signal.ticker, signal.name);
   const side = signal.side || 'Buy';
   document.querySelector('#chart-context').textContent = signal.context || '';
-  const priceLabel = document.querySelector('#signal-chart-price');
-  priceLabel.textContent = side + ' signal · ' + signal.price;
-  priceLabel.className = side === 'Sell' ? 'sell-key' : 'buy-key';
-  document.querySelector('#signal-chart-time').textContent = signalDate.format(new Date(signal.date)) + ' · ' + signal.time + ' ' + (signal.zone || 'CET');
+  document.querySelector('.chart-signal-meta').replaceChildren(signalRow(side, signal.price, signal.date));
   historyChart.setAttribute('aria-label', (signal.bars ? 'Daily closes and recorded technical signal for ' : 'Illustrative one-year daily price line for ') + signal.ticker + ', ending at the selected ' + side.toLowerCase() + ' signal at ' + signal.price);
   if (historyPanel.closest("[hidden]")) return;
   const width = historyChart.clientWidth;
@@ -599,7 +609,6 @@ const demoDeposit = document.querySelector('#demo-deposit');
 const demoResults = document.querySelector('#demo-results');
 const euros = new Intl.NumberFormat('nl-NL', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0});
 const growthChart = document.querySelector('#growth-chart');
-const growthDate = document.querySelector('#growth-date');
 const compactEuro = new Intl.NumberFormat('en-IE', {
   style: 'currency', currency: 'EUR', notation: 'compact', maximumSignificantDigits: 3
 });
@@ -679,8 +688,6 @@ function drawGrowth() {
     guide.setAttribute('x1',x(i));
     guide.setAttribute('x2',x(i));
     guide.setAttribute('opacity',i===months ? 0 : .6);
-    growthDate.hidden = long;
-    growthDate.textContent = long ? '' : 'Simulated · ' + dates[0] + ' – ' + dates.at(-1);
     paths.forEach((path,j)=>{
       markers[j].setAttribute('cx',x(i));
       markers[j].setAttribute('cy',y(path[i]));
@@ -742,7 +749,7 @@ function updateMoneyDemo() {
     }
     const invalidRate = long && rateFields.some(field => !field.value || !field.validity.valid);
     if (invalidRate || [demoBalance, demoDeposit].some(field => !field.value || !field.validity.valid)) {
-      growthDifference.textContent = ''; growthData = null; growthChart.hidden = true; growthDate.textContent = '';
+      growthDifference.textContent = ''; growthData = null; growthChart.hidden = true;
       demoResults.textContent = invalidRate ? 'Enter annual returns of −100% or higher.' : 'Enter amounts from €0 to €100,000,000.';
       return;
     }
@@ -764,7 +771,7 @@ function updateMoneyDemo() {
       return path;
     });
     if (paths.some(path => !Number.isFinite(path.at(-1) * 100))) {
-      growthData = null; growthChart.hidden = true; growthDifference.textContent = growthDate.textContent = '';
+      growthData = null; growthChart.hidden = true; growthDifference.textContent = '';
       demoResults.textContent = 'Try a smaller annual return.'; return;
     }
     growthData = { paths: [contributions, ...paths], months,
@@ -908,51 +915,26 @@ function drawTrade() {
   add('polyline',{points:data.map(d=>x(d.date)+','+y(d.price)).join(' '),fill:'none',stroke:'#cbd0df','stroke-width':1.5});
   add('polyline',{points:data.filter(d=>d.date>=entry&&d.date<=exit).map(d=>x(d.date)+','+y(d.price)).join(' '),fill:'none',stroke:'var(--accent)','stroke-width':2});
   const {days,gain}=activeTrade;
-  const label=add('text',{class:'trade-label',y:16,fill:'var(--text)','font-weight':650,'text-anchor':'middle'});
-  const percent=document.createElementNS(tradePlot.namespaceURI,'tspan');
-  percent.setAttribute('fill','var(--green)');
+  const readout=document.querySelector('#closed-readout');
+  const label=document.createElement('strong');
+  label.className='trade-return';
+  const percent=document.createElement('span');
   percent.textContent=pct(gain);
-  label.append(percent, ' in '+days+(days===1?' day':' days'));
-  const labelWidth=label.getComputedTextLength();
-  const buyX=x(entry),sellX=x(exit);
-  const center=Math.max(labelWidth/2+4, Math.min(width-labelWidth/2-4, (buyX+sellX)/2));
-  label.setAttribute('x',center);
-  const span = sellX - buyX;
-  if (span > 0) {
-    add('path',{d:`M${buyX} 25H${sellX}`,fill:'none',stroke:'var(--accent)',
-      'stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round'});
-  }
+  const sellX=x(exit);
   const buys = activeTrade.buys || [{date:activeTrade.entry,price:activeTrade.buy}];
   const fills = buys.map(b => ({px:x(Date.parse(b.at || b.date)),py:y(b.price),color:'var(--green)'}));
   fills.push({px:sellX,py:y(activeTrade.sell),color:'#ffabb5'});
-  for (const [i,{px,py,color}] of fills.entries()) {
-    add('path',{class:i>0 && i<fills.length-1 ? 'fill-guide intermediate' : 'fill-guide',d:`M${px} 25V${py}`,fill:'none',stroke:color,'stroke-dasharray':'3 4'});
-  }
   for (const {px,py,color} of fills) add('circle',{cx:px,cy:py,r:4.5,fill:color});
   const marker=add('circle',{r:4,fill:'white',stroke:'#443561'});
-  const readout=document.querySelector('#closed-readout');
   let index=data.length-1;
   function clear(){
     shade.setAttribute('width',0);
     marker.setAttribute('visibility','hidden');
     readout.replaceChildren();
-    function transaction(side, price, date) {
-      const item=document.createElement('span');
-      item.className='trade-fill '+side.toLowerCase();
-      item.textContent=side;
-      const amount=document.createElement('span');
-      amount.className='fill-price';
-      amount.textContent='$'+price.toFixed(2);
-      item.append(amount);
-      const when=document.createElement('small');
-      when.textContent=signalTableDate.format(new Date(date));
-      item.append(when);
-      readout.append(item);
-    }
-    for (const buy of buys) transaction('Buy', buy.price, buy.at || buy.date);
-    transaction('Sell',activeTrade.sell,activeTrade.soldAt || activeTrade.exit);
-    readout.style.minHeight='';
-    readout.style.minHeight=readout.offsetHeight+'px';
+    for (const buy of buys) readout.append(signalRow('Buy', buy.price, buy.at || buy.date));
+    readout.append(signalRow('Sell',activeTrade.sell,activeTrade.soldAt || activeTrade.exit));
+    label.replaceChildren(percent, ' in '+days+(days===1?' day':' days'));
+    readout.append(label);
   }
   function showDay(i){
     index=Math.max(0,Math.min(i,data.length-1));
@@ -964,7 +946,7 @@ function drawTrade() {
     marker.setAttribute('cx',x(date));
     marker.setAttribute('cy',y(price));
     marker.setAttribute('visibility','visible');
-    readout.textContent=signalDate.format(d)+' · '+(data[index].side ? data[index].side+' ' : '')+'$'+price.toFixed(2);
+    label.textContent=signalDate.format(d)+' · '+(data[index].side ? data[index].side+' ' : '')+'$'+price.toFixed(2);
   }
   tradePlot.onpointermove=tradePlot.onpointerdown=e=>{
     const rect=tradePlot.getBoundingClientRect();
@@ -983,6 +965,15 @@ function drawTrade() {
     }
   };
   clear();
+  const box=readout.getBoundingClientRect(), plot=tradePlot.getBoundingClientRect();
+  const edge=(box.bottom-plot.top)*tradePlot.clientHeight/plot.height;
+  const corner=(box.left-plot.left)*width/plot.width+10;
+  const firstDot=tradePlot.querySelector('circle');
+  for (const {px,py,color} of fills) {
+    const guide=add('path',{class:'fill-guide',d:`M${Math.max(corner,px)} ${edge}H${px}V${py}`,
+      fill:'none',stroke:color,'stroke-dasharray':'3 4'});
+    tradePlot.insertBefore(guide,firstDot);
+  }
 }
 new ResizeObserver(drawTrade).observe(tradePlot);
 window.addEventListener('resize', drawTrade);
@@ -1105,31 +1096,6 @@ examples.splice(0, examples.length, ...pairs);
 document.querySelector('#signalen').classList.add('sector-replay');
 empty.textContent='No matching signals.';
 document.querySelector('#recent-view table').setAttribute('aria-label','Backtested signals, most recent per side and ticker each day');
-const dateTime = at => signalTableDate.format(new Date(at))+' · '+timeFmt.format(new Date(at));
-function addDetails(node,make) {
-  const button=document.createElement('button');
-  button.className='replay-detail';
-  button.type='button';
-  (node===historyPanel ? node : node.parentNode).append(button);
-  node.addEventListener('selectionchange',()=>{
-    const details=make();
-    button.hidden=!details;
-    if (!details) return;
-    button.classList.toggle("single-signal", node === historyPanel && selectedSignal?.events?.length === 1);
-    button.textContent=details.text+'  ›';
-    button.onclick=()=>{
-      stopRotation();
-      show(details.title,details.lines.join('\n'));
-    };
-  });
-}
-addDetails(historyPanel,()=>{
-  const s=selectedSignal;
-  if (!s?.events) return;
-  return {text:s.events.length===1?'View signal details':'View all '+s.events.length+' signals that day',title:s.ticker+' · '+s.side+' signals',
-    lines:[...s.events.map(e=>dateTime(e.at)+' · '+usd.format(e.price)),'',
-      'The latest signal for each ticker, side and trading day is shown. Times and prices reflect the strategy decision. Simulated fills can differ.']};
-});
 render();
 
 })();
