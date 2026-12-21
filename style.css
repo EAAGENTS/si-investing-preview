@@ -2444,3 +2444,20 @@ main > section[id] > .section-head > p { color: #e2dbee; }
   header nav.wrap {gap:5px}
   .aurora-brand svg {width:30px;height:30px}
 }
+
+.signal-plan h3 { display:flex; flex-wrap:wrap; align-items:center; gap:6px; justify-content:space-between; }
+.plan-badge { font-size:.7rem; font-weight:600; padding:3px 8px; border-radius:20px; color:var(--muted); background:var(--line); }
+.signal-plan .plan-waitlist { color:var(--accent); background:transparent; border-color:#c0aaff80; }
+.signal-plan .plan-waitlist:hover { background:#c0aaff12; }
+@media (min-width:860px) {
+  .signal-plans { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:0; }
+  .signal-plan { display:grid; grid-template-rows:subgrid; grid-row:span 6; padding:16px; }
+  .signal-plan .plan-features { font-size:.94rem; }
+}
+@media (max-width:859px) {
+  .signal-plans { grid-template-columns:1fr; max-width:460px; margin-inline:auto; }
+}
+@media (min-width:1024px) {
+  main.wrap > section#plans { max-width:55rem; }
+  #plans > .section-head { max-width:var(--reading-width); margin-inline:auto; }
+}

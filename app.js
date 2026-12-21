@@ -1099,3 +1099,6 @@ document.querySelector('#recent-view table').setAttribute('aria-label','Backtest
 render();
 
 })();
+document.querySelector('.plan-waitlist')?.addEventListener('click', () => {
+  show('Autopilot is coming soon', 'The waitlist isn’t open yet. No details have been collected.');
+});
