@@ -1100,5 +1100,22 @@ render();
 
 })();
 document.querySelector('.plan-waitlist')?.addEventListener('click', () => {
-  show('Autopilot is coming soon', 'The waitlist isn’t open yet. No details have been collected.');
+  show('Autopilot is coming soon', 'Join our WhatsApp community for free or become a member to receive signals and get notified when Autopilot launches. No separate signup is needed.');
+  const actions = document.createElement('div');
+  actions.className = 'autopilot-actions';
+  for (const [plan, label] of [
+    [freeButton, 'Start free ↗'],
+    [document.querySelector('#plans .plan-member'), 'Become a member · €9/month ↗']
+  ]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = plan.className;
+    button.textContent = label;
+    button.onclick = () => {
+      dialog.close();
+      plan.click();
+    };
+    actions.append(button);
+  }
+  document.querySelector('#dialog-body').append(actions);
 });

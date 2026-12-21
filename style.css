@@ -285,12 +285,12 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .plan-included{color:var(--green);font-weight:700}
 .plan-excluded{color:#ef8795;font-weight:700}
 
-.signal-plan .plan-action{display:inline-flex;align-items:center;margin-top:16px;padding:9px 13px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#181127;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+:is(.signal-plan,.autopilot-actions) .plan-action{display:inline-flex;align-items:center;margin-top:16px;padding:9px 13px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#181127;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
 
 .signal-plan .plan-whatsapp{gap:8px;background:var(--accent);border-color:var(--accent);color:#181127}
-.signal-plan .plan-member{background:#e8c879;border-color:#e8c879;color:#241b0a}
+:is(.signal-plan,.autopilot-actions) .plan-member{background:#e8c879;border-color:#e8c879;color:#241b0a}
 
-.signal-plan .plan-action{width:100%;min-height:44px;justify-content:center;text-align:center;white-space:nowrap}
+:is(.signal-plan,.autopilot-actions) .plan-action{width:100%;min-height:44px;justify-content:center;text-align:center;white-space:nowrap}
 
 .signal-plan .plan-whatsapp .community-mark{color:#181127}
 
@@ -2477,3 +2477,5 @@ main > section[id] > .section-head > p { color: #e2dbee; }
 @media (max-width:380px) {
   #plans .broker-note { font-size:.8125rem; }
 }
+.autopilot-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+.autopilot-actions button.plan-action { flex:1 0 auto; width:auto; max-width:100%; margin:0; white-space:normal; }
