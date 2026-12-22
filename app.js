@@ -71,7 +71,7 @@ function render() {
     (ticker.toLowerCase().includes(query) || name.toLowerCase().includes(query));
   updateFilterControls();
   if (!document.querySelector('#trades-view').hidden) {
-    const ranked = examples.filter(matchesFilters);
+    const ranked = examples.filter(trade => trade.gain > 0 && matchesFilters(trade));
     ranked.sort((a,b) => displayedReturn(b) - displayedReturn(a));
     renderTrades(ranked.slice(0, 3));
     return;
