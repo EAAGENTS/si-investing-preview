@@ -1579,11 +1579,16 @@ main > section[id] > p,
 .closed-chart svg text { font-size:var(--axis-size); }
 
 @media(max-width:600px){
-  .closed-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  #signalen .closed-table thead { display:block; }
+  #signalen .closed-table thead tr {
+    display:grid; height:48px; align-items:center; background:#292637;
+    border-bottom:1px solid var(--line); padding-bottom:8px;
+  }
+  #signalen .closed-table th {padding:0;border:0;color:var(--text);font-size:clamp(11px,3vw,13px)}
+  #signalen .closed-table th:first-child {position:absolute;clip-path:inset(50%);width:1px}
   #signalen table tbody tr { grid-template-columns:minmax(0,1fr) max(4.3rem,28%) max(5.2rem,30%); column-gap:4px; padding-inline:12px; }
   .closed-table tbody tr { display:grid; padding-block:11px; row-gap:12px; border-bottom:1px solid var(--line); }
   .closed-table tbody td,.closed-table tbody td:first-child { width:auto; padding:0 2px; text-align:center; border:0; }
-  .closed-table td[data-label]::before { content:attr(data-label); display:block; font-size:.69rem; color:#c6c6d6; font-weight:500; }
   .closed-chart { padding:12px; }
 }
 
@@ -1846,7 +1851,6 @@ main > section[id] > p,
     grid-template-columns:repeat(4,minmax(0,1fr));
   }
   #signalen .closed-table tbody td[data-label] { padding:0; line-height:1.4; }
-  #signalen .closed-table tbody td[data-label]::before { margin-bottom:2px; }
   #signalen .signal-table tbody tr {
     grid-template-columns:minmax(0,1fr) 4.65rem 4.45rem;
     grid-template-rows:auto auto auto;
@@ -1900,14 +1904,13 @@ main > section[id] > p,
 .return-mode:hover, .return-mode:focus-visible { background:#584477; color:white; }
 .return-mode:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 @media(max-width:600px) {
-  #signalen .closed-table tbody tr { grid-template-columns:1fr 1fr 1fr minmax(90px,1fr); }
-  #signalen .closed-table td:has(.return-mode)::before { display:none; }
+  #signalen .closed-table :is(thead,tbody) tr { grid-template-columns:1fr 1fr .9fr minmax(90px,1.15fr); column-gap:3px; padding-inline:8px; }
   .return-mode {
     position:relative;
     display:flex;
     width:90px;
     padding:4px 5px;
-    margin:-4px auto -2px;
+    margin:0 auto; height:32px;
     font-size:.66rem;
     line-height:1.4;
     gap:2px;
@@ -2545,3 +2548,17 @@ main > section[id] > .section-head > p { color: #e2dbee; }
   grid-template-columns:7px 2em minmax(6em,max-content) minmax(5.7em,max-content);
 }
 #recent-view .chart-signal-meta .trade-fill small {text-align:right}
+
+@media(max-width:720px) {
+  header .mobile-nav summary, header .nav-start {
+    width:clamp(78px,23vw,100px);
+    padding-inline:2px;
+    text-align:center;
+  }
+  header .mobile-nav summary {border-color:#bcbccd}
+}
+@media(max-width:600px) {
+  #signalen :is(.closed-table,.signal-table) tbody:not(.locked-preview) tr {
+    min-height:76px;row-gap:4px;align-content:center;
+  }
+}

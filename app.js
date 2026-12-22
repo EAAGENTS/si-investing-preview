@@ -808,7 +808,6 @@ function updateMoneyDemo() {
 updateMoneyDemo();
 
 const returnMode = document.querySelector('.return-mode');
-const returnHeader = returnMode.parentElement;
 const returnLabel = returnMode.querySelector('span');
 let dailyRanking = false;
 const mobileReturns = matchMedia('(max-width:600px)');
@@ -816,12 +815,6 @@ function displayedReturn(trade) {
   if (!dailyRanking) return trade.gain;
   return Math.expm1(Math.log1p(trade.gain) / Math.max(1, trade.days));
 }
-function positionReturnMode() {
-  const firstCell = closedTable.rows[0]?.cells[4];
-  const target = mobileReturns.matches && firstCell ? firstCell : returnHeader;
-  if (returnMode.parentElement !== target) target.prepend(returnMode);
-}
-mobileReturns.addEventListener('change', positionReturnMode);
 returnMode.addEventListener('click', event => {
   event.stopPropagation();
   stopRotation();
@@ -1025,7 +1018,6 @@ function renderTrades(matches) {
   document.querySelector('.closed-chart').hidden = !matches.length;
   if (!matches.length) {
     activeTrade = null;
-    positionReturnMode();
     return;
   }
   for (const trade of matches) {
@@ -1063,7 +1055,6 @@ function renderTrades(matches) {
       });
     };
   }
-  positionReturnMode();
   displayTrade(matches.includes(activeTrade) ? activeTrade : matches[0]);
 }
 
