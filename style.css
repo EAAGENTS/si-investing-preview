@@ -2432,6 +2432,8 @@ main > section[id] > .section-head > p { color: #e2dbee; }
 #signalen .closed-chart svg {overflow:visible}
 #closed-readout .trade-return {text-align:center;font-size:1.08em;margin-top:3px}
 #closed-readout .trade-return span {color:var(--green)}
+.closed-table td:last-child.negative,
+#closed-readout .trade-return span.negative {color:#ffabb5}
 #signalen #recent-view .signal-chart-heading .chart-signal-meta:has(.sell) {
   border-color:#ffabb580;background:#ffabb516;
 }

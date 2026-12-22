@@ -923,6 +923,7 @@ function drawTrade() {
   const label=document.createElement('strong');
   label.className='trade-return';
   const percent=document.createElement('span');
+  percent.classList.toggle('negative', gain < 0);
   percent.textContent=pct(gain);
   const sellX=x(exit);
   const buys = activeTrade.buys || [{date:activeTrade.entry,price:activeTrade.buy}];
@@ -1026,7 +1027,9 @@ function renderTrades(matches) {
     }
     row.insertCell().textContent = trade.days;
     const value = displayedReturn(trade);
-    row.insertCell().textContent = dailyRanking
+    const returnCell = row.insertCell();
+    returnCell.classList.toggle('negative', value < 0);
+    returnCell.textContent = dailyRanking
       ? (value > 0 ? '+' : '') + (100 * value).toFixed(2) + '%'
       : pct(value);
     ['ETF','Buy','Sell','Days held',returnLabel.textContent].forEach((label,i)=>{
