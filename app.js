@@ -169,6 +169,7 @@ document.querySelectorAll('[data-all]').forEach(control => control.addEventListe
 }));
 // Map the adjacent rows into plot coordinates, accounting for desktop zoom.
 function signalGrid(plot, top, bottom, labelY) {
+  top = Math.max(top, 30); // Keep the hover date and price above the plotted lines.
   const fallback = {top, bottom, labelY};
   if (!splitLayout.matches) return fallback;
   const view = plot.closest('[id$="-view"]');
@@ -177,9 +178,12 @@ function signalGrid(plot, top, bottom, labelY) {
   const rect = plot.getBoundingClientRect();
   if (!first || !locked || !rect.height) return fallback;
   const y = node => (node.getBoundingClientRect().top - rect.top) * plot.clientHeight / rect.height;
-  const start = Math.max(top, y(first));
+  const start = y(first);
   const end = Math.min(bottom, y(locked));
-  if (end - start < 120) return fallback;
+  if (start < 0 || end - start < 120) return fallback;
+  // Anchor the hover label to the same row boundary as the upper gridline.
+  const hover = view.querySelector('.signal-hover-readout');
+  hover.style.setProperty('--first-row', (start - y(hover)) + 'px');
   return {top:start, bottom:end, labelY:Math.min(labelY,end + locked.getBoundingClientRect().height * plot.clientHeight / rect.height / 2 + 4)};
 }
 function setChartTitle(selector, ticker, name) {
@@ -341,6 +345,7 @@ function hideSignalHover() {
 historyChart.addEventListener('pointermove', showSignalTooltip);
 historyChart.addEventListener('pointerdown', showSignalTooltip);
 historyChart.addEventListener('pointerleave', hideSignalHover);
+historyChart.addEventListener('pointercancel', hideSignalHover);
 new ResizeObserver(() => { if (selectedSignal && historyChart.clientWidth) drawSignalHistory(selectedSignal); }).observe(historyChart);
 search.addEventListener('input', render);
 Object.values(filterButtons).flat().forEach(button => button.addEventListener('click', () => {
@@ -944,15 +949,17 @@ function drawTrade() {
   for (const {px,py,color} of fills) add('circle',{cx:px,cy:py,r:4.5,fill:color});
   const marker=add('circle',{r:4,fill:'white',stroke:'#443561'});
   let index=data.length-1;
+  const tooltip=document.querySelector('#trade-tooltip');
   function clear(){
     shade.setAttribute('width',0);
     marker.setAttribute('visibility','hidden');
-    readout.replaceChildren();
-    for (const buy of buys) readout.append(signalRow('Buy', buy.price, buy.at || buy.date));
-    readout.append(signalRow('Sell',activeTrade.sell,activeTrade.soldAt || activeTrade.exit));
-    label.replaceChildren(percent, ' in '+days+(days===1?' day':' days'));
-    readout.append(label);
+    tooltip.hidden=true;
   }
+  readout.replaceChildren();
+  for (const buy of buys) readout.append(signalRow('Buy', buy.price, buy.at || buy.date));
+  readout.append(signalRow('Sell',activeTrade.sell,activeTrade.soldAt || activeTrade.exit));
+  label.replaceChildren(percent, ' in '+days+(days===1?' day':' days'));
+  readout.append(label);
   function showDay(i){
     index=Math.max(0,Math.min(i,data.length-1));
     const {date,price}=data[index],d=new Date(date);
@@ -963,7 +970,8 @@ function drawTrade() {
     marker.setAttribute('cx',x(date));
     marker.setAttribute('cy',y(price));
     marker.setAttribute('visibility','visible');
-    label.textContent=signalDate.format(d)+' · '+(data[index].side ? data[index].side+' ' : '')+'$'+price.toFixed(2);
+    tooltip.hidden=false;
+    tooltip.textContent=signalDate.format(d)+' · '+(data[index].side ? data[index].side+' ' : '')+'$'+price.toFixed(2);
   }
   tradePlot.onpointermove=tradePlot.onpointerdown=e=>{
     const rect=tradePlot.getBoundingClientRect();
