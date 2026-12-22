@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innovestor — Signals</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=aurora-1">
-<link rel="stylesheet" href="style.css?v=pricing-3">
-<script src="app.js?v=autopilot-1" defer></script>
+<link rel="stylesheet" href="style.css?v=return-switch-1">
+<script src="app.js?v=return-switch-1" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -30,7 +30,7 @@
     <div class="intro-copy">
     <h1>Buy &amp; Sell Signals<br>for Stocks &amp; ETFs</h1>
     <div class="intro-result">
-      <p class="intro-result-main"><strong class="intro-result-value"><span data-sector-return="signal">12.8%</span> portfolio return · 2026<a class="performance-note-link" href="#performance" aria-label="See January–November 2026 portfolio backtest">*</a></strong></p>
+      <p class="intro-result-main"><strong class="intro-result-value"><span data-sector-return="signal">13.4%</span> portfolio return · 2026<a class="performance-note-link" href="#performance" aria-label="See January–November 2026 portfolio backtest">*</a></strong></p>
     </div>
     <p class="intro-goal">Let’s beat the S&amp;P 500 again!</p>
     <ul class="intro-benefits">
@@ -54,7 +54,7 @@
   <section id="signalen">
     <div class="section-head">
       <h2>Signals in action</h2>
-      <p><span class="subtitle-full">See top and latest signals members got via WhatsApp.</span><span class="subtitle-short">Signal returns are before fees.</span></p>
+      <p><span class="subtitle-full">Simulated stock and ETF signals · Jan–Nov 2026 · Before fees</span><span class="subtitle-short">Simulated signals · Before fees</span></p>
     </div>
     <div class="demo-range trade-switch" role="group" aria-label="Signal view">
       <button type="button" aria-controls="trades-view" aria-pressed="true">
@@ -162,12 +162,12 @@
       <div class="table-wrap">
         <table class="closed-table" aria-label="Simulated buy signals ranked by price return before fees">
           <thead><tr><th>Stock / ETF</th><th>Buy</th><th>Sell</th><th>Days held</th><th aria-sort="descending">
-            <label class="return-mode">
-              <select aria-label="Rank and display returns by">
-                <option value="total">Total return</option>
-                <option value="daily">Daily return</option>
-              </select>
-            </label>
+            <button type="button" class="return-mode" title="Switch to daily return" aria-label="Total return. Switch to daily return">
+                <span>Total return</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 11a9 9 0 0 1 16-5l2 3m0-6v6h-6M21 13a9 9 0 0 1-16 5l-2-3m0 6v-6h6"/>
+                </svg>
+              </button>
           </th></tr></thead>
           <tbody></tbody>
         <tbody class="locked-preview"><tr>
@@ -210,8 +210,8 @@
     <p id="monthly-example">Suppose you set aside the same amount from your income each month to invest.</p>
     <p id="fund-comparison">A common approach is to buy and hold an S&amp;P 500 index fund.&nbsp;<span class="benefit-info"><button type="button" class="benefit-info-button" aria-label="What is the S&amp;P 500?" aria-describedby="fund-info" aria-expanded="false">i</button><span class="benefit-tooltip" id="fund-info" hidden>The S&amp;P 500 tracks 500 leading U.S. companies.</span></span></p>
     <p style="margin-bottom: 12px">But could you do better?</p>
-    <p id="core-strategy">Our core strategy moves money between 11 sector ETFs that draw from the same pool of stocks as the S&amp;P 500. When no sector stands out, it can invest in the entire S&amp;P 500 or hold cash.</p>
-    <p id="performance-result">This active strategy outperformed the passive S&amp;P 500 index fund in 2026 and 2025<a class="performance-note-link" href="#sector-backtest" aria-label="How we calculate simulated returns, including January through November 2026">*</a>.</p>
+    <p id="core-strategy">Our core strategy moves money between 11 sector ETFs that draw from the same pool of stocks as the S&amp;P 500. It can also buy individual stocks from the S&amp;P 500’s top 15 companies. When no sector stands out, it can invest in the entire S&amp;P 500 or hold cash.</p>
+    <p id="performance-result">In simulations, this strategy outperformed the passive S&amp;P 500 index fund in 2026 and 2025<a class="performance-note-link" href="#sector-backtest" aria-label="How we calculate simulated returns, including January through November 2026">*</a>.</p>
     <div class="table-wrap performance-table-wrap">
       <table class="performance-table" aria-describedby="monthly-example fund-comparison performance-result">
         <thead><tr><th scope="col">Period</th><th scope="col">Our strategy return</th><th scope="col">S&amp;P 500 return <span class="benefit-info"><button type="button" class="benefit-info-button" aria-label="What is the S&amp;P 500?" aria-describedby="index-info" aria-expanded="false">i</button><span id="index-info" class="benefit-tooltip" role="tooltip" hidden>The S&amp;P 500 tracks 500 leading U.S. companies. Here, the same amount goes into an S&amp;P 500 index fund on the first trading day of each month.</span></span></th><th scope="col">Multiple</th></tr></thead>
@@ -241,7 +241,7 @@
     </div>
     <details class="method" id="sector-backtest">
       <summary>* How we calculate returns</summary>
-      <p><strong>Which ETFs does the strategy use?</strong><br>The simulation rotates between 11 sector ETFs. It excludes individual stock signals.</p>
+      <p><strong>What does the strategy invest in?</strong><br>The simulation uses these 11 sector ETFs, with a 25% allocation limit per sector. It can also allocate up to 12% to individual stocks, with a 4% limit per company. New stock positions use the latest published quarterly top 15 ranking available at the time.</p>
       <ul class="sector-funds">
         <li><strong>XLC</strong> · Communication Services</li>
         <li><strong>XLY</strong> · Consumer Discretionary</li>
@@ -255,9 +255,9 @@
         <li><strong>XLK</strong> · Technology</li>
         <li><strong>XLU</strong> · Utilities</li>
       </ul>
-      <p>These results are simulated. The 2026 figures cover January through November. Each year starts from zero with $1,000 added on the first trading day of each month. The benchmark buys fractional shares of the S&amp;P 500 ETF (SPY) at the open. The sector rotation strategy also invests eligible spare cash in SPY. We selected the 1.5% minimum drop for additional buys using 2026 data.</p>
-      <p>Modified Dietz weights deposits by time invested. We value holdings at closing prices and reinvest gross dividends at the ex-dividend close. The replay keeps the original trades and simulated commissions. Extra shares sell with the holding and proceeds stay in cash. Dividends on positions already sold stay in cash. SPY assumes free execution. Taxes and currency changes are excluded.</p>
-      <p>The historical calculator applies monthly balance changes to your deposits. The simulation restarts each January. The 30-year estimate repeats an assumed annual rate. Future results may differ.</p>
+      <p>These results are simulated. The 2026 figures cover January through November. Each year starts from zero with $1,000 added on the first trading day of each month. The benchmark invests monthly in SPY, an S&amp;P 500 index fund. The strategy also invests eligible spare cash in SPY.</p>
+      <p>Returns use Modified Dietz, which weights deposits by time invested. The strategy includes simulated commissions. Dividends, taxes and currency changes are excluded. We selected this strategy after comparing several backtests over the same period.</p>
+      <p>The calculator applies the simulated monthly changes to your euro amounts without currency conversion. For periods spanning both years, it carries your balance into the next annual simulation. The 30-year estimate repeats the selected rate every year. The average uses 2025 and January–November 2026 equally. It is a hypothetical scenario, not a forecast.</p>
     </details>
   </section>
   <section id="formula" class="formula">
@@ -270,10 +270,10 @@
     <p>See how our active approach to buying low and selling high compares with a passive S&amp;P 500 index fund.</p>
     <div class="formula-example journey-example">
       <div class="journey-summary" aria-label="Signal strategy return compared with monthly buy and hold">
-        <strong><span data-sector-multiple>3.6×</span> return<a class="performance-note-link" href="#sector-backtest" aria-label="See the sector ETF backtest behind this comparison">*</a></strong>
+        <strong><span data-sector-multiple>5.2×</span> return<a class="performance-note-link" href="#sector-backtest" aria-label="See the portfolio backtest behind this comparison">*</a></strong>
         <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="comparison-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#bfaaff" stroke="none"/></marker></defs><path d="M54 52 C100 -10 200 -10 246 52" marker-end="url(#comparison-arrowhead)"/></svg>
-        <span class="journey-summary-start"><span data-sector-return="hold">3.6%</span> return · 2026</span>
-        <span class="journey-summary-end"><span data-sector-return="signal">12.8%</span> return · 2026</span>
+        <span class="journey-summary-start"><span data-sector-return="hold">2.6%</span> return · 2026</span>
+        <span class="journey-summary-end"><span data-sector-return="signal">13.4%</span> return · 2026</span>
       </div>
       <div class="journey-panels">
         <div class="journey-panel">
@@ -420,7 +420,7 @@
       <p>We’ve got answers.</p>
     </div>
     <div class="faq-list">
-      <details><summary>How have your signals performed in the past?</summary><p>Our backtest returned 12.8% through November 2026 and 24.6% in 2025, outperforming monthly investing in the S&amp;P 500 in both years.<a class="performance-note-link" href="#sector-backtest" aria-label="See how we calculate returns">*</a> <a class="faq-link" href="#performance">See performance details</a></p></details>
+      <details><summary>How have your signals performed in the past?</summary><p>Our backtest returned 13.4% through November 2026 and 28.1% in 2025, outperforming monthly investing in the S&amp;P 500 in both years.<a class="performance-note-link" href="#sector-backtest" aria-label="See how we calculate returns">*</a> <a class="faq-link" href="#performance">See performance details</a></p></details>
       <details><summary>Are returns guaranteed?</summary><p>No. Investing involves risk, and historical results do not guarantee future returns. <a class="faq-link" href="#performance">See performance</a></p></details>
       <details><summary>How can I start?</summary><p>You can get started within one minute. Choose the plan that suits you best. <a href="#plans" class="faq-link">See plans</a></p></details>
       <details><summary>What is a signal?</summary><p>A signal shows a stock or ETF, buy or sell, the price, date and time. We look to send buy signals after dips and sell signals after rallies. <a class="faq-link" href="#signalen">See signals</a></p></details>
