@@ -20,8 +20,20 @@ const search = document.querySelector('#signal-search');
 const typeButtons = [...document.querySelectorAll('.type-filter [data-type]')];
 const sectorButtons = [...document.querySelectorAll('.sector-filter [data-sector]')];
 const topicButtons = [...document.querySelectorAll('[data-topic]')];
-const countryButtons = [...document.querySelectorAll('[data-country]')];
-const filterButtons = { type: typeButtons, sector: sectorButtons, topic: topicButtons, country: countryButtons };
+const allSignals = document.querySelector('[data-portfolio="all"]');
+const coreOnly = document.querySelector('[data-portfolio="core"]');
+function selectPortfolio(core) {
+  coreOnly.setAttribute('aria-pressed', String(core));
+  allSignals.setAttribute('aria-pressed', String(!core));
+}
+for (const button of [allSignals, coreOnly]) {
+  button.onclick = () => {
+    selectPortfolio(button === coreOnly);
+    button.closest('details').open = false;
+    render();
+  };
+}
+const filterButtons = { type: typeButtons, sector: sectorButtons, topic: topicButtons };
 const splitLayout = matchMedia('(min-width:1024px)');
 const directions = [...document.querySelectorAll('.side-options button')];
 function direction() {
@@ -64,9 +76,9 @@ function render() {
   const enabledTypes = new Set(typeButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.type));
   const enabledSectors = new Set(sectorButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.sector));
   const selectedTopics = topicButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.topic);
-  const enabledCountries = new Set(countryButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.country));
-  const matchesFilters = ({ ticker, name, type, sector, country, topics = [] }) =>
-    enabledTypes.has(type) && enabledCountries.has(country) && (sector == null || enabledSectors.has(sector)) &&
+  const includeAll = allSignals.getAttribute('aria-pressed') === 'true';
+  const matchesFilters = ({ ticker, name, type, sector, portfolio, topics = [] }) =>
+    enabledTypes.has(type) && (includeAll || portfolio === 'core') && (sector == null || enabledSectors.has(sector)) &&
     (sector == null || selectedTopics.length === topicButtons.length || selectedTopics.some(topic => topics.includes(topic))) &&
     (ticker.toLowerCase().includes(query) || name.toLowerCase().includes(query));
   updateFilterControls();
@@ -142,7 +154,7 @@ function render() {
   historyPanel.dispatchEvent(new Event('selectionchange'));
 }
 function updateFilterControls() {
-  const count = Object.values(filterButtons).filter(group => group.some(b => b.getAttribute('aria-pressed') === 'false')).length;
+  const count = Number(!allSignals.hidden && coreOnly.getAttribute('aria-pressed') === 'true') + Object.values(filterButtons).filter(group => group.some(b => b.getAttribute('aria-pressed') === 'false')).length;
   document.querySelector('.filter-toggle span').textContent = count || '';
   for (const [kind, buttons] of Object.entries(filterButtons)) {
     const allSelected = buttons.every(button => button.getAttribute('aria-pressed') === 'true');
@@ -1093,14 +1105,14 @@ function convert(event) {
   const [time,zone]=timeFmt.format(new Date(at)).split(' ');
   const bars=backtest.charts[ticker].filter(([day])=>day<date && Date.parse(day)>=Date.parse(date)-365*dayMs);
   const change=event.price/bars.at(-1)[1]-1;
-  return {...base(ticker),date,side,at,time,zone,bars,events,key:ticker+side+date,
+  return {...base(ticker),portfolio:event.portfolio ?? "core",date,side,at,time,zone,bars,events,key:ticker+side+date,
     rawPrice:event.price,price:usd.format(event.price),context:events.length>1 ? events.length+' '+side.toLowerCase()+' signals · Latest shown' :
     (change>=0?'Up ':'Down ')+Math.abs(100*change).toFixed(1)+'% vs. prior close.'};
 }
 signals.splice(0,signals.length,...backtest.latest.map(convert));
 // Rank each buy independently against its position's closing sale.
 const pairs = backtest.closed.flatMap(trade => trade.buys.map(buy => ({
-  ...base(trade.ticker),
+  ...base(trade.ticker), portfolio: trade.portfolio ?? "core",
   bars: backtest.charts[trade.ticker],
   buys: [buy], buy: buy.price, entry: buy.date,
   sell: trade.sell, exit: trade.exit, soldAt: trade.soldAt,
@@ -1108,6 +1120,8 @@ const pairs = backtest.closed.flatMap(trade => trade.buys.map(buy => ({
   gain: trade.sell / buy.price - 1
 })));
 examples.splice(0, examples.length, ...pairs);
+allSignals.hidden = ![...signals, ...examples].some(item => item.portfolio === 'independent');
+selectPortfolio(allSignals.hidden);
 document.querySelector('#signalen').classList.add('sector-replay');
 empty.textContent='No matching signals.';
 document.querySelector('#recent-view table').setAttribute('aria-label','Backtested signals, most recent per side and ticker each day');

@@ -50,7 +50,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .filter-menu summary{cursor:pointer;padding:9px 11px;font-size:.85rem;font-weight:400}
 .filter-menu summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .filter-all{display:block;margin:4px 10px 8px;padding:4px 0;border:0;background:transparent;color:var(--accent);font:inherit;font-size:.75rem;cursor:pointer}
-.sector-filter,.topic-filter,.country-filter,.type-filter{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto;align-content:start;padding:4px 10px 10px}
+.sector-filter,.topic-filter,.portfolio-filter,.type-filter{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto;align-content:start;padding:4px 10px 10px}
 .sector-chip,.topic-chip{border:1px solid #6c5a96;border-radius:20px;padding:5px 10px;background:#302943;color:#eee8ff;font-size:.73rem;line-height:1.3}
 .sector-chip[aria-pressed="true"]::before,.topic-chip[aria-pressed="true"]::before{content:"✓";margin-right:5px;color:var(--green);font-weight:700}
 .sector-chip[aria-pressed="false"],.topic-chip[aria-pressed="false"]{background:#242631;border-color:#404352;color:#a9adc0}
@@ -213,7 +213,7 @@ main>section[id]>.section-head::before,main>section[id]>h2::before{content:"";po
 .filter-menu[open] summary::before{background:var(--accent)}
 .filter-popover{width:max(100%, 240px)}
 .filter-menu:last-child .filter-popover{inset-inline-start:auto;inset-inline-end:0}
-.filter-popover :is(.sector-filter,.topic-filter,.country-filter,.type-filter){
+.filter-popover :is(.sector-filter,.topic-filter,.portfolio-filter,.type-filter){
   display:grid;
   grid-template-columns:minmax(0,1fr);
   align-content:start;
@@ -2179,7 +2179,7 @@ main > section[id] > p,
   line-height:1.15;
 }
 #feed-status {grid-column:1/-1;display:block;font-size:.76rem;color:var(--muted);margin-top:10px}
-#signalen:not(.sector-replay) #recent-view .filter-menu:has(.topic-filter,.sector-filter,.country-filter) {display:none}
+#signalen:not(.sector-replay) #recent-view .filter-menu:has(.topic-filter,.sector-filter,.portfolio-filter) {display:none}
 #signalen:not(.sector-replay) #recent-view .filter-menus {grid-template-columns:1fr}
 #signalen:not(.sector-replay) #recent-view .filter-menu .filter-popover {width:100%}
 #recent-view .signal-table td:nth-child(3) {white-space:nowrap}
@@ -2303,14 +2303,15 @@ main > section[id] > p,
 }
 
 #signalen #recent-view .signal-chart-heading {
-  grid-template-columns:minmax(0,1fr) auto;
-  grid-template-rows:40px auto auto;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-rows:minmax(36px,auto) auto;
   gap:6px 10px;
   align-items:center;
   align-content:start;
 }
 #signalen #recent-view #signal-chart-title {
-  grid-area:2/1;
+  grid-area:1/2/2/-1;
+  min-width:0;
   line-height:1.2;
   overflow-wrap:anywhere;
   display:-webkit-box;
@@ -2318,8 +2319,8 @@ main > section[id] > p,
   -webkit-line-clamp:2;
   overflow:hidden;
 }
-#signalen #recent-view #chart-context {grid-area:3/1;margin:0}
-#signalen #recent-view .signal-chart-heading .chart-signal-meta {border:1px solid #94e1ba80;background:#94e1ba16;padding:7px 10px;text-align:left;font-size:.78rem;line-height:1.4;grid-area:2/2/4/3;justify-self:end;align-self:start}
+#signalen #recent-view #chart-context {grid-area:2/1/3/3;margin:0}
+#signalen #recent-view .signal-chart-heading .chart-signal-meta {border:1px solid #94e1ba80;background:#94e1ba16;padding:7px 10px;text-align:left;font-size:.78rem;line-height:1.4;grid-area:2/3;justify-self:end;align-self:start}
 @media(min-width:1024px) and (max-width:1180px){
   #signalen #recent-view #signal-chart-title {font-size:.9rem;line-height:1.04}
 }
@@ -2531,3 +2532,5 @@ main > section[id] > .section-head > p { color: #e2dbee; }
   #signalen #recent-view .signal-chart-panel:has(#signal-tooltip:not([hidden])) #chart-context {visibility:hidden}
   #signalen .signal-chart-plot {height:calc(var(--mobile-chart) - 5px)}
 }
+
+.portfolio-filter span{font-size:.76rem;line-height:1.4;color:var(--muted);white-space:normal}
